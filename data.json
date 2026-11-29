@@ -1,21 +1,16 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "29/11/2026 a las 08:19 hs",
-  "generadoEn": "2026-11-29T08:19:23.000Z",
+  "fechaReporte": "29/11/2026 a las 09:19 hs",
+  "generadoEn": "2026-11-29T09:19:23.000Z",
   "laplata": {
-    "altura": "1.23",
-    "horaStr": "07:45",
+    "altura": "1.25",
+    "horaStr": "08:45",
     "fechaStr": "29/11/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.5,
     "evacuacion": 2.8,
     "historico": [
-      {
-        "altura": "0.92",
-        "fechaStr": "27/11/2026",
-        "horaStr": "08:45"
-      },
       {
         "altura": "0.80",
         "fechaStr": "27/11/2026",
@@ -250,19 +245,24 @@
         "altura": "1.23",
         "fechaStr": "29/11/2026",
         "horaStr": "07:45"
+      },
+      {
+        "altura": "1.25",
+        "fechaStr": "29/11/2026",
+        "horaStr": "08:45"
       }
     ],
     "tendencia": {
       "icono": "⬆️",
       "estado": "subiendo",
-      "texto": "Subiendo (+0.12m)",
-      "diferencia": "+0.12"
+      "texto": "Subiendo (+0.02m)",
+      "diferencia": "+0.02"
     }
   },
   "viento": {
-    "velocidad": 8.2,
+    "velocidad": 9.4,
     "direccion": "Norte (N)",
-    "temperatura": 25.6
+    "temperatura": 27.1
   },
   "pronostico": {
     "pleamar": {
@@ -280,8 +280,8 @@
     "estado": "sin_riesgo",
     "nivelAlerta": "verde",
     "titulo": "🟢 Sin previsión de sudestada para las próximas 24 hs",
-    "mensaje": "Pleamar máxima prevista: 1.25m (29/11 a las 09:00 hs). Viento: 8.2 km/h Norte (N). Condiciones habituales de marea.",
-    "alturaActual": "1.23",
+    "mensaje": "Pleamar máxima prevista: 1.25m (29/11 a las 09:00 hs). Viento: 9.4 km/h Norte (N). Condiciones habituales de marea.",
+    "alturaActual": "1.25",
     "alturaProyectada": "1.25",
     "proximaPleamar": {
       "hora": "09:00",
@@ -289,15 +289,15 @@
       "fecha": "29/11"
     },
     "viento": {
-      "velocidad": 8.2,
+      "velocidad": 9.4,
       "direccion": "Norte (N)",
       "esSudeste": false
     },
-    "actualizadoEn": "2026-11-29T11:20:46.579Z"
+    "actualizadoEn": "2026-11-29T12:20:34.413Z"
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2026-11-29T11:20:36.557Z",
+    "actualizadoEn": "2026-11-29T12:20:28.429Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -446,37 +446,17 @@
     }
   },
   "iguazu": {
-    "altura": "24.22",
-    "horaStr": "06:00",
+    "altura": "24.17",
+    "horaStr": "08:00",
     "fechaStr": "29/11/2026",
     "fuente": "INA",
     "antiguo": false,
-    "ts": 1795942800000,
+    "ts": 1795950000000,
     "trabado": false,
-    "textoFB": "24.22m (a las 06:00 hs) (Fuente: INA)",
+    "textoFB": "24.17m (a las 08:00 hs) (Fuente: INA)",
     "alerta": 25,
     "evacuacion": 28,
     "historico": [
-      {
-        "altura": "24.31",
-        "fechaStr": "28/11/2026",
-        "horaStr": "06:30"
-      },
-      {
-        "altura": "24.18",
-        "fechaStr": "28/11/2026",
-        "horaStr": "07:00"
-      },
-      {
-        "altura": "24.24",
-        "fechaStr": "28/11/2026",
-        "horaStr": "07:30"
-      },
-      {
-        "altura": "24.27",
-        "fechaStr": "28/11/2026",
-        "horaStr": "08:00"
-      },
       {
         "altura": "24.32",
         "fechaStr": "28/11/2026",
@@ -696,13 +676,33 @@
         "altura": "24.22",
         "fechaStr": "29/11/2026",
         "horaStr": "06:00"
+      },
+      {
+        "altura": "24.22",
+        "fechaStr": "29/11/2026",
+        "horaStr": "06:30"
+      },
+      {
+        "altura": "24.18",
+        "fechaStr": "29/11/2026",
+        "horaStr": "07:00"
+      },
+      {
+        "altura": "24.17",
+        "fechaStr": "29/11/2026",
+        "horaStr": "07:30"
+      },
+      {
+        "altura": "24.17",
+        "fechaStr": "29/11/2026",
+        "horaStr": "08:00"
       }
     ],
     "tendencia": {
-      "icono": "⬆️",
-      "estado": "subiendo",
-      "texto": "Subiendo (+0.06m)",
-      "diferencia": "+0.06"
+      "icono": "➡️",
+      "estado": "estacionado",
+      "texto": "Estacionado",
+      "diferencia": "0.00"
     }
   },
   "sanjavier": {
@@ -1226,19 +1226,14 @@
     }
   },
   "sanfernando": {
-    "altura": "0.75",
-    "horaStr": "07:45",
+    "altura": "0.87",
+    "horaStr": "08:45",
     "fechaStr": "29/11/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.8,
     "evacuacion": 3.2,
     "historico": [
-      {
-        "altura": "1.06",
-        "fechaStr": "27/11/2026",
-        "horaStr": "08:45"
-      },
       {
         "altura": "1.02",
         "fechaStr": "27/11/2026",
@@ -1473,29 +1468,29 @@
         "altura": "0.75",
         "fechaStr": "29/11/2026",
         "horaStr": "07:45"
+      },
+      {
+        "altura": "0.87",
+        "fechaStr": "29/11/2026",
+        "horaStr": "08:45"
       }
     ],
     "tendencia": {
-      "icono": "⬇️",
-      "estado": "bajando",
-      "texto": "Bajando (-0.07m)",
-      "diferencia": "-0.07"
+      "icono": "⬆️",
+      "estado": "subiendo",
+      "texto": "Subiendo (+0.12m)",
+      "diferencia": "+0.12"
     }
   },
   "martingarcia": {
     "altura": "1.09",
-    "horaStr": "07:45",
+    "horaStr": "08:45",
     "fechaStr": "29/11/2026",
     "fuente": "SHN",
     "antiguo": true,
     "alerta": 2.3,
     "evacuacion": 2.6,
     "historico": [
-      {
-        "altura": "1.16",
-        "fechaStr": "27/11/2026",
-        "horaStr": "08:45"
-      },
       {
         "altura": "1.18",
         "fechaStr": "27/11/2026",
@@ -1730,13 +1725,18 @@
         "altura": "1.09",
         "fechaStr": "29/11/2026",
         "horaStr": "07:45"
+      },
+      {
+        "altura": "1.09",
+        "fechaStr": "29/11/2026",
+        "horaStr": "08:45"
       }
     ],
     "tendencia": {
-      "icono": "⬇️",
-      "estado": "bajando",
-      "texto": "Bajando (-0.06m)",
-      "diferencia": "-0.06"
+      "icono": "➡️",
+      "estado": "estacionado",
+      "texto": "Estacionado",
+      "diferencia": "0.00"
     }
   },
   "concordia": {
