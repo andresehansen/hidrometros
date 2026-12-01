@@ -1,13 +1,16 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "30/11/2026 a las 21:19 hs",
-  "generadoEn": "2026-11-30T21:19:22.000Z",
+  "fechaReporte": "30/11/2026 a las 22:19 hs",
+  "generadoEn": "2026-11-30T22:19:22.000Z",
   "laplata": {
     "altura": "1.18",
     "horaStr": "18:45",
     "fechaStr": "30/11/2026",
-    "fuente": "SHN",
+    "fuente": "INA",
     "antiguo": false,
+    "ts": 1796075100000,
+    "trabado": false,
+    "textoFB": "1.18m (a las 18:45 hs) (Fuente: INA)",
     "alerta": 2.5,
     "evacuacion": 2.8,
     "historico": [
@@ -259,11 +262,7 @@
       "diferencia": "+0.45"
     }
   },
-  "viento": {
-    "velocidad": 12.5,
-    "direccion": "Este (E)",
-    "temperatura": 24.8
-  },
+  "viento": null,
   "pronostico": {
     "pleamar": {
       "hora": "22:30",
@@ -280,7 +279,7 @@
     "estado": "sin_riesgo",
     "nivelAlerta": "verde",
     "titulo": "🟢 Sin previsión de sudestada para las próximas 24 hs",
-    "mensaje": "Pleamar máxima prevista: 1.70m (30/11 a las 22:30 hs). Viento: 12.5 km/h Este (E). Condiciones habituales de marea.",
+    "mensaje": "Pleamar máxima prevista: 1.70m (30/11 a las 22:30 hs). Viento: 0 km/h . Condiciones habituales de marea.",
     "alturaActual": "1.18",
     "alturaProyectada": "1.70",
     "proximaPleamar": {
@@ -288,16 +287,12 @@
       "altura": "1.70",
       "fecha": "30/11"
     },
-    "viento": {
-      "velocidad": 12.5,
-      "direccion": "Este (E)",
-      "esSudeste": false
-    },
-    "actualizadoEn": "2026-12-01T00:20:43.532Z"
+    "viento": null,
+    "actualizadoEn": "2026-12-01T01:23:02.288Z"
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2026-12-01T00:20:37.175Z",
+    "actualizadoEn": "2026-12-01T01:22:56.431Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -1202,7 +1197,7 @@
     "horaStr": "18:45",
     "fechaStr": "30/11/2026",
     "fuente": "SHN",
-    "antiguo": false,
+    "antiguo": true,
     "alerta": 2.8,
     "evacuacion": 3.2,
     "historico": [
@@ -1459,7 +1454,7 @@
     "horaStr": "18:45",
     "fechaStr": "30/11/2026",
     "fuente": "SHN (Atalaya)",
-    "antiguo": false,
+    "antiguo": true,
     "alerta": 2.3,
     "evacuacion": 2.6,
     "historico": [
