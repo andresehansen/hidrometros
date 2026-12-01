@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "01/12/2026 a las 03:19 hs",
-  "generadoEn": "2026-12-01T03:19:22.000Z",
+  "fechaReporte": "01/12/2026 a las 03:27 hs",
+  "generadoEn": "2026-12-01T03:27:55.000Z",
   "laplata": {
     "altura": "1.18",
     "horaStr": "18:45",
@@ -262,7 +262,11 @@
       "diferencia": "+0.45"
     }
   },
-  "viento": null,
+  "viento": {
+    "velocidad": 6.1,
+    "direccion": "Este (E)",
+    "temperatura": 23.7
+  },
   "pronostico": {
     "pleamar": {
       "hora": "11:00",
@@ -279,7 +283,7 @@
     "estado": "sin_riesgo",
     "nivelAlerta": "verde",
     "titulo": "🟢 Sin previsión de sudestada para las próximas 24 hs",
-    "mensaje": "Pleamar máxima prevista: 1.05m (01/12 a las 11:00 hs). Viento: 0 km/h . Condiciones habituales de marea.",
+    "mensaje": "Pleamar máxima prevista: 1.05m (01/12 a las 11:00 hs). Viento: 6.1 km/h Este (E). Condiciones habituales de marea.",
     "alturaActual": "1.18",
     "alturaProyectada": "1.18",
     "proximaPleamar": {
@@ -287,12 +291,16 @@
       "altura": "1.05",
       "fecha": "01/12"
     },
-    "viento": null,
-    "actualizadoEn": "2026-12-01T06:20:57.458Z"
+    "viento": {
+      "velocidad": 6.1,
+      "direccion": "Este (E)",
+      "esSudeste": false
+    },
+    "actualizadoEn": "2026-12-01T06:29:07.744Z"
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2026-12-01T06:20:49.325Z",
+    "actualizadoEn": "2026-12-01T06:29:02.262Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
