@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "01/12/2026 a las 03:27 hs",
-  "generadoEn": "2026-12-01T03:27:55.000Z",
+  "fechaReporte": "01/12/2026 a las 04:19 hs",
+  "generadoEn": "2026-12-01T04:19:22.000Z",
   "laplata": {
     "altura": "1.18",
     "horaStr": "18:45",
@@ -263,9 +263,9 @@
     }
   },
   "viento": {
-    "velocidad": 6.1,
-    "direccion": "Este (E)",
-    "temperatura": 23.7
+    "velocidad": 7.1,
+    "direccion": "Noreste (NE)",
+    "temperatura": 23.6
   },
   "pronostico": {
     "pleamar": {
@@ -283,7 +283,7 @@
     "estado": "sin_riesgo",
     "nivelAlerta": "verde",
     "titulo": "🟢 Sin previsión de sudestada para las próximas 24 hs",
-    "mensaje": "Pleamar máxima prevista: 1.05m (01/12 a las 11:00 hs). Viento: 6.1 km/h Este (E). Condiciones habituales de marea.",
+    "mensaje": "Pleamar máxima prevista: 1.05m (01/12 a las 11:00 hs). Viento: 7.1 km/h Noreste (NE). Condiciones habituales de marea.",
     "alturaActual": "1.18",
     "alturaProyectada": "1.18",
     "proximaPleamar": {
@@ -292,15 +292,15 @@
       "fecha": "01/12"
     },
     "viento": {
-      "velocidad": 6.1,
-      "direccion": "Este (E)",
+      "velocidad": 7.1,
+      "direccion": "Noreste (NE)",
       "esSudeste": false
     },
-    "actualizadoEn": "2026-12-01T06:29:07.744Z"
+    "actualizadoEn": "2026-12-01T07:21:42.169Z"
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2026-12-01T06:29:02.262Z",
+    "actualizadoEn": "2026-12-01T07:21:35.746Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -421,27 +421,17 @@
     }
   },
   "iguazu": {
-    "altura": "22.93",
-    "horaStr": "02:00",
+    "altura": "22.94",
+    "horaStr": "03:00",
     "fechaStr": "01/12/2026",
     "fuente": "INA",
     "antiguo": false,
-    "ts": 1796101200000,
+    "ts": 1796104800000,
     "trabado": false,
-    "textoFB": "22.93m (a las 02:00 hs) (Fuente: INA)",
+    "textoFB": "22.94m (a las 03:00 hs) (Fuente: INA)",
     "alerta": 25,
     "evacuacion": 28,
     "historico": [
-      {
-        "altura": "23.96",
-        "fechaStr": "30/11/2026",
-        "horaStr": "02:30"
-      },
-      {
-        "altura": "23.91",
-        "fechaStr": "30/11/2026",
-        "horaStr": "03:00"
-      },
       {
         "altura": "23.89",
         "fechaStr": "30/11/2026",
@@ -671,13 +661,23 @@
         "altura": "22.93",
         "fechaStr": "01/12/2026",
         "horaStr": "02:00"
+      },
+      {
+        "altura": "22.98",
+        "fechaStr": "01/12/2026",
+        "horaStr": "02:30"
+      },
+      {
+        "altura": "22.94",
+        "fechaStr": "01/12/2026",
+        "horaStr": "03:00"
       }
     ],
     "tendencia": {
-      "icono": "⬆️",
-      "estado": "subiendo",
-      "texto": "Subiendo (+0.02m)",
-      "diferencia": "+0.02"
+      "icono": "⬇️",
+      "estado": "bajando",
+      "texto": "Bajando (-0.04m)",
+      "diferencia": "-0.04"
     }
   },
   "sanjavier": {
