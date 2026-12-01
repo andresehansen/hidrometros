@@ -1773,10 +1773,11 @@ function renderPicoOficialSHN(keyPuerto) {
   if (!pico || !pico.altura) return '';
   const icono = aviso.tipo === 'alerta' ? '🚨' : '⚠️';
   const etiqueta = aviso.tipo === 'bajante' ? 'Pronóstico oficial de bajante (SHN - CPC)' : 'Pronóstico oficial de crecida (SHN - CPC)';
-  const horaTxt = pico.hora ? ` hacia las <strong>${escaparHTML(pico.hora)} hs</strong>` : '';
+  const fechaTxt = pico.fecha ? ` el <strong>${escaparHTML(pico.fecha)}</strong>` : '';
+  const horaTxt = pico.hora ? ` a las <strong>${escaparHTML(pico.hora)} hs</strong>` : '';
   return `
     <div class="aviso-shn-puerto-pill ${escaparHTML(aviso.tipo)}">
-      ${icono} <strong>${etiqueta}:</strong> Pico estimado de <strong>${escaparHTML(pico.altura)} m</strong>${horaTxt}.
+      ${icono} <strong>${etiqueta}:</strong> Pico estimado de <strong>${escaparHTML(pico.altura)} m</strong>${fechaTxt}${horaTxt}.
     </div>`;
 }
 
@@ -2521,31 +2522,34 @@ function renderAvisoOficialSHN(aviso) {
   const icono = iconos[aviso.tipo] || '⚠️';
   const clase = ['alerta', 'crecida', 'bajante', 'cese'].includes(aviso.tipo) ? aviso.tipo : 'crecida';
 
-  const nombresPuertos = [
-    ['laplata', 'Puerto La Plata'],
-    ['buenosaires', 'Buenos Aires (Dársena F)'],
-    ['sanfernando', 'San Fernando'],
-    ['martingarcia', 'Isla Martín García']
-  ];
+  const listaPuertos = (Array.isArray(aviso.puertosDetalle) && aviso.puertosDetalle.length > 0)
+    ? aviso.puertosDetalle
+    : [
+        ['laplata', 'Puerto La Plata'],
+        ['buenosaires', 'Buenos Aires (Muelle de Pescadores)'],
+        ['sanfernando', 'San Fernando'],
+        ['martingarcia', 'Isla Martín García']
+      ]
+        .filter(([k]) => aviso.pronosticosPuertos && aviso.pronosticosPuertos[k]?.altura)
+        .map(([k, nombre]) => ({ nombre, ...aviso.pronosticosPuertos[k] }));
 
-  const picosItems = nombresPuertos
-    .filter(([k]) => aviso.pronosticosPuertos && aviso.pronosticosPuertos[k]?.altura)
-    .map(([k, nombre]) => {
-      const p = aviso.pronosticosPuertos[k];
-      return `
-        <div class="aviso-shn-pico-item">
-          <div class="aviso-shn-pico-puerto">${nombre}</div>
-          <div class="aviso-shn-pico-valor">${escaparHTML(p.altura)} m</div>
-          ${p.hora ? `<div class="aviso-shn-pico-hora">Pico est.: ${escaparHTML(p.hora)} hs</div>` : ''}
-        </div>`;
-    }).join('');
+  const picosItems = listaPuertos.map(p => {
+    const detalleFH = [p.fecha ? p.fecha.slice(0, 5) : null, p.hora ? `${p.hora} hs` : null].filter(Boolean).join(' • ');
+    return `
+      <div class="aviso-shn-pico-item">
+        <div class="aviso-shn-pico-puerto">${escaparHTML(p.nombre)}</div>
+        <div class="aviso-shn-pico-valor">${escaparHTML(p.altura)} m</div>
+        ${detalleFH ? `<div class="aviso-shn-pico-hora">${escaparHTML(detalleFH)}</div>` : ''}
+      </div>`;
+  }).join('');
 
   const picosHTML = picosItems ? `<div class="aviso-shn-picos">${picosItems}</div>` : '';
+  const zonaHTML = aviso.zona ? `<div class="aviso-shn-emision">Zona: ${escaparHTML(aviso.zona)}</div>` : '';
   const emisionHTML = aviso.emision ? `<div class="aviso-shn-emision">Emitido: ${escaparHTML(aviso.emision)} • Fuente: SHN (Centro de Prevención de Crecidas)</div>` : `<div class="aviso-shn-emision">Fuente oficial: Servicio de Hidrografía Naval (CPC)</div>`;
 
   let comunicadoHTML = '';
   if (aviso.comunicado) {
-    if (aviso.comunicado.length > 360) {
+    if (aviso.comunicado.length > 520) {
       comunicadoHTML = `
         <details id="details-aviso-shn" style="margin-top:8px;">
           <summary style="cursor:pointer;font-weight:700;">Ver comunicado oficial completo del SHN</summary>
@@ -2561,6 +2565,7 @@ function renderAvisoOficialSHN(aviso) {
       <div class="aviso-shn-header">
         <div>
           <div class="aviso-shn-titulo">${icono} ${escaparHTML(aviso.titulo)}</div>
+          ${zonaHTML}
           ${emisionHTML}
         </div>
         <a href="${escaparHTML(urlOficial)}" target="_blank" rel="noopener" class="aviso-shn-link">Ver en hidro.gov.ar ↗</a>

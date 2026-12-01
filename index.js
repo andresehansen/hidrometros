@@ -14,8 +14,9 @@ process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 
 const urlLaPlata    = "https://hidrografia.agpse.gob.ar/histdat/LAPLATA.dat";
 const urlClima      = "https://api.open-meteo.com/v1/forecast?latitude=-34.8339&longitude=-57.8803&current_weather=true&timezone=America/Argentina/Buenos_Aires";
-const urlPronostico = "https://www.hidro.gov.ar/oceanografia/pronostico.asp";
-const urlAACRioPla  = "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp";
+const urlPronostico    = "https://www.hidro.gov.ar/oceanografia/pronostico.asp";
+const urlAACRioPla     = "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp";
+const urlApiAlertasSHN = "https://api.shn.gob.ar/alerta/avisos/vigentes";
 // Nota: hidrografia2 presenta timeouts en TLS/HTTPS, usamos HTTP primario con fallback
 const urlIguazu     = "http://hidrografia2.agpse.gob.ar/histdat/PUERTO_IGUAZU.dat";
 const urlConcordia  = "http://190.0.152.194:8080/alturas/web/user/alturas";
@@ -215,63 +216,31 @@ async function fetchSHN_AlturasHorarias(cod = 'LPLA', nombrePuerto = 'La Plata',
     return null;
 }
 
-// --- HELPER SHN: AVISOS, ALERTAS Y CESES DEL RÍO DE LA PLATA (AACRIOPLA.asp) ---
-function decodificarEntidadesHTML(texto) {
-    if (!texto) return '';
-    const mapa = {
-        '&nbsp;': ' ', '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'",
-        '&aacute;': 'á', '&eacute;': 'é', '&iacute;': 'í', '&oacute;': 'ó', '&uacute;': 'ú',
-        '&Aacute;': 'Á', '&Eacute;': 'É', '&Iacute;': 'Í', '&Oacute;': 'Ó', '&Uacute;': 'Ú',
-        '&ntilde;': 'ñ', '&Ntilde;': 'Ñ', '&uuml;': 'ü', '&Uuml;': 'Ü',
-        '&deg;': '°', '&ordm;': 'º', '&ordf;': 'ª', '&ndash;': '-', '&mdash;': '—'
-    };
-    return texto
-        .replace(/&[a-zA-Z]+;|&#\d+;/g, ent => {
-            if (mapa[ent]) return mapa[ent];
-            const num = ent.match(/^&#(\d+);$/);
-            return num ? String.fromCharCode(parseInt(num[1], 10)) : ent;
-        });
-}
-
-function extraerPicoPuertoAAC(texto, regexPuerto) {
-    const mPuerto = regexPuerto.exec(texto);
-    if (!mPuerto) return null;
-    // Analizar una ventana acotada posterior al nombre del puerto (180 caracteres)
-    const ventana = texto.substring(mPuerto.index, mPuerto.index + 180);
-    const mAlt = ventana.match(/([-+]?\d+[.,]\d{1,2})\s*(?:metros?|mts?\.?|m\b)/i);
-    const mHora = ventana.match(/(?:a\s+las\s+|hora[s]?\s*:?\s*|hs\.?\s*)?(\d{1,2}:\d{2})/i);
-    if (!mAlt) return null;
-    const altura = parseFloat(mAlt[1].replace(',', '.'));
-    if (isNaN(altura)) return null;
-    return {
-        altura: altura.toFixed(2),
-        hora: mHora ? mHora[1] : null
-    };
+// --- HELPER SHN: AVISOS, ALERTAS Y CESES DEL RÍO DE LA PLATA (API OFICIAL SHN / AACRIOPLA.asp) ---
+function formatearFechaHoraSHN(isoStr) {
+    if (!isoStr || typeof isoStr !== 'string') return { fecha: null, hora: null, completo: null };
+    const m = isoStr.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/);
+    if (!m) return { fecha: null, hora: null, completo: isoStr };
+    const fecha = `${m[3]}/${m[2]}/${m[1]}`;
+    const hora = m[4];
+    return { fecha, hora, completo: `${fecha} ${hora} hs` };
 }
 
 async function fetchSHN_AACRIOPLA(datosAnteriores = null) {
     try {
-        console.log("  → Consultando Avisos, Alertas y Ceses SHN (AACRIOPLA.asp)...");
-        const res = await requestHttps(urlAACRioPla, 15000);
+        console.log("  → Consultando API oficial de Avisos y Alertas SHN (api.shn.gob.ar)...");
+        const res = await requestHttps(urlApiAlertasSHN, 15000);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const html = await res.text();
+        const data = await res.json();
+        const lista = Array.isArray(data) ? data : (data ? [data] : []);
 
-        // Limpiar scripts/estilos y conservar estructura de párrafos/líneas
-        const limpio = decodificarEntidadesHTML(
-            html
-                .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-                .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-                .replace(/<br\s*\/?>/gi, '\n')
-                .replace(/<\/(?:p|div|tr|li|h[1-6]|td)>/gi, '\n')
-                .replace(/<[^>]+>/g, ' ')
-        )
-            .replace(/[ \t\r]+/g, ' ')
-            .replace(/\n\s*\n+/g, '\n')
-            .trim();
+        // Filtrar avisos correspondientes al Río de la Plata (excluyendo Costa Atlántica u otras zonas)
+        const avisoRio = lista.find(item =>
+            item && /r[ií]o\s+de\s+la\s+plata|caba|conurbano/i.test(item.zona || '')
+        );
 
-        // 1. Caso habitual: sin avisos ni alertas vigentes
-        if (/NO\s+HAY\s+NING[UÚ]N\s+AVISO|NO\s+SE\s+REGISTRAN\s+AVISOS|SIN\s+AVISOS\s+VIGENTES/i.test(limpio)) {
-            console.log("  ✅ SHN AACRIOPLA: Sin avisos ni alertas vigentes.");
+        if (!avisoRio) {
+            console.log("  ✅ SHN API Alertas: Sin avisos ni alertas vigentes para el Río de la Plata.");
             return {
                 activo: false,
                 tipo: "normal",
@@ -280,85 +249,89 @@ async function fetchSHN_AACRIOPLA(datosAnteriores = null) {
                 emision: null,
                 comunicado: "El Centro de Prevención de Crecidas del SHN no registra avisos, alertas ni ceses vigentes para el Río de la Plata.",
                 pronosticosPuertos: {},
+                puertosDetalle: [],
                 fuente: "SHN - Centro de Prevención de Crecidas",
                 urlOficial: urlAACRioPla,
                 actualizadoEn: new Date().toISOString()
             };
         }
 
-        // 2. Detectar si existe un comunicado activo (Alerta, Aviso de Crecida/Bajante o Cese)
-        const inicioMatch = limpio.match(/(?:CENTRO\s+DE\s+PREVENCI[ÓO]N\s+DE\s+CRECIDAS|ALERTA\s+(?:DE\s+)?(?:CRECIDA|BAJANTE)|AVISO\s+(?:DE\s+)?(?:CRECIDA|BAJANTE)|CESE\s+(?:DE\s+)?(?:ALERTA|AVISO))[\s\S]*/i);
-        if (!inicioMatch) {
-            throw new Error("Formato de página AACRIOPLA no reconocido");
-        }
-
-        // Acotar el bloque para omitir pies de página institucionales si aparecen
-        let bloque = inicioMatch[0]
-            .replace(/(?:Servicio\s+de\s+Hidrograf[íi]a\s+Naval\s*[-–]\s*Ministerio\s+de\s+Defensa|Todos\s+los\s+derechos\s+reservados|Av\.\s*Montes\s+de\s+Oca)[\s\S]*$/i, '')
-            .trim();
-
-        // Determinar tipo y severidad
-        const primerasLineas = bloque.substring(0, 260);
+        const rawTipo = (avisoRio.tipo || '').trim();
+        const rawFenomeno = (avisoRio.fenomeno || '').trim();
         let tipo = "crecida";
         let nivelAlerta = "naranja";
-        if (/\bCESE\b/i.test(primerasLineas)) {
+        if (/cese/i.test(rawTipo)) {
             tipo = "cese";
             nivelAlerta = "verde";
-        } else if (/\bALERTA\b/i.test(primerasLineas)) {
-            tipo = "alerta";
-            nivelAlerta = "rojo";
-        } else if (/\bBAJANTE\b/i.test(primerasLineas)) {
+        } else if (/bajante/i.test(rawFenomeno) || /bajante/i.test(rawTipo)) {
             tipo = "bajante";
             nivelAlerta = "amarillo";
+        } else if (/alerta/i.test(rawTipo)) {
+            tipo = "alerta";
+            nivelAlerta = "rojo";
         }
 
-        // Extraer título del comunicado
-        const mTitulo = bloque.match(/((?:ALERTA|AVISO|CESE)[^\n]{0,110})/i);
-        const tituloPorDefecto = {
-            alerta: "ALERTA OFICIAL DE CRECIDA — RÍO DE LA PLATA (SHN)",
-            crecida: "AVISO OFICIAL DE CRECIDA — RÍO DE LA PLATA (SHN)",
-            bajante: "AVISO OFICIAL DE BAJANTE — RÍO DE LA PLATA (SHN)",
-            cese: "CESE DE AVISO / ALERTA — RÍO DE LA PLATA (SHN)"
-        }[tipo];
-        const titulo = mTitulo ? mTitulo[1].trim() : tituloPorDefecto;
+        const numTxt = avisoRio.numero ? ` Nro. ${avisoRio.numero}` : '';
+        const fenTxt = rawFenomeno ? ` POR ${rawFenomeno.toUpperCase()}` : '';
+        const titulo = `${(rawTipo || 'AVISO').toUpperCase()}${fenTxt}${numTxt} — Río de la Plata`;
 
-        // Extraer fecha/hora de emisión si está presente
-        const mEmision = bloque.match(/(\d{1,2}\/\d{1,2}\/\d{2,4}(?:\s*(?:a\s+las\s+|[-–]\s*)?\d{1,2}:\d{2}(?:\s*hs\.?)?)?)/i)
-            || bloque.match(/(\d{1,2}\s+de\s+[a-záéíóú]+(?:\s+de\s+\d{4})?(?:\s*(?:a\s+las\s+|[-–]\s*)?\d{1,2}:\d{2}(?:\s*hs\.?)?)?)/i);
-        const emision = mEmision ? mEmision[1].trim() : null;
-
-        // Extraer alturas pico pronosticadas por puerto
+        const emisionObj = formatearFechaHoraSHN(avisoRio.fechaHora);
         const pronosticosPuertos = {};
-        if (tipo !== 'cese') {
-            const picoLP = extraerPicoPuertoAAC(bloque, /(?:PUERTO\s+(?:DE\s+)?)?LA\s+PLATA/i);
-            const picoBA = extraerPicoPuertoAAC(bloque, /(?:PUERTO\s+(?:DE\s+)?)?BUENOS\s+AIRES|D[ÁA]RSENA\s*F/i);
-            const picoSF = extraerPicoPuertoAAC(bloque, /(?:PUERTO\s+(?:DE\s+)?)?SAN\s+FERNANDO/i);
-            const picoMG = extraerPicoPuertoAAC(bloque, /(?:ISLA\s+)?MART[ÍI]N\s+GARC[ÍI]A/i);
-            if (picoLP) pronosticosPuertos.laplata = picoLP;
-            if (picoBA) pronosticosPuertos.buenosaires = picoBA;
-            if (picoSF) pronosticosPuertos.sanfernando = picoSF;
-            if (picoMG) pronosticosPuertos.martingarcia = picoMG;
+        const puertosDetalle = [];
+
+        if (tipo !== 'cese' && Array.isArray(avisoRio.puertos)) {
+            for (const p of avisoRio.puertos) {
+                const nombreP = (p?.puerto || '').trim();
+                const valores = Array.isArray(p?.valores) ? p.valores : [];
+                if (!nombreP || valores.length === 0) continue;
+
+                // Seleccionar el valor extremo (máximo para crecida, mínimo para bajante)
+                const validos = valores.filter(v => v && v.altura !== null && v.altura !== undefined && !isNaN(parseFloat(v.altura)));
+                if (validos.length === 0) continue;
+
+                const elegido = validos.reduce((best, cur) => {
+                    const aCur = parseFloat(cur.altura);
+                    const aBest = parseFloat(best.altura);
+                    return tipo === 'bajante' ? (aCur < aBest ? cur : best) : (aCur > aBest ? cur : best);
+                }, validos[0]);
+
+                const fh = formatearFechaHoraSHN(elegido.fechaHora);
+                const infoPico = {
+                    nombre: nombreP,
+                    altura: parseFloat(elegido.altura).toFixed(2),
+                    hora: fh.hora,
+                    fecha: fh.fecha
+                };
+                puertosDetalle.push(infoPico);
+
+                if (/la\s+plata/i.test(nombreP)) pronosticosPuertos.laplata = infoPico;
+                else if (/buenos\s+aires|d[áa]rsena\s*f|pescadores/i.test(nombreP)) pronosticosPuertos.buenosaires = infoPico;
+                else if (/san\s+fernando/i.test(nombreP)) pronosticosPuertos.sanfernando = infoPico;
+                else if (/mart[ií]n\s+garc[ií]a|atalaya/i.test(nombreP)) pronosticosPuertos.martingarcia = infoPico;
+            }
         }
 
-        const comunicado = bloque.length > 1400 ? bloque.substring(0, 1400).trim() + '…' : bloque;
+        const comunicado = (avisoRio.texto || '').replace(/\s+/g, ' ').trim();
+        console.log(`  🚨 SHN API Alertas ACTIVO [${tipo.toUpperCase()}]: ${titulo} (${puertosDetalle.length} puertos)`);
 
-        console.log(`  🚨 SHN AACRIOPLA ACTIVO [${tipo.toUpperCase()}]: ${titulo}`);
         return {
             activo: true,
             tipo,
             nivelAlerta,
             titulo,
-            emision,
+            zona: (avisoRio.zona || '').replace(/\s+/g, ' ').trim(),
+            emision: emisionObj.completo,
             comunicado,
             pronosticosPuertos,
+            puertosDetalle,
             fuente: "SHN - Centro de Prevención de Crecidas",
             urlOficial: urlAACRioPla,
             actualizadoEn: new Date().toISOString()
         };
     } catch (e) {
-        console.log(`  ⚠️ Error consultando SHN AACRIOPLA: ${e.message}`);
+        console.log(`  ⚠️ Error consultando API Alertas SHN: ${e.message}`);
         if (datosAnteriores?.avisoOficialSHN) {
-            console.log("  ↩️ Manteniendo último estado conocido de AACRIOPLA.");
+            console.log("  ↩️ Manteniendo último estado conocido de alertas SHN.");
             return datosAnteriores.avisoOficialSHN;
         }
         return null;
@@ -721,8 +694,9 @@ function calcularPronosticoSudestada(lpDatos, pronostico, viento, avisoOficialSH
         titulo = esCritica
             ? `🚨 ${avisoOficialSHN.titulo}`
             : `⚠️ ${avisoOficialSHN.titulo}`;
-        const picoTxt = avisoOficialSHN.pronosticosPuertos?.laplata
-            ? ` Pico estimado en La Plata: ${avisoOficialSHN.pronosticosPuertos.laplata.altura}m${avisoOficialSHN.pronosticosPuertos.laplata.hora ? ` a las ${avisoOficialSHN.pronosticosPuertos.laplata.hora} hs` : ''}.`
+        const picoLP = avisoOficialSHN.pronosticosPuertos?.laplata;
+        const picoTxt = picoLP
+            ? ` Pico estimado en La Plata: ${picoLP.altura}m${picoLP.fecha ? ` el ${picoLP.fecha}` : ''}${picoLP.hora ? ` a las ${picoLP.hora} hs` : ''}.`
             : '';
         mensaje = `Boletín oficial vigente del Centro de Prevención de Crecidas (SHN).${picoTxt} Viento actual: ${velViento} km/h ${dirViento}.`;
     } else if (alturaProyectada >= 2.80) {
