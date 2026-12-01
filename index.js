@@ -15,6 +15,7 @@ process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 const urlLaPlata    = "https://hidrografia.agpse.gob.ar/histdat/LAPLATA.dat";
 const urlClima      = "https://api.open-meteo.com/v1/forecast?latitude=-34.8339&longitude=-57.8803&current_weather=true&timezone=America/Argentina/Buenos_Aires";
 const urlPronostico = "https://www.hidro.gov.ar/oceanografia/pronostico.asp";
+const urlAACRioPla  = "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp";
 // Nota: hidrografia2 presenta timeouts en TLS/HTTPS, usamos HTTP primario con fallback
 const urlIguazu     = "http://hidrografia2.agpse.gob.ar/histdat/PUERTO_IGUAZU.dat";
 const urlConcordia  = "http://190.0.152.194:8080/alturas/web/user/alturas";
@@ -41,8 +42,8 @@ function esAntiguo(fechaMedicion, maxHoras = 24) {
     return Math.abs(Date.now() - t) / 36e5 > maxHoras;
 }
 
-// Request HTTP/HTTPS robusto que tolera certificados autofirmados/viejos sin fallas de Undici/fetch
-function requestHttps(url, timeoutMs = 15000) {
+// Request HTTP/HTTPS robusto que tolera certificados autofirmados/viejos, redirecciones y charset ISO-8859-1 (ASP)
+function requestHttps(url, timeoutMs = 15000, redirectsLeft = 3) {
     return new Promise((resolve, reject) => {
         const u = new URL(url);
         const options = {
@@ -60,14 +61,35 @@ function requestHttps(url, timeoutMs = 15000) {
         };
         const client = u.protocol === 'https:' ? https : http;
         const req = client.request(options, (res) => {
-            let data = '';
-            res.on('data', chunk => data += chunk);
-            res.on('end', () => resolve({
-                ok: res.statusCode >= 200 && res.statusCode < 300,
-                status: res.statusCode,
-                text: () => Promise.resolve(data),
-                json: () => Promise.resolve(JSON.parse(data))
-            }));
+            if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirectsLeft > 0) {
+                const nextUrl = new URL(res.headers.location, url).toString();
+                res.resume();
+                return resolve(requestHttps(nextUrl, timeoutMs, redirectsLeft - 1));
+            }
+            const chunks = [];
+            res.on('data', chunk => chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)));
+            res.on('end', () => {
+                const buf = Buffer.concat(chunks);
+                const ct = (res.headers['content-type'] || '').toLowerCase();
+                let data;
+                if (/iso-8859-1|windows-1252|latin1/i.test(ct)) {
+                    data = buf.toString('latin1');
+                } else {
+                    const utf8Text = buf.toString('utf8');
+                    // Si el HTML declara ISO-8859-1 / windows-1252 o aparecen reemplazos UTF-8 inválidos, decodificar como latin1
+                    if (/charset\s*=\s*["']?(?:iso-8859-1|windows-1252)/i.test(utf8Text) || utf8Text.includes('\uFFFD')) {
+                        data = buf.toString('latin1');
+                    } else {
+                        data = utf8Text;
+                    }
+                }
+                resolve({
+                    ok: res.statusCode >= 200 && res.statusCode < 300,
+                    status: res.statusCode,
+                    text: () => Promise.resolve(data),
+                    json: () => Promise.resolve(JSON.parse(data))
+                });
+            });
         });
         req.on('error', reject);
         req.setTimeout(timeoutMs, () => {
@@ -191,6 +213,156 @@ async function fetchSHN_AlturasHorarias(cod = 'LPLA', nombrePuerto = 'La Plata',
     } catch(e) { console.log(`  ⚠️ Aviso HTML SHN ${cod}: ${e.message}`); }
 
     return null;
+}
+
+// --- HELPER SHN: AVISOS, ALERTAS Y CESES DEL RÍO DE LA PLATA (AACRIOPLA.asp) ---
+function decodificarEntidadesHTML(texto) {
+    if (!texto) return '';
+    const mapa = {
+        '&nbsp;': ' ', '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'",
+        '&aacute;': 'á', '&eacute;': 'é', '&iacute;': 'í', '&oacute;': 'ó', '&uacute;': 'ú',
+        '&Aacute;': 'Á', '&Eacute;': 'É', '&Iacute;': 'Í', '&Oacute;': 'Ó', '&Uacute;': 'Ú',
+        '&ntilde;': 'ñ', '&Ntilde;': 'Ñ', '&uuml;': 'ü', '&Uuml;': 'Ü',
+        '&deg;': '°', '&ordm;': 'º', '&ordf;': 'ª', '&ndash;': '-', '&mdash;': '—'
+    };
+    return texto
+        .replace(/&[a-zA-Z]+;|&#\d+;/g, ent => {
+            if (mapa[ent]) return mapa[ent];
+            const num = ent.match(/^&#(\d+);$/);
+            return num ? String.fromCharCode(parseInt(num[1], 10)) : ent;
+        });
+}
+
+function extraerPicoPuertoAAC(texto, regexPuerto) {
+    const mPuerto = regexPuerto.exec(texto);
+    if (!mPuerto) return null;
+    // Analizar una ventana acotada posterior al nombre del puerto (180 caracteres)
+    const ventana = texto.substring(mPuerto.index, mPuerto.index + 180);
+    const mAlt = ventana.match(/([-+]?\d+[.,]\d{1,2})\s*(?:metros?|mts?\.?|m\b)/i);
+    const mHora = ventana.match(/(?:a\s+las\s+|hora[s]?\s*:?\s*|hs\.?\s*)?(\d{1,2}:\d{2})/i);
+    if (!mAlt) return null;
+    const altura = parseFloat(mAlt[1].replace(',', '.'));
+    if (isNaN(altura)) return null;
+    return {
+        altura: altura.toFixed(2),
+        hora: mHora ? mHora[1] : null
+    };
+}
+
+async function fetchSHN_AACRIOPLA(datosAnteriores = null) {
+    try {
+        console.log("  → Consultando Avisos, Alertas y Ceses SHN (AACRIOPLA.asp)...");
+        const res = await requestHttps(urlAACRioPla, 15000);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const html = await res.text();
+
+        // Limpiar scripts/estilos y conservar estructura de párrafos/líneas
+        const limpio = decodificarEntidadesHTML(
+            html
+                .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+                .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+                .replace(/<br\s*\/?>/gi, '\n')
+                .replace(/<\/(?:p|div|tr|li|h[1-6]|td)>/gi, '\n')
+                .replace(/<[^>]+>/g, ' ')
+        )
+            .replace(/[ \t\r]+/g, ' ')
+            .replace(/\n\s*\n+/g, '\n')
+            .trim();
+
+        // 1. Caso habitual: sin avisos ni alertas vigentes
+        if (/NO\s+HAY\s+NING[UÚ]N\s+AVISO|NO\s+SE\s+REGISTRAN\s+AVISOS|SIN\s+AVISOS\s+VIGENTES/i.test(limpio)) {
+            console.log("  ✅ SHN AACRIOPLA: Sin avisos ni alertas vigentes.");
+            return {
+                activo: false,
+                tipo: "normal",
+                nivelAlerta: "verde",
+                titulo: "Sin avisos ni alertas vigentes (SHN)",
+                emision: null,
+                comunicado: "El Centro de Prevención de Crecidas del SHN no registra avisos, alertas ni ceses vigentes para el Río de la Plata.",
+                pronosticosPuertos: {},
+                fuente: "SHN - Centro de Prevención de Crecidas",
+                urlOficial: urlAACRioPla,
+                actualizadoEn: new Date().toISOString()
+            };
+        }
+
+        // 2. Detectar si existe un comunicado activo (Alerta, Aviso de Crecida/Bajante o Cese)
+        const inicioMatch = limpio.match(/(?:CENTRO\s+DE\s+PREVENCI[ÓO]N\s+DE\s+CRECIDAS|ALERTA\s+(?:DE\s+)?(?:CRECIDA|BAJANTE)|AVISO\s+(?:DE\s+)?(?:CRECIDA|BAJANTE)|CESE\s+(?:DE\s+)?(?:ALERTA|AVISO))[\s\S]*/i);
+        if (!inicioMatch) {
+            throw new Error("Formato de página AACRIOPLA no reconocido");
+        }
+
+        // Acotar el bloque para omitir pies de página institucionales si aparecen
+        let bloque = inicioMatch[0]
+            .replace(/(?:Servicio\s+de\s+Hidrograf[íi]a\s+Naval\s*[-–]\s*Ministerio\s+de\s+Defensa|Todos\s+los\s+derechos\s+reservados|Av\.\s*Montes\s+de\s+Oca)[\s\S]*$/i, '')
+            .trim();
+
+        // Determinar tipo y severidad
+        const primerasLineas = bloque.substring(0, 260);
+        let tipo = "crecida";
+        let nivelAlerta = "naranja";
+        if (/\bCESE\b/i.test(primerasLineas)) {
+            tipo = "cese";
+            nivelAlerta = "verde";
+        } else if (/\bALERTA\b/i.test(primerasLineas)) {
+            tipo = "alerta";
+            nivelAlerta = "rojo";
+        } else if (/\bBAJANTE\b/i.test(primerasLineas)) {
+            tipo = "bajante";
+            nivelAlerta = "amarillo";
+        }
+
+        // Extraer título del comunicado
+        const mTitulo = bloque.match(/((?:ALERTA|AVISO|CESE)[^\n]{0,110})/i);
+        const tituloPorDefecto = {
+            alerta: "ALERTA OFICIAL DE CRECIDA — RÍO DE LA PLATA (SHN)",
+            crecida: "AVISO OFICIAL DE CRECIDA — RÍO DE LA PLATA (SHN)",
+            bajante: "AVISO OFICIAL DE BAJANTE — RÍO DE LA PLATA (SHN)",
+            cese: "CESE DE AVISO / ALERTA — RÍO DE LA PLATA (SHN)"
+        }[tipo];
+        const titulo = mTitulo ? mTitulo[1].trim() : tituloPorDefecto;
+
+        // Extraer fecha/hora de emisión si está presente
+        const mEmision = bloque.match(/(\d{1,2}\/\d{1,2}\/\d{2,4}(?:\s*(?:a\s+las\s+|[-–]\s*)?\d{1,2}:\d{2}(?:\s*hs\.?)?)?)/i)
+            || bloque.match(/(\d{1,2}\s+de\s+[a-záéíóú]+(?:\s+de\s+\d{4})?(?:\s*(?:a\s+las\s+|[-–]\s*)?\d{1,2}:\d{2}(?:\s*hs\.?)?)?)/i);
+        const emision = mEmision ? mEmision[1].trim() : null;
+
+        // Extraer alturas pico pronosticadas por puerto
+        const pronosticosPuertos = {};
+        if (tipo !== 'cese') {
+            const picoLP = extraerPicoPuertoAAC(bloque, /(?:PUERTO\s+(?:DE\s+)?)?LA\s+PLATA/i);
+            const picoBA = extraerPicoPuertoAAC(bloque, /(?:PUERTO\s+(?:DE\s+)?)?BUENOS\s+AIRES|D[ÁA]RSENA\s*F/i);
+            const picoSF = extraerPicoPuertoAAC(bloque, /(?:PUERTO\s+(?:DE\s+)?)?SAN\s+FERNANDO/i);
+            const picoMG = extraerPicoPuertoAAC(bloque, /(?:ISLA\s+)?MART[ÍI]N\s+GARC[ÍI]A/i);
+            if (picoLP) pronosticosPuertos.laplata = picoLP;
+            if (picoBA) pronosticosPuertos.buenosaires = picoBA;
+            if (picoSF) pronosticosPuertos.sanfernando = picoSF;
+            if (picoMG) pronosticosPuertos.martingarcia = picoMG;
+        }
+
+        const comunicado = bloque.length > 1400 ? bloque.substring(0, 1400).trim() + '…' : bloque;
+
+        console.log(`  🚨 SHN AACRIOPLA ACTIVO [${tipo.toUpperCase()}]: ${titulo}`);
+        return {
+            activo: true,
+            tipo,
+            nivelAlerta,
+            titulo,
+            emision,
+            comunicado,
+            pronosticosPuertos,
+            fuente: "SHN - Centro de Prevención de Crecidas",
+            urlOficial: urlAACRioPla,
+            actualizadoEn: new Date().toISOString()
+        };
+    } catch (e) {
+        console.log(`  ⚠️ Error consultando SHN AACRIOPLA: ${e.message}`);
+        if (datosAnteriores?.avisoOficialSHN) {
+            console.log("  ↩️ Manteniendo último estado conocido de AACRIOPLA.");
+            return datosAnteriores.avisoOficialSHN;
+        }
+        return null;
+    }
 }
 
 // --- HELPERS INA ---
@@ -518,10 +690,13 @@ async function fetchPronosticosINA(datosAnteriores = null) {
 }
 
 // --- HELPER PRONÓSTICO DE SUDESTADA (RÍO DE LA PLATA) ---
-function calcularPronosticoSudestada(lpDatos, pronostico, viento) {
+function calcularPronosticoSudestada(lpDatos, pronostico, viento, avisoOficialSHN = null) {
     const alturaActual = lpDatos ? parseFloat(lpDatos.altura) : 0;
     const pleamar = pronostico?.pleamar;
     const pleamarAlt = pleamar ? parseFloat(pleamar.altura) : 0;
+    const picoOficialLP = avisoOficialSHN?.activo && avisoOficialSHN?.pronosticosPuertos?.laplata
+        ? parseFloat(avisoOficialSHN.pronosticosPuertos.laplata.altura)
+        : 0;
     const velViento = viento ? parseFloat(viento.velocidad) : 0;
     const dirViento = viento?.direccion || "";
 
@@ -529,8 +704,8 @@ function calcularPronosticoSudestada(lpDatos, pronostico, viento) {
     const esVientoSudeste = /SE|Sureste|Sur|SSE|ESE/i.test(dirViento) && velViento >= 20;
     const esVientoFuerte = esVientoSudeste && velViento >= 35;
 
-    // Altura crítica proyectada (considera la próxima pleamar o el nivel actual)
-    const alturaProyectada = Math.max(alturaActual, pleamarAlt);
+    // Altura crítica proyectada (considera el pico oficial SHN CPC, la próxima pleamar o el nivel actual)
+    const alturaProyectada = Math.max(alturaActual, pleamarAlt, picoOficialLP);
 
     let estado = "sin_riesgo";
     let nivelAlerta = "verde";
@@ -539,7 +714,18 @@ function calcularPronosticoSudestada(lpDatos, pronostico, viento) {
         ? `Pleamar máxima prevista: ${pleamarAlt.toFixed(2)}m (${pleamar.fecha} a las ${pleamar.hora} hs). Viento: ${velViento} km/h ${dirViento}. Condiciones habituales de marea.`
         : "Nivel de marea dentro de parámetros habituales.";
 
-    if (alturaProyectada >= 2.80) {
+    if (avisoOficialSHN && avisoOficialSHN.activo && (avisoOficialSHN.tipo === 'alerta' || avisoOficialSHN.tipo === 'crecida')) {
+        const esCritica = avisoOficialSHN.tipo === 'alerta' || alturaProyectada >= 2.80;
+        estado = esCritica ? "alerta_critica" : "alerta_preventiva";
+        nivelAlerta = esCritica ? "rojo" : "naranja";
+        titulo = esCritica
+            ? `🚨 ${avisoOficialSHN.titulo}`
+            : `⚠️ ${avisoOficialSHN.titulo}`;
+        const picoTxt = avisoOficialSHN.pronosticosPuertos?.laplata
+            ? ` Pico estimado en La Plata: ${avisoOficialSHN.pronosticosPuertos.laplata.altura}m${avisoOficialSHN.pronosticosPuertos.laplata.hora ? ` a las ${avisoOficialSHN.pronosticosPuertos.laplata.hora} hs` : ''}.`
+            : '';
+        mensaje = `Boletín oficial vigente del Centro de Prevención de Crecidas (SHN).${picoTxt} Viento actual: ${velViento} km/h ${dirViento}.`;
+    } else if (alturaProyectada >= 2.80) {
         estado = "alerta_critica";
         nivelAlerta = "rojo";
         titulo = "🚨 ALERTA ROJA: PREVISIÓN DE SUDESTADA CRÍTICA";
@@ -1156,10 +1342,14 @@ function parseAGPSE(txtDat) {
             mgDatos = datosAnteriores.martingarcia;
         }
 
-        // ---- 7. PRONÓSTICOS HIDROLÓGICOS INA Y PREVISIÓN DE SUDESTADA ----
+        // ---- 9. AVISOS, ALERTAS Y CESES OFICIALES SHN (AACRIOPLA.asp) ----
+        console.log("\n[SHN] Consultando Avisos, Alertas y Ceses del Río de la Plata...");
+        const avisoOficialSHN = await fetchSHN_AACRIOPLA(datosAnteriores);
+
+        // ---- 10. PRONÓSTICOS HIDROLÓGICOS INA Y PREVISIÓN DE SUDESTADA ----
         console.log("\n[INA] Obteniendo Pronósticos Hidrológicos Oficiales del INA...");
         const pronosticosINA = await fetchPronosticosINA(datosAnteriores);
-        const pronosticoSudestada = calcularPronosticoSudestada(lpDatos, pronostico, viento);
+        const pronosticoSudestada = calcularPronosticoSudestada(lpDatos, pronostico, viento, avisoOficialSHN);
 
         // ---- GENERAR data.json PARA EL SITIO WEB ----
         const dataJson = {
@@ -1169,6 +1359,7 @@ function parseAGPSE(txtDat) {
             laplata:     lpDatos,
             viento,
             pronostico,
+            avisoOficialSHN,
             pronosticoSudestada,
             pronosticosINA,
             iguazu:      igDatos,

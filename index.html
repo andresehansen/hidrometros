@@ -117,6 +117,7 @@
     --verde-border:#86efac;
     --naranja-alerta:#9a3412;
     --naranja-bg:#ffedd5;
+    --naranja-border:#fdba74;
     --amarillo-alerta:#854d0e;
     --amarillo-bg:#fef9c3;
     --amarillo-border:#fde047;
@@ -145,6 +146,7 @@
     --verde-border:#22c55e;
     --naranja-alerta:#fdba74;
     --naranja-bg:#431407;
+    --naranja-border:#9a3412;
     --amarillo-alerta:#fde047;
     --amarillo-bg:#422006;
     --amarillo-border:#713f12;
@@ -334,6 +336,155 @@
   .banner-texto strong {
     font-weight: 800;
   }
+
+  /* Módulo de Avisos, Alertas y Ceses Oficiales SHN (AACRIOPLA) */
+  .aviso-shn-card {
+    border-radius: var(--radio);
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--sombra);
+    border: 2px solid var(--borde-sub);
+    background: var(--fondo-tarjeta);
+    animation: fadeIn .4s ease both;
+  }
+  .aviso-shn-card.normal {
+    padding: 12px 18px;
+    background: var(--fondo-tarjeta);
+    border: 1.5px solid var(--verde-border);
+    border-left: 6px solid var(--verde-ok);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.94rem;
+    color: var(--texto);
+  }
+  .aviso-shn-card.cese {
+    background: var(--azul-claro);
+    border-color: var(--azul-medio);
+    border-left: 6px solid var(--azul-medio);
+    color: var(--azul-rio);
+  }
+  .aviso-shn-card.crecida {
+    background: var(--naranja-bg);
+    border-color: var(--naranja-border);
+    border-left: 6px solid var(--naranja-alerta);
+    color: var(--naranja-alerta);
+  }
+  .aviso-shn-card.bajante {
+    background: var(--amarillo-bg);
+    border-color: var(--amarillo-border);
+    border-left: 6px solid var(--amarillo-alerta);
+    color: var(--amarillo-alerta);
+  }
+  .aviso-shn-card.alerta {
+    background: var(--rojo-bg);
+    border-color: var(--rojo-border);
+    border-left: 6px solid var(--rojo-evacuacion);
+    color: var(--rojo-evacuacion);
+  }
+  .aviso-shn-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .aviso-shn-titulo {
+    font-family: 'Merriweather', serif;
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  .aviso-shn-emision {
+    font-size: 0.85rem;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-top: 2px;
+  }
+  .aviso-shn-picos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .aviso-shn-pico-item {
+    background: var(--fondo-tarjeta);
+    color: var(--texto);
+    border: 1px solid var(--borde-sub);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .aviso-shn-pico-puerto {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-sub);
+    margin-bottom: 3px;
+  }
+  .aviso-shn-pico-valor {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--azul-rio);
+  }
+  .aviso-shn-pico-hora {
+    font-size: 0.82rem;
+    color: var(--color-sub);
+    margin-top: 2px;
+  }
+  .aviso-shn-texto {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    white-space: pre-line;
+    background: rgba(255,255,255,0.55);
+    color: var(--texto);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 8px;
+  }
+  [data-tema="oscuro"] .aviso-shn-texto {
+    background: rgba(15,23,42,0.55);
+  }
+  .aviso-shn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--azul-medio);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .aviso-shn-link:hover {
+    text-decoration: underline;
+  }
+  .aviso-shn-puerto-pill {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.93rem;
+    line-height: 1.45;
+    font-weight: 600;
+    border: 1.5px solid var(--naranja-border);
+    background: var(--naranja-bg);
+    color: var(--naranja-alerta);
+  }
+  .aviso-shn-puerto-pill.alerta {
+    border-color: var(--rojo-border);
+    background: var(--rojo-bg);
+    color: var(--rojo-evacuacion);
+  }
+  .aviso-shn-puerto-pill.bajante {
+    border-color: var(--amarillo-border);
+    background: var(--amarillo-bg);
+    color: var(--amarillo-alerta);
+  }
+  body.modo-letra-grande .aviso-shn-card { font-size: 1.12rem; }
+  body.modo-letra-grande .aviso-shn-titulo { font-size: 1.3rem; }
+  body.modo-letra-grande .aviso-shn-pico-valor { font-size: 1.65rem; }
 
   /* Módulo de Alerta Temprana en Cascada (Río Uruguay) */
   .tarjeta.tarjeta-cascada {
@@ -1605,6 +1756,30 @@ function renderTablaHistorial(hist, nombrePuerto) {
 // ─────────────────────────────────────────────────────────────
 // TARJETAS DE PUERTOS
 // ─────────────────────────────────────────────────────────────
+function escaparHTML(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function renderPicoOficialSHN(keyPuerto) {
+  const aviso = datosActuales?.avisoOficialSHN;
+  if (!aviso || !aviso.activo || aviso.tipo === 'cese') return '';
+  const pico = aviso.pronosticosPuertos?.[keyPuerto];
+  if (!pico || !pico.altura) return '';
+  const icono = aviso.tipo === 'alerta' ? '🚨' : '⚠️';
+  const etiqueta = aviso.tipo === 'bajante' ? 'Pronóstico oficial de bajante (SHN - CPC)' : 'Pronóstico oficial de crecida (SHN - CPC)';
+  const horaTxt = pico.hora ? ` hacia las <strong>${escaparHTML(pico.hora)} hs</strong>` : '';
+  return `
+    <div class="aviso-shn-puerto-pill ${escaparHTML(aviso.tipo)}">
+      ${icono} <strong>${etiqueta}:</strong> Pico estimado de <strong>${escaparHTML(pico.altura)} m</strong>${horaTxt}.
+    </div>`;
+}
+
 function tarjetaLP(d, viento, pron, sudestada) {
   const alerta = (d && d.alerta !== undefined) ? d.alerta : DEFAULTS_PUERTO.laplata.alerta;
   const evacuacion = (d && d.evacuacion !== undefined) ? d.evacuacion : DEFAULTS_PUERTO.laplata.evacuacion;
@@ -1649,6 +1824,7 @@ function tarjetaLP(d, viento, pron, sudestada) {
     <div class="tarjeta-titulo">La Plata</div>
     <div class="tarjeta-fecha">📅 ${d ? fechaLegible(d.fechaStr) : '—'}</div>
     ${sudestadaHTML}
+    ${renderPicoOficialSHN('laplata')}
     <div class="dato-fila"><div class="dato-icono">📏</div><div class="dato-contenido">
       <div class="dato-etiqueta">Altura del río ${renderTooltip('lp-altura', 'Medición del mareógrafo oficial en el Puerto La Plata con respaldo del SHN.')}</div>
       ${renderVisorAltura(d, alerta, evacuacion)}
@@ -1995,6 +2171,7 @@ function tarjetaRio(nombre, d, idChart, keyPuerto) {
   return `<div class="tarjeta estado-${estado}" id="tarjeta-${keyPuerto}">
     <div class="tarjeta-titulo">${nombre}</div>
     <div class="tarjeta-fecha">📅 ${d ? fechaLegible(d.fechaStr) : '—'}</div>
+    ${renderPicoOficialSHN(keyPuerto)}
     <div class="dato-fila"><div class="dato-icono">📏</div><div class="dato-contenido">
       <div class="dato-etiqueta">Altura del río</div>
       ${renderVisorAltura(d, alerta, evacuacion)}
@@ -2321,6 +2498,79 @@ function renderBannerAlertas(d) {
 }
 
 // ─────────────────────────────────────────────────────────────
+// MÓDULO DE AVISOS, ALERTAS Y CESES OFICIALES SHN (AACRIOPLA)
+// ─────────────────────────────────────────────────────────────
+function renderAvisoOficialSHN(aviso) {
+  const urlOficial = aviso?.urlOficial || 'https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp';
+  if (!aviso) {
+    return `<div id="bloque-aviso-shn" style="display:none;"></div>`;
+  }
+
+  if (!aviso.activo) {
+    return `
+      <div id="bloque-aviso-shn" class="aviso-shn-card normal" role="status">
+        <div>
+          <strong>⚓ Centro de Prevención de Crecidas (SHN):</strong>
+          Sin avisos ni alertas oficiales vigentes para el Río de la Plata.
+        </div>
+        <a href="${escaparHTML(urlOficial)}" target="_blank" rel="noopener" class="aviso-shn-link">Boletín oficial SHN ↗</a>
+      </div>`;
+  }
+
+  const iconos = { alerta: '🚨', crecida: '⚠️', bajante: '⚠️', cese: '✅' };
+  const icono = iconos[aviso.tipo] || '⚠️';
+  const clase = ['alerta', 'crecida', 'bajante', 'cese'].includes(aviso.tipo) ? aviso.tipo : 'crecida';
+
+  const nombresPuertos = [
+    ['laplata', 'Puerto La Plata'],
+    ['buenosaires', 'Buenos Aires (Dársena F)'],
+    ['sanfernando', 'San Fernando'],
+    ['martingarcia', 'Isla Martín García']
+  ];
+
+  const picosItems = nombresPuertos
+    .filter(([k]) => aviso.pronosticosPuertos && aviso.pronosticosPuertos[k]?.altura)
+    .map(([k, nombre]) => {
+      const p = aviso.pronosticosPuertos[k];
+      return `
+        <div class="aviso-shn-pico-item">
+          <div class="aviso-shn-pico-puerto">${nombre}</div>
+          <div class="aviso-shn-pico-valor">${escaparHTML(p.altura)} m</div>
+          ${p.hora ? `<div class="aviso-shn-pico-hora">Pico est.: ${escaparHTML(p.hora)} hs</div>` : ''}
+        </div>`;
+    }).join('');
+
+  const picosHTML = picosItems ? `<div class="aviso-shn-picos">${picosItems}</div>` : '';
+  const emisionHTML = aviso.emision ? `<div class="aviso-shn-emision">Emitido: ${escaparHTML(aviso.emision)} • Fuente: SHN (Centro de Prevención de Crecidas)</div>` : `<div class="aviso-shn-emision">Fuente oficial: Servicio de Hidrografía Naval (CPC)</div>`;
+
+  let comunicadoHTML = '';
+  if (aviso.comunicado) {
+    if (aviso.comunicado.length > 360) {
+      comunicadoHTML = `
+        <details id="details-aviso-shn" style="margin-top:8px;">
+          <summary style="cursor:pointer;font-weight:700;">Ver comunicado oficial completo del SHN</summary>
+          <div class="aviso-shn-texto">${escaparHTML(aviso.comunicado)}</div>
+        </details>`;
+    } else {
+      comunicadoHTML = `<div class="aviso-shn-texto">${escaparHTML(aviso.comunicado)}</div>`;
+    }
+  }
+
+  return `
+    <div id="bloque-aviso-shn" class="aviso-shn-card ${clase}" role="alert">
+      <div class="aviso-shn-header">
+        <div>
+          <div class="aviso-shn-titulo">${icono} ${escaparHTML(aviso.titulo)}</div>
+          ${emisionHTML}
+        </div>
+        <a href="${escaparHTML(urlOficial)}" target="_blank" rel="noopener" class="aviso-shn-link">Ver en hidro.gov.ar ↗</a>
+      </div>
+      ${picosHTML}
+      ${comunicadoHTML}
+    </div>`;
+}
+
+// ─────────────────────────────────────────────────────────────
 // DETECCIÓN DE CAMBIOS DE ESTADO PARA NOTIFICACIONES
 // ─────────────────────────────────────────────────────────────
 function detectarCambiosDeEstado(nuevoD) {
@@ -2373,6 +2623,19 @@ function detectarCambiosDeEstado(nuevoD) {
       anunciarAriaLive(nuevoD.pronosticoSudestada.mensaje);
     }
     window.estadoSudestadaPrevio = nuevoD.pronosticoSudestada.estado;
+  }
+
+  if (nuevoD.avisoOficialSHN) {
+    const av = nuevoD.avisoOficialSHN;
+    const claveSHN = `${av.activo}:${av.tipo}:${av.titulo}`;
+    if (!esCargaInicial && av.activo && av.tipo !== 'cese' && window.avisoSHNPrevio && window.avisoSHNPrevio !== claveSHN) {
+      const tipoToast = av.tipo === 'alerta' ? 'evacuacion' : 'alerta';
+      lanzarNotificacion(`⚓ ${av.titulo}`, av.comunicado || 'Nuevo boletín oficial del Centro de Prevención de Crecidas (SHN).');
+      mostrarToast(`SHN Oficial: ${av.titulo}`, tipoToast);
+      reproducirAlertaSonora();
+      anunciarAriaLive(`Boletín oficial SHN: ${av.titulo}`);
+    }
+    window.avisoSHNPrevio = claveSHN;
   }
 
   estadosPuertosPrevios = nuevosEstados;
@@ -2475,6 +2738,7 @@ async function cargarDatos(esAuto = false) {
         if (tempDiv.firstElementChild) panel.insertBefore(tempDiv.firstElementChild, panel.firstChild);
       }
 
+      actualizarTarjetaEnLugar('bloque-aviso-shn', renderAvisoOficialSHN(d.avisoOficialSHN));
       actualizarTarjetaEnLugar('tarjeta-laplata', tarjetaLP(d.laplata, d.viento, d.pronostico, d.pronosticoSudestada));
       actualizarTarjetaEnLugar('tarjeta-iguazu', tarjetaRio('Iguazú', d.iguazu, 'iguazu', 'iguazu'));
       actualizarTarjetaEnLugar('tarjeta-saltogrande', tarjetaSaltoGrande(d.saltogrande));
@@ -2487,6 +2751,7 @@ async function cargarDatos(esAuto = false) {
       actualizarTarjetaEnLugar('tarjeta-pronosticos-ina', tarjetaPronosticosINA(d.pronosticosINA));
     } else {
       panel.innerHTML = renderBannerAlertas(d) +
+                        renderAvisoOficialSHN(d.avisoOficialSHN) +
                         tarjetaLP(d.laplata, d.viento, d.pronostico, d.pronosticoSudestada) + 
                         tarjetaRio('Iguazú', d.iguazu, 'iguazu', 'iguazu') + 
                         tarjetaSaltoGrande(d.saltogrande) + 
