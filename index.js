@@ -36,6 +36,14 @@ function formatoFechaAPI(fecha) {
     return `${fecha.getFullYear()}-${(fecha.getMonth()+1).toString().padStart(2,'0')}-${fecha.getDate().toString().padStart(2,'0')}`;
 }
 
+function parseFechaArgentina(fechaStr, horaStr) {
+    if (!fechaStr || !horaStr) return null;
+    const [d, m, y] = fechaStr.split('/');
+    const [hh, mm]  = horaStr.split(':');
+    if (!d || !m || !y || !hh || !mm) return null;
+    return new Date(`${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}T${hh.padStart(2, '0')}:${mm.padStart(2, '0')}:00-03:00`);
+}
+
 function esAntiguo(fechaMedicion, maxHoras = 24) {
     if (!fechaMedicion) return false;
     const t = fechaMedicion instanceof Date ? fechaMedicion.getTime() : new Date(fechaMedicion).getTime();
@@ -44,7 +52,7 @@ function esAntiguo(fechaMedicion, maxHoras = 24) {
 }
 
 // Request HTTP/HTTPS robusto que tolera certificados autofirmados/viejos, redirecciones y charset ISO-8859-1 (ASP)
-function requestHttps(url, timeoutMs = 15000, redirectsLeft = 3) {
+function requestHttps(url, timeoutMs = 15000, extraHeaders = {}, redirectsLeft = 3) {
     return new Promise((resolve, reject) => {
         const u = new URL(url);
         const options = {
@@ -57,7 +65,8 @@ function requestHttps(url, timeoutMs = 15000, redirectsLeft = 3) {
                 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
                 'Accept': 'application/json,text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
                 'Accept-Language': 'es-AR,es;q=0.9,en;q=0.8',
-                'Cache-Control': 'no-cache'
+                'Cache-Control': 'no-cache',
+                ...extraHeaders
             }
         };
         const client = u.protocol === 'https:' ? https : http;
@@ -65,7 +74,7 @@ function requestHttps(url, timeoutMs = 15000, redirectsLeft = 3) {
             if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirectsLeft > 0) {
                 const nextUrl = new URL(res.headers.location, url).toString();
                 res.resume();
-                return resolve(requestHttps(nextUrl, timeoutMs, redirectsLeft - 1));
+                return resolve(requestHttps(nextUrl, timeoutMs, extraHeaders, redirectsLeft - 1));
             }
             const chunks = [];
             res.on('data', chunk => chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)));
@@ -100,17 +109,85 @@ function requestHttps(url, timeoutMs = 15000, redirectsLeft = 3) {
     });
 }
 
-// --- HELPER SHN (SERVICIO DE HIDROGRAFÍA NAVAL - ALTURAS HORARIAS) ---
-async function fetchSHN_AlturasHorarias(cod = 'LPLA', nombrePuerto = 'La Plata', regexNombreHTML = null) {
+// --- HELPER SHN (SERVICIO DE HIDROGRAFÍA NAVAL - ALTURAS DE MAREA / api.shn.gob.ar) ---
+let cacheSHNMareas = null;
+let shnMareasConsultado = false;
+
+async function obtenerDatosSHNMareas() {
+    if (shnMareasConsultado) return cacheSHNMareas;
+    shnMareasConsultado = true;
+    const headersSHN = {
+        'Origin': 'https://www.hidro.gob.ar',
+        'Referer': 'https://www.hidro.gob.ar/oceanografia/AlturasMareas.asp',
+        'Accept': 'application/json'
+    };
+    try {
+        console.log("  → Consultando API oficial SHN (api.shn.gob.ar/altura-mareas/)...");
+        const res = await requestHttps('https://api.shn.gob.ar/altura-mareas/', 12000, headersSHN);
+        if (res.ok) {
+            const json = await res.json();
+            cacheSHNMareas = Array.isArray(json?.data) ? json.data : null;
+            if (cacheSHNMareas) {
+                console.log(`  ✅ API SHN Altura Mareas: ${cacheSHNMareas.length} intervalos recibidos.`);
+            }
+        } else {
+            console.log(`  ⚠️ API SHN Altura Mareas: HTTP ${res.status}`);
+        }
+    } catch (e) {
+        console.log(`  ⚠️ Aviso API SHN Altura Mareas: ${e.message}`);
+    }
+    return cacheSHNMareas;
+}
+
+async function fetchSHN_AlturasHorarias(cod = 'LPLA', nombrePuerto = 'La Plata') {
+    // 1. Intentar nueva API oficial api.shn.gob.ar/altura-mareas/ (una sola consulta cacheada para todas las estaciones)
+    try {
+        const intervalos = await obtenerDatosSHNMareas();
+        if (intervalos && intervalos.length > 0) {
+            const historial = [];
+            for (const bloque of intervalos) {
+                const valores = Array.isArray(bloque?.valores) ? bloque.valores : [];
+                const item = valores.find(v => v?.estacion?.codigo?.toUpperCase() === cod.toUpperCase());
+                if (item && item.altura !== null && item.altura !== undefined && !isNaN(parseFloat(item.altura))) {
+                    const fhRaw = item.fechaHora || bloque.intervalo;
+                    const fh = formatearFechaHoraSHN(fhRaw);
+                    if (fh.fecha && fh.hora) {
+                        historial.push({
+                            altura: parseFloat(item.altura).toFixed(2),
+                            fechaStr: fh.fecha,
+                            horaStr: fh.hora,
+                            iso: fhRaw
+                        });
+                    }
+                }
+            }
+            if (historial.length > 0) {
+                // Ordenar cronológicamente y tomar la lectura más reciente
+                historial.sort((a, b) => new Date(a.iso) - new Date(b.iso));
+                const ult = historial[historial.length - 1];
+                const fechaMed = parseFechaArgentina(ult.fechaStr, ult.horaStr);
+                const antiguo = esAntiguo(fechaMed, 3);
+                console.log(`  ✅ SHN API ${nombrePuerto} (${cod}): ${ult.altura}m @ ${ult.fechaStr} ${ult.horaStr}`);
+                return {
+                    altura: ult.altura,
+                    horaStr: ult.horaStr,
+                    fechaStr: ult.fechaStr,
+                    fuente: 'SHN',
+                    antiguo,
+                    historialLecturas: historial.map(({ altura, fechaStr, horaStr }) => ({ altura, fechaStr, horaStr }))
+                };
+            }
+        }
+    } catch (e) { console.log(`  ⚠️ Error procesando SHN ${cod}: ${e.message}`); }
+
+    // 2. Fallback a API v1 clásica (hidro.gob.ar/api/v1/AlturasHorarias)
     const ahora = obtenerHoraArgentina();
     const pad = v => v.toString().padStart(2, '0');
     const fechaReq = `${ahora.getFullYear()}${pad(ahora.getMonth() + 1)}${pad(ahora.getDate())}${pad(ahora.getHours())}${pad(ahora.getMinutes())}`;
-    
-    // 1. Intentar API REST v1 oficial (dominio canónico hidro.gov.ar)
     try {
-        console.log(`  → SHN API v1 para ${cod} (${fechaReq})...`);
-        const url = `https://www.hidro.gov.ar/api/v1/AlturasHorarias/${cod}/${fechaReq}`;
-        const res = await requestHttps(url, 12000);
+        console.log(`  → SHN API v1 fallback para ${cod} (${fechaReq})...`);
+        const url = `https://www.hidro.gob.ar/api/v1/AlturasHorarias/${cod}/${fechaReq}`;
+        const res = await requestHttps(url, 10000);
         if (res.ok) {
             const data = await res.json();
             const lecturas = data.lecturas || [];
@@ -123,7 +200,6 @@ async function fetchSHN_AlturasHorarias(cod = 'LPLA', nombrePuerto = 'La Plata',
                 const fechaStr = `${d}/${m}/${y}`;
                 const altStr = parseFloat(ult.altura).toFixed(2);
                 const antiguo = esAntiguo(fechaMed, 3);
-                
                 const historial = lecturas.map(l => {
                     const [dp, tp] = l.fecha.split('T');
                     const [ly, lm, ld] = dp.split('-');
@@ -133,8 +209,7 @@ async function fetchSHN_AlturasHorarias(cod = 'LPLA', nombrePuerto = 'La Plata',
                         horaStr: tp.substring(0, 5)
                     };
                 });
-                
-                console.log(`  ✅ SHN API ${nombrePuerto}: ${altStr}m @ ${fechaStr} ${hhmm}`);
+                console.log(`  ✅ SHN API v1 ${nombrePuerto}: ${altStr}m @ ${fechaStr} ${hhmm}`);
                 return {
                     altura: altStr,
                     horaStr: hhmm,
@@ -144,74 +219,10 @@ async function fetchSHN_AlturasHorarias(cod = 'LPLA', nombrePuerto = 'La Plata',
                     historialLecturas: historial
                 };
             }
+        } else {
+            console.log(`  ⚠️ SHN API v1 ${cod}: HTTP ${res.status}`);
         }
-    } catch(e) { console.log(`  ⚠️ Aviso API SHN ${cod}: ${e.message}`); }
-
-    // 2. Fallback a tabla HTML de alturashorarias.asp (con https.request para evitar error TLS de fetch)
-    try {
-        console.log(`  → SHN HTML fallback para ${nombrePuerto}...`);
-        const url = 'https://www.hidro.gov.ar/oceanografia/alturashorarias.asp';
-        const res = await requestHttps(url, 15000);
-        if (res.ok) {
-            const html = await res.text();
-            const headerMatch = html.match(/<thead>[\s\S]*?<\/thead>/i) || html.match(/<tr[^>]*>[\s\S]*?<\/tr>/i);
-            const headers = [];
-            if (headerMatch) {
-                const thRegex = /<(?:th|td)[^>]*>\s*(\d{2}\/\d{2}\/\d{4})<br\s*\/?>(\d{2}:\d{2})\s*<\/(?:th|td)>/gi;
-                let m;
-                while ((m = thRegex.exec(headerMatch[0])) !== null) {
-                    headers.push({ fechaStr: m[1], horaStr: m[2] });
-                }
-            }
-
-            // Buscar fila por atributo data-estacion o por coincidencia con el nombre del puerto
-            let rowContent = null;
-            const rowByAttr = new RegExp(`data-estacion=['"]${cod}['"][\\s\\S]*?<\\/tr>`, 'i').exec(html);
-            if (rowByAttr) {
-                rowContent = rowByAttr[0];
-            } else if (regexNombreHTML) {
-                const trRegex = /<tr[^>]*>[\s\S]*?<\/tr>/gi;
-                let trMatch;
-                while ((trMatch = trRegex.exec(html)) !== null) {
-                    if (regexNombreHTML.test(trMatch[0])) {
-                        rowContent = trMatch[0];
-                        break;
-                    }
-                }
-            }
-
-            if (rowContent && headers.length > 0) {
-                const tdRegex = /<td[^>]*>\s*([-+]?\d+[\.,]\d{1,2})\s*<\/td>/gi;
-                const lecturas = [];
-                let m;
-                let i = 0;
-                while ((m = tdRegex.exec(rowContent)) !== null && i < headers.length) {
-                    lecturas.push({
-                        altura: parseFloat(m[1].replace(',', '.')).toFixed(2),
-                        fechaStr: headers[i].fechaStr,
-                        horaStr: headers[i].horaStr
-                    });
-                    i++;
-                }
-                if (lecturas.length > 0) {
-                    const ult = lecturas[0];
-                    const [d, m, y] = ult.fechaStr.split('/');
-                    const [hh, mm] = ult.horaStr.split(':');
-                    const fechaMed = new Date(+y, +m - 1, +d, +hh, +mm);
-                    const antiguo = esAntiguo(fechaMed, 3);
-                    console.log(`  ✅ SHN HTML ${nombrePuerto}: ${ult.altura}m @ ${ult.fechaStr} ${ult.horaStr}`);
-                    return {
-                        altura: ult.altura,
-                        horaStr: ult.horaStr,
-                        fechaStr: ult.fechaStr,
-                        fuente: 'SHN',
-                        antiguo,
-                        historialLecturas: lecturas.slice().reverse()
-                    };
-                }
-            }
-        }
-    } catch(e) { console.log(`  ⚠️ Aviso HTML SHN ${cod}: ${e.message}`); }
+    } catch (e) { console.log(`  ⚠️ Aviso API v1 SHN ${cod}: ${e.message}`); }
 
     return null;
 }
@@ -229,7 +240,11 @@ function formatearFechaHoraSHN(isoStr) {
 async function fetchSHN_AACRIOPLA(datosAnteriores = null) {
     try {
         console.log("  → Consultando API oficial de Avisos y Alertas SHN (api.shn.gob.ar)...");
-        const res = await requestHttps(urlApiAlertasSHN, 15000);
+        const res = await requestHttps(urlApiAlertasSHN, 12000, {
+            'Origin': 'https://www.hidro.gov.ar',
+            'Referer': 'https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp',
+            'Accept': 'application/json'
+        });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         const lista = Array.isArray(data) ? data : (data ? [data] : []);
@@ -330,11 +345,29 @@ async function fetchSHN_AACRIOPLA(datosAnteriores = null) {
         };
     } catch (e) {
         console.log(`  ⚠️ Error consultando API Alertas SHN: ${e.message}`);
-        if (datosAnteriores?.avisoOficialSHN) {
-            console.log("  ↩️ Manteniendo último estado conocido de alertas SHN.");
-            return datosAnteriores.avisoOficialSHN;
+        const prev = datosAnteriores?.avisoOficialSHN;
+        const prevEsBasura = !prev
+            || prev.titulo === 'ALERTAS'
+            || /pronomarea@hidro\.gov\.ar|Follow @SHN_ALERTAS/i.test(prev.comunicado || '');
+        const prevVigente = !prevEsBasura && prev.actualizadoEn && !esAntiguo(prev.actualizadoEn, 12);
+
+        if (prevVigente && prev.activo) {
+            console.log("  ↩️ Manteniendo último boletín oficial válido de SHN.");
+            return prev;
         }
-        return null;
+        return {
+            activo: false,
+            tipo: "no_disponible",
+            nivelAlerta: "info",
+            titulo: "Avisos y Alertas Oficiales del SHN (Río de la Plata)",
+            emision: null,
+            comunicado: `La API oficial del SHN restringe consultas automáticas desde servidores cloud (${e.message}). Consultá el boletín oficial vigente directamente en hidro.gov.ar.`,
+            pronosticosPuertos: {},
+            puertosDetalle: [],
+            fuente: "SHN - Centro de Prevención de Crecidas",
+            urlOficial: urlAACRioPla,
+            actualizadoEn: new Date().toISOString()
+        };
     }
 }
 
@@ -537,7 +570,7 @@ async function fetchPrefecturaPNA(nombrePuerto, regexSearch) {
             const year = '20' + parts[2];
             const fechaStr = `${day}/${month}/${year}`;
 
-            const fechaMed = new Date(+year, +month - 1, +day, +rawHora.substring(0, 2), +rawHora.substring(2, 4));
+            const fechaMed = parseFechaArgentina(fechaStr, horaStr);
             const antiguo = esAntiguo(fechaMed);
 
             console.log(`  ✅ PNA ${nombrePuerto}: ${alt}m @ ${fechaStr} ${horaStr}`);
@@ -857,14 +890,14 @@ function parseAGPSE(txtDat) {
                 req.end();
             });
             lpDatos = parseAGPSE(txtDat);
-            // Si AGPSE no actualiza hace más de 75 minutos, se conmuta a SHN para no demorar datos frescos
+            // Si AGPSE no actualiza hace más de 75 minutos (comparando con huso horario -03:00), se conmuta a SHN
             if (lpDatos) {
-                const [d, m, y] = lpDatos.fechaStr.split('/');
-                const [hh, mm]  = lpDatos.horaStr.split(':');
-                const fechaMed  = new Date(+y, +m - 1, +d, +hh, +mm);
+                const fechaMed = lpDatos.ts ? new Date(lpDatos.ts) : parseFechaArgentina(lpDatos.fechaStr, lpDatos.horaStr);
                 if (esAntiguo(fechaMed, 1.25)) {
                     console.log(`  ⚠️ AGPSE La Plata sin actualizar (${lpDatos.fechaStr} ${lpDatos.horaStr} - >75 min). Conmutando a SHN...`);
                     lpDatos = null;
+                } else {
+                    console.log(`  ✅ AGPSE La Plata: ${lpDatos.altura}m @ ${lpDatos.fechaStr} ${lpDatos.horaStr}`);
                 }
             }
         } catch (e) { console.log("⚠️ Error La Plata AGPSE:", e.message); }
@@ -873,7 +906,7 @@ function parseAGPSE(txtDat) {
         if (!lpDatos) {
             try {
                 console.log("  → Conmutando a SHN Alturas Horarias para La Plata...");
-                lpDatos = await fetchSHN_AlturasHorarias('LPLA', 'La Plata', /La Plata/i);
+                lpDatos = await fetchSHN_AlturasHorarias('LPLA', 'La Plata');
                 if (lpDatos && lpDatos.antiguo) lpDatos = null;
             } catch (e) {
                 console.log("⚠️ Error La Plata SHN:", e.message);
@@ -888,7 +921,7 @@ function parseAGPSE(txtDat) {
         // ---- VIENTO ----
         let viento = null;
         try {
-            const rc = await fetch(urlClima);
+            const rc = await fetch(urlClima, { signal: AbortSignal.timeout(10000) });
             const dc = await rc.json();
             viento = {
                 velocidad:   dc.current_weather.windspeed,
@@ -1012,7 +1045,7 @@ function parseAGPSE(txtDat) {
         // ---- 3. CONCORDIA ----
         let coDatos = null;
         try {
-            const r  = await fetch(urlConcordia);
+            const r  = await fetch(urlConcordia, { signal: AbortSignal.timeout(10000) });
             if (!r.ok) throw new Error("HTTP error");
             const t  = (await r.text()).replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ');
             const idx = t.indexOf("Concordia");
@@ -1022,9 +1055,7 @@ function parseAGPSE(txtDat) {
             const mF  = blq.match(/(\d{2}\/\d{2}\/\d{4})/);
             if (mA && mH && mF) {
                 const altVal = parseFloat(mA[1].replace(',', '.'));
-                const [d, m, y] = mF[1].split('/');
-                const [hh, mm]  = mH[1].split(':');
-                const fechaMed  = new Date(+y, +m - 1, +d, +hh, +mm);
+                const fechaMed = parseFechaArgentina(mF[1], mH[1]);
                 const antiguo   = esAntiguo(fechaMed);
                 if (!antiguo && !isNaN(altVal) && altVal > 0.5) {
                     coDatos = {
@@ -1069,9 +1100,7 @@ function parseAGPSE(txtDat) {
                 const mB = tCARU.match(/Salto Grande Aguas Abajo\s*(\d{2}\/\d{2}\/\d{4})\s*-\s*(\d{2}:\d{2})\s*(\d+[.,]\d{1,2})/i);
 
                 if (mA) {
-                    const [d, m, y] = mA[1].split('/');
-                    const [hh, mm]  = mA[2].split(':');
-                    const fechaMed  = new Date(+y, +m - 1, +d, +hh, +mm);
+                    const fechaMed = parseFechaArgentina(mA[1], mA[2]);
                     sgArribaDatos = {
                         altura:   mA[3].replace(',', '.'),
                         horaStr:  mA[2],
@@ -1082,9 +1111,7 @@ function parseAGPSE(txtDat) {
                     };
                 }
                 if (mB) {
-                    const [d, m, y] = mB[1].split('/');
-                    const [hh, mm]  = mB[2].split(':');
-                    const fechaMed  = new Date(+y, +m - 1, +d, +hh, +mm);
+                    const fechaMed = parseFechaArgentina(mB[1], mB[2]);
                     sgAbajoDatos = {
                         altura:   mB[3].replace(',', '.'),
                         horaStr:  mB[2],
@@ -1106,27 +1133,36 @@ function parseAGPSE(txtDat) {
             sgAbajoDatos  = await fetchGeoServerINA("-31.35,-57.98,-31.25,-57.88", "Salto Grande Abajo", [78]);
         }
 
-        // ---- 7. SAN FERNANDO (SHN - ALTURAS HORARIAS) ----
+        // ---- 7. SAN FERNANDO (SHN + FALLBACK INA) ----
         let sfDatos = null;
         try {
             console.log("  → Consultando SHN para San Fernando...");
-            sfDatos = await fetchSHN_AlturasHorarias('SFER', 'San Fernando', /San Fernando/i);
+            sfDatos = await fetchSHN_AlturasHorarias('SFER', 'San Fernando');
         } catch (e) {
             console.log("⚠️ Error San Fernando SHN:", e.message);
         }
+        if (!sfDatos) {
+            sfDatos = await fetchGeoServerINA("-34.50,-58.62,-34.38,-58.48", "San Fernando");
+        }
 
-        // ---- 8. ISLA MARTÍN GARCÍA / ATALAYA (SHN - ALTURAS HORARIAS) ----
+        // ---- 8. ISLA MARTÍN GARCÍA / ATALAYA (SHN + FALLBACK INA) ----
         let mgDatos = null;
         try {
-            console.log("  → Consultando SHN para Isla Martín García...");
-            mgDatos = await fetchSHN_AlturasHorarias('MGAR', 'Isla Martín García', /Mart[ií]n Garc[ií]a/i);
+            console.log("  → Consultando SHN para Isla Martín García (MAGA)...");
+            mgDatos = await fetchSHN_AlturasHorarias('MAGA', 'Isla Martín García');
             if (!mgDatos) {
-                console.log("  → Conmutando a Atalaya como alternativa SHN...");
-                mgDatos = await fetchSHN_AlturasHorarias('ATAL', 'Atalaya', /Atalaya/i);
+                console.log("  → Conmutando a Atalaya (ATAL) como alternativa SHN...");
+                mgDatos = await fetchSHN_AlturasHorarias('ATAL', 'Atalaya');
                 if (mgDatos) mgDatos.fuente = "SHN (Atalaya)";
             }
         } catch (e) {
             console.log("⚠️ Error Isla Martín García / Atalaya SHN:", e.message);
+        }
+        if (!mgDatos) {
+            mgDatos = await fetchGeoServerINA("-34.25,-58.32,-34.10,-58.18", "Isla Martín García");
+            if (!mgDatos) {
+                mgDatos = await fetchGeoServerINA("-35.08,-57.60,-34.94,-57.46", "Atalaya");
+            }
         }
 
         // --- FUNCIÓN PARA CALCULAR TENDENCIA DE UN PUERTO ---

@@ -2507,6 +2507,21 @@ function renderAvisoOficialSHN(aviso) {
     return `<div id="bloque-aviso-shn" style="display:none;"></div>`;
   }
 
+  // Ignorar cualquier caché vieja que haya capturado el pie de contacto de AACRIOPLA.asp
+  const esDatoCorrupto = aviso.titulo === 'ALERTAS'
+    || /pronomarea@hidro\.gov\.ar|Follow @SHN_ALERTAS/i.test(aviso.comunicado || '');
+
+  if (aviso.tipo === 'no_disponible' || esDatoCorrupto) {
+    return `
+      <div id="bloque-aviso-shn" class="aviso-shn-card cese" role="status" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 18px;font-size:0.94rem;">
+        <div>
+          <strong>⚓ Avisos y Alertas Mareológicas (SHN - CPC):</strong>
+          Consultá el boletín oficial vigente del Río de la Plata directamente en el SHN.
+        </div>
+        <a href="${escaparHTML(urlOficial)}" target="_blank" rel="noopener" class="aviso-shn-link">Ver Alertas en hidro.gov.ar ↗</a>
+      </div>`;
+  }
+
   if (!aviso.activo) {
     return `
       <div id="bloque-aviso-shn" class="aviso-shn-card normal" role="status">
