@@ -1796,8 +1796,9 @@ function tarjetaLP(d, viento, pron, sudestada) {
     pronHTML += `</div>`;
   }
   
+  const hayAvisoOficialActivo = Boolean(datosActuales?.avisoOficialSHN?.activo && datosActuales.avisoOficialSHN.tipo !== 'cese');
   let sudestadaHTML = '';
-  if (sudestada && sudestada.estado !== 'sin_riesgo') {
+  if (!hayAvisoOficialActivo && sudestada && sudestada.estado !== 'sin_riesgo') {
     const bg = sudestada.nivelAlerta === 'rojo' ? 'var(--rojo-bg)' : (sudestada.nivelAlerta === 'naranja' ? 'var(--naranja-bg)' : 'var(--amarillo-bg)');
     const col = sudestada.nivelAlerta === 'rojo' ? 'var(--rojo-evacuacion)' : (sudestada.nivelAlerta === 'naranja' ? 'var(--naranja-alerta)' : 'var(--amarillo-alerta)');
     const border = sudestada.nivelAlerta === 'rojo' ? 'var(--rojo-border)' : (sudestada.nivelAlerta === 'naranja' ? 'var(--naranja-border)' : 'var(--amarillo-border)');
@@ -1825,7 +1826,6 @@ function tarjetaLP(d, viento, pron, sudestada) {
     <div class="tarjeta-titulo">La Plata</div>
     <div class="tarjeta-fecha">📅 ${d ? fechaLegible(d.fechaStr) : '—'}</div>
     ${sudestadaHTML}
-    ${renderPicoOficialSHN('laplata')}
     <div class="dato-fila"><div class="dato-icono">📏</div><div class="dato-contenido">
       <div class="dato-etiqueta">Altura del río ${renderTooltip('lp-altura', 'Medición del mareógrafo oficial en el Puerto La Plata con respaldo del SHN.')}</div>
       ${renderVisorAltura(d, alerta, evacuacion)}
@@ -2172,7 +2172,6 @@ function tarjetaRio(nombre, d, idChart, keyPuerto) {
   return `<div class="tarjeta estado-${estado}" id="tarjeta-${keyPuerto}">
     <div class="tarjeta-titulo">${nombre}</div>
     <div class="tarjeta-fecha">📅 ${d ? fechaLegible(d.fechaStr) : '—'}</div>
-    ${renderPicoOficialSHN(keyPuerto)}
     <div class="dato-fila"><div class="dato-icono">📏</div><div class="dato-contenido">
       <div class="dato-etiqueta">Altura del río</div>
       ${renderVisorAltura(d, alerta, evacuacion)}
@@ -2470,6 +2469,12 @@ function renderBannerAlertas(d) {
       </div>`;
   }
 
+  // Si hay un aviso/alerta oficial del SHN activo, su tarjeta detallada (#bloque-aviso-shn)
+  // ya muestra toda la información completa; omitimos duplicar el banner de sudestada.
+  if (d.avisoOficialSHN && d.avisoOficialSHN.activo && d.avisoOficialSHN.tipo !== 'cese') {
+    return '';
+  }
+
   if (d.pronosticoSudestada && d.pronosticoSudestada.estado !== 'sin_riesgo') {
     const sud = d.pronosticoSudestada;
     const clase = sud.nivelAlerta === 'rojo' ? 'evacuacion' : (sud.nivelAlerta === 'naranja' ? 'alerta' : 'precaucion');
@@ -2752,6 +2757,8 @@ async function cargarDatos(esAuto = false) {
         const tempDiv = document.createElement('div');
         tempDiv.innerHTML = nuevoBannerHTML;
         if (tempDiv.firstElementChild) bannerExistente.replaceWith(tempDiv.firstElementChild);
+      } else if (bannerExistente && !nuevoBannerHTML) {
+        bannerExistente.remove();
       } else if (!bannerExistente && nuevoBannerHTML) {
         const tempDiv = document.createElement('div');
         tempDiv.innerHTML = nuevoBannerHTML;
