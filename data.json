@@ -1,23 +1,18 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "03/12/2026 a las 01:19 hs",
-  "generadoEn": "2026-12-03T01:19:22.000Z",
+  "fechaReporte": "03/12/2026 a las 01:37 hs",
+  "generadoEn": "2026-12-03T01:37:24.000Z",
   "laplata": {
-    "altura": "2.71",
-    "horaStr": "01:10",
+    "altura": "2.67",
+    "horaStr": "01:30",
     "fechaStr": "03/12/2026",
     "fuente": "AGPSE",
     "antiguo": false,
-    "ts": 1796271000000,
-    "textoFB": "2.71m (a las 01:10 hs)",
+    "ts": 1796272200000,
+    "textoFB": "2.67m (a las 01:30 hs)",
     "alerta": 2.5,
     "evacuacion": 2.8,
     "historico": [
-      {
-        "altura": "1.09",
-        "fechaStr": "02/12/2026",
-        "horaStr": "07:10"
-      },
       {
         "altura": "1.15",
         "fechaStr": "02/12/2026",
@@ -252,16 +247,25 @@
         "altura": "2.71",
         "fechaStr": "03/12/2026",
         "horaStr": "01:10"
+      },
+      {
+        "altura": "2.67",
+        "fechaStr": "03/12/2026",
+        "horaStr": "01:30"
       }
     ],
     "tendencia": {
       "icono": "⬇️",
       "estado": "bajando",
-      "texto": "Bajando (-0.12m)",
-      "diferencia": "-0.12"
+      "texto": "Bajando (-0.04m)",
+      "diferencia": "-0.04"
     }
   },
-  "viento": null,
+  "viento": {
+    "velocidad": 11.3,
+    "direccion": "Sur (S)",
+    "temperatura": 11.5
+  },
   "pronostico": {
     "pleamar": null,
     "bajamar": null
@@ -316,22 +320,26 @@
     ],
     "fuente": "SHN - Centro de Prevención de Crecidas",
     "urlOficial": "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp",
-    "actualizadoEn": "2026-12-03T04:21:00.417Z"
+    "actualizadoEn": "2026-12-03T04:38:22.291Z"
   },
   "pronosticoSudestada": {
     "estado": "alerta_critica",
     "nivelAlerta": "rojo",
     "titulo": "🚨 ALERTA POR CRECIDA Nro. 1 — Río de la Plata",
-    "mensaje": "Boletín oficial vigente del Centro de Prevención de Crecidas (SHN). Pico estimado en La Plata: 3.50m el 02/12/2026 a las 23:00 hs. Viento actual: 0 km/h .",
-    "alturaActual": "2.71",
+    "mensaje": "Boletín oficial vigente del Centro de Prevención de Crecidas (SHN). Pico estimado en La Plata: 3.50m el 02/12/2026 a las 23:00 hs. Viento actual: 11.3 km/h Sur (S).",
+    "alturaActual": "2.67",
     "alturaProyectada": "3.50",
     "proximaPleamar": null,
-    "viento": null,
-    "actualizadoEn": "2026-12-03T04:21:08.925Z"
+    "viento": {
+      "velocidad": 11.3,
+      "direccion": "Sur (S)",
+      "esSudeste": false
+    },
+    "actualizadoEn": "2026-12-03T04:38:29.936Z"
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2026-12-03T04:21:03.309Z",
+    "actualizadoEn": "2026-12-03T04:38:23.625Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -1260,19 +1268,14 @@
     }
   },
   "sanfernando": {
-    "altura": "3.03",
-    "horaStr": "01:15",
+    "altura": "3.00",
+    "horaStr": "01:30",
     "fechaStr": "03/12/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.8,
     "evacuacion": 3.2,
     "historico": [
-      {
-        "altura": "2.29",
-        "fechaStr": "02/12/2026",
-        "horaStr": "13:30"
-      },
       {
         "altura": "2.32",
         "fechaStr": "02/12/2026",
@@ -1507,13 +1510,18 @@
         "altura": "3.03",
         "fechaStr": "03/12/2026",
         "horaStr": "01:15"
+      },
+      {
+        "altura": "3.00",
+        "fechaStr": "03/12/2026",
+        "horaStr": "01:30"
       }
     ],
     "tendencia": {
       "icono": "⬇️",
       "estado": "bajando",
-      "texto": "Bajando (-0.01m)",
-      "diferencia": "-0.01"
+      "texto": "Bajando (-0.03m)",
+      "diferencia": "-0.03"
     }
   },
   "martingarcia": {
