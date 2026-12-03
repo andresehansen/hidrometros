@@ -1,23 +1,18 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "03/12/2026 a las 10:19 hs",
-  "generadoEn": "2026-12-03T10:19:23.000Z",
+  "fechaReporte": "03/12/2026 a las 11:19 hs",
+  "generadoEn": "2026-12-03T11:19:32.000Z",
   "laplata": {
-    "altura": "1.50",
-    "horaStr": "09:20",
+    "altura": "1.51",
+    "horaStr": "10:50",
     "fechaStr": "03/12/2026",
     "fuente": "AGPSE",
     "antiguo": false,
-    "ts": 1796300400000,
-    "textoFB": "1.50m (a las 09:20 hs)",
+    "ts": 1796305800000,
+    "textoFB": "1.51m (a las 10:50 hs)",
     "alerta": 2.5,
     "evacuacion": 2.8,
     "historico": [
-      {
-        "altura": "1.83",
-        "fechaStr": "02/12/2026",
-        "horaStr": "10:10"
-      },
       {
         "altura": "2.02",
         "fechaStr": "02/12/2026",
@@ -252,19 +247,24 @@
         "altura": "1.50",
         "fechaStr": "03/12/2026",
         "horaStr": "09:20"
+      },
+      {
+        "altura": "1.51",
+        "fechaStr": "03/12/2026",
+        "horaStr": "10:50"
       }
     ],
     "tendencia": {
-      "icono": "⬇️",
-      "estado": "bajando",
-      "texto": "Bajando (-0.02m)",
-      "diferencia": "-0.02"
+      "icono": "⬆️",
+      "estado": "subiendo",
+      "texto": "Subiendo (+0.01m)",
+      "diferencia": "+0.01"
     }
   },
   "viento": {
-    "velocidad": 6,
+    "velocidad": 6.3,
     "direccion": "Oeste (W)",
-    "temperatura": 16
+    "temperatura": 17.6
   },
   "pronostico": {
     "pleamar": null,
@@ -281,26 +281,26 @@
     "puertosDetalle": [],
     "fuente": "SHN - Centro de Prevención de Crecidas",
     "urlOficial": "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp",
-    "actualizadoEn": "2026-12-03T13:24:53.821Z"
+    "actualizadoEn": "2026-12-03T14:24:41.837Z"
   },
   "pronosticoSudestada": {
     "estado": "sin_riesgo",
     "nivelAlerta": "verde",
     "titulo": "🟢 Sin previsión de sudestada para las próximas 24 hs",
     "mensaje": "Nivel de marea dentro de parámetros habituales.",
-    "alturaActual": "1.50",
-    "alturaProyectada": "1.50",
+    "alturaActual": "1.51",
+    "alturaProyectada": "1.51",
     "proximaPleamar": null,
     "viento": {
-      "velocidad": 6,
+      "velocidad": 6.3,
       "direccion": "Oeste (W)",
       "esSudeste": false
     },
-    "actualizadoEn": "2026-12-03T13:25:02.700Z"
+    "actualizadoEn": "2026-12-03T14:24:49.876Z"
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2026-12-03T13:24:56.157Z",
+    "actualizadoEn": "2026-12-03T14:24:43.210Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -449,37 +449,17 @@
     }
   },
   "iguazu": {
-    "altura": "20.92",
-    "horaStr": "08:00",
+    "altura": "21.05",
+    "horaStr": "10:00",
     "fechaStr": "03/12/2026",
     "fuente": "INA",
     "antiguo": false,
-    "ts": 1796295600000,
+    "ts": 1796302800000,
     "trabado": false,
-    "textoFB": "20.92m (a las 08:00 hs) (Fuente: INA)",
+    "textoFB": "21.05m (a las 10:00 hs) (Fuente: INA)",
     "alerta": 25,
     "evacuacion": 28,
     "historico": [
-      {
-        "altura": "21.55",
-        "fechaStr": "02/12/2026",
-        "horaStr": "08:30"
-      },
-      {
-        "altura": "21.55",
-        "fechaStr": "02/12/2026",
-        "horaStr": "09:00"
-      },
-      {
-        "altura": "21.48",
-        "fechaStr": "02/12/2026",
-        "horaStr": "09:30"
-      },
-      {
-        "altura": "21.43",
-        "fechaStr": "02/12/2026",
-        "horaStr": "10:00"
-      },
       {
         "altura": "21.37",
         "fechaStr": "02/12/2026",
@@ -699,13 +679,33 @@
         "altura": "20.92",
         "fechaStr": "03/12/2026",
         "horaStr": "08:00"
+      },
+      {
+        "altura": "21.00",
+        "fechaStr": "03/12/2026",
+        "horaStr": "08:30"
+      },
+      {
+        "altura": "21.01",
+        "fechaStr": "03/12/2026",
+        "horaStr": "09:00"
+      },
+      {
+        "altura": "21.01",
+        "fechaStr": "03/12/2026",
+        "horaStr": "09:30"
+      },
+      {
+        "altura": "21.05",
+        "fechaStr": "03/12/2026",
+        "horaStr": "10:00"
       }
     ],
     "tendencia": {
-      "icono": "⬇️",
-      "estado": "bajando",
-      "texto": "Bajando (-0.14m)",
-      "diferencia": "-0.14"
+      "icono": "⬆️",
+      "estado": "subiendo",
+      "texto": "Subiendo (+0.04m)",
+      "diferencia": "+0.04"
     }
   },
   "sanjavier": {
@@ -1229,39 +1229,14 @@
     }
   },
   "sanfernando": {
-    "altura": "1.64",
-    "horaStr": "10:23",
+    "altura": "1.54",
+    "horaStr": "11:23",
     "fechaStr": "03/12/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.8,
     "evacuacion": 3.2,
     "historico": [
-      {
-        "altura": "2.96",
-        "fechaStr": "02/12/2026",
-        "horaStr": "22:45"
-      },
-      {
-        "altura": "2.98",
-        "fechaStr": "02/12/2026",
-        "horaStr": "23:00"
-      },
-      {
-        "altura": "3.00",
-        "fechaStr": "02/12/2026",
-        "horaStr": "23:15"
-      },
-      {
-        "altura": "3.01",
-        "fechaStr": "02/12/2026",
-        "horaStr": "23:30"
-      },
-      {
-        "altura": "3.02",
-        "fechaStr": "02/12/2026",
-        "horaStr": "23:45"
-      },
       {
         "altura": "3.04",
         "fechaStr": "03/12/2026",
@@ -1476,6 +1451,31 @@
         "altura": "1.64",
         "fechaStr": "03/12/2026",
         "horaStr": "10:23"
+      },
+      {
+        "altura": "1.62",
+        "fechaStr": "03/12/2026",
+        "horaStr": "10:30"
+      },
+      {
+        "altura": "1.60",
+        "fechaStr": "03/12/2026",
+        "horaStr": "10:45"
+      },
+      {
+        "altura": "1.57",
+        "fechaStr": "03/12/2026",
+        "horaStr": "11:00"
+      },
+      {
+        "altura": "1.55",
+        "fechaStr": "03/12/2026",
+        "horaStr": "11:15"
+      },
+      {
+        "altura": "1.54",
+        "fechaStr": "03/12/2026",
+        "horaStr": "11:23"
       }
     ],
     "tendencia": {
@@ -1743,12 +1743,14 @@
     }
   },
   "concordia": {
-    "altura": "8.16",
+    "altura": "8.14",
     "horaStr": "00:00",
-    "fechaStr": "03/12/2026",
-    "fuente": "SRH",
-    "antiguo": false,
-    "textoFB": "8.16m (a las 00:00 hs)",
+    "fechaStr": "02/12/2026",
+    "fuente": "INA",
+    "antiguo": true,
+    "ts": 1796180400000,
+    "trabado": false,
+    "textoFB": "8.14m (a las 00:00 hs) ⚠️ (Dato viejo)",
     "alerta": 11,
     "evacuacion": 12.5,
     "historico": [
@@ -1994,10 +1996,10 @@
       }
     ],
     "tendencia": {
-      "icono": "➡️",
-      "estado": "estacionado",
-      "texto": "Estacionado",
-      "diferencia": "0.00"
+      "icono": "⬇️",
+      "estado": "bajando",
+      "texto": "Bajando (-0.02m)",
+      "diferencia": "-0.02"
     }
   },
   "saltogrande": {
