@@ -1,23 +1,18 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "07/12/2026 a las 10:19 hs",
-  "generadoEn": "2026-12-07T10:19:24.000Z",
+  "fechaReporte": "07/12/2026 a las 11:19 hs",
+  "generadoEn": "2026-12-07T11:19:24.000Z",
   "laplata": {
-    "altura": "1.02",
-    "horaStr": "10:00",
+    "altura": "1.07",
+    "horaStr": "11:10",
     "fechaStr": "07/12/2026",
     "fuente": "AGPSE",
     "antiguo": false,
-    "ts": 1796648400000,
-    "textoFB": "1.02m (a las 10:00 hs)",
+    "ts": 1796652600000,
+    "textoFB": "1.07m (a las 11:10 hs)",
     "alerta": 2.5,
     "evacuacion": 2.8,
     "historico": [
-      {
-        "altura": "0.70",
-        "fechaStr": "05/12/2026",
-        "horaStr": "22:30"
-      },
       {
         "altura": "0.75",
         "fechaStr": "05/12/2026",
@@ -252,19 +247,24 @@
         "altura": "1.02",
         "fechaStr": "07/12/2026",
         "horaStr": "10:00"
+      },
+      {
+        "altura": "1.07",
+        "fechaStr": "07/12/2026",
+        "horaStr": "11:10"
       }
     ],
     "tendencia": {
-      "icono": "➡️",
-      "estado": "estacionado",
-      "texto": "Estacionado",
-      "diferencia": "0.00"
+      "icono": "⬆️",
+      "estado": "subiendo",
+      "texto": "Subiendo (+0.05m)",
+      "diferencia": "+0.05"
     }
   },
   "viento": {
-    "velocidad": 12,
+    "velocidad": 11.4,
     "direccion": "Sur (S)",
-    "temperatura": 26.8
+    "temperatura": 28.2
   },
   "pronostico": {
     "pleamar": null,
@@ -320,26 +320,26 @@
     ],
     "fuente": "SHN - Centro de Prevención de Crecidas",
     "urlOficial": "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp",
-    "actualizadoEn": "2026-12-07T13:20:25.251Z"
+    "actualizadoEn": "2026-12-07T14:20:17.214Z"
   },
   "pronosticoSudestada": {
     "estado": "alerta_preventiva",
     "nivelAlerta": "naranja",
     "titulo": "⚠️ AVISO POR CRECIDA Nro. 1 — Río de la Plata",
-    "mensaje": "Boletín oficial vigente del Centro de Prevención de Crecidas (SHN). Pico estimado en La Plata: 2.35m el 07/12/2026 a las 19:00 hs. Viento actual: 12 km/h Sur (S).",
-    "alturaActual": "1.02",
+    "mensaje": "Boletín oficial vigente del Centro de Prevención de Crecidas (SHN). Pico estimado en La Plata: 2.35m el 07/12/2026 a las 19:00 hs. Viento actual: 11.4 km/h Sur (S).",
+    "alturaActual": "1.07",
     "alturaProyectada": "2.35",
     "proximaPleamar": null,
     "viento": {
-      "velocidad": 12,
+      "velocidad": 11.4,
       "direccion": "Sur (S)",
       "esSudeste": false
     },
-    "actualizadoEn": "2026-12-07T13:20:34.061Z"
+    "actualizadoEn": "2026-12-07T14:20:25.999Z"
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2026-12-07T13:20:27.871Z",
+    "actualizadoEn": "2026-12-07T14:20:19.695Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -1240,34 +1240,14 @@
     }
   },
   "sanfernando": {
-    "altura": "1.12",
-    "horaStr": "10:15",
+    "altura": "0.99",
+    "horaStr": "11:15",
     "fechaStr": "07/12/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.8,
     "evacuacion": 3.2,
     "historico": [
-      {
-        "altura": "0.60",
-        "fechaStr": "06/12/2026",
-        "horaStr": "22:45"
-      },
-      {
-        "altura": "0.58",
-        "fechaStr": "06/12/2026",
-        "horaStr": "23:00"
-      },
-      {
-        "altura": "0.56",
-        "fechaStr": "06/12/2026",
-        "horaStr": "23:15"
-      },
-      {
-        "altura": "0.53",
-        "fechaStr": "06/12/2026",
-        "horaStr": "23:30"
-      },
       {
         "altura": "0.52",
         "fechaStr": "06/12/2026",
@@ -1487,49 +1467,44 @@
         "altura": "1.12",
         "fechaStr": "07/12/2026",
         "horaStr": "10:15"
+      },
+      {
+        "altura": "1.08",
+        "fechaStr": "07/12/2026",
+        "horaStr": "10:30"
+      },
+      {
+        "altura": "1.04",
+        "fechaStr": "07/12/2026",
+        "horaStr": "10:45"
+      },
+      {
+        "altura": "1.01",
+        "fechaStr": "07/12/2026",
+        "horaStr": "11:00"
+      },
+      {
+        "altura": "0.99",
+        "fechaStr": "07/12/2026",
+        "horaStr": "11:15"
       }
     ],
     "tendencia": {
-      "icono": "➡️",
-      "estado": "estacionado",
-      "texto": "Estacionado",
-      "diferencia": "0.00"
+      "icono": "⬇️",
+      "estado": "bajando",
+      "texto": "Bajando (-0.02m)",
+      "diferencia": "-0.02"
     }
   },
   "martingarcia": {
-    "altura": "1.28",
-    "horaStr": "10:14",
+    "altura": "1.24",
+    "horaStr": "11:14",
     "fechaStr": "07/12/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.3,
     "evacuacion": 2.6,
     "historico": [
-      {
-        "altura": "0.91",
-        "fechaStr": "07/12/2026",
-        "horaStr": "01:00"
-      },
-      {
-        "altura": "0.90",
-        "fechaStr": "07/12/2026",
-        "horaStr": "01:14"
-      },
-      {
-        "altura": "0.90",
-        "fechaStr": "07/12/2026",
-        "horaStr": "01:16"
-      },
-      {
-        "altura": "0.89",
-        "fechaStr": "07/12/2026",
-        "horaStr": "01:30"
-      },
-      {
-        "altura": "0.88",
-        "fechaStr": "07/12/2026",
-        "horaStr": "01:46"
-      },
       {
         "altura": "0.87",
         "fechaStr": "07/12/2026",
@@ -1744,13 +1719,38 @@
         "altura": "1.28",
         "fechaStr": "07/12/2026",
         "horaStr": "10:14"
+      },
+      {
+        "altura": "1.28",
+        "fechaStr": "07/12/2026",
+        "horaStr": "10:16"
+      },
+      {
+        "altura": "1.29",
+        "fechaStr": "07/12/2026",
+        "horaStr": "10:30"
+      },
+      {
+        "altura": "1.27",
+        "fechaStr": "07/12/2026",
+        "horaStr": "10:46"
+      },
+      {
+        "altura": "1.26",
+        "fechaStr": "07/12/2026",
+        "horaStr": "11:00"
+      },
+      {
+        "altura": "1.24",
+        "fechaStr": "07/12/2026",
+        "horaStr": "11:14"
       }
     ],
     "tendencia": {
-      "icono": "➡️",
-      "estado": "estacionado",
-      "texto": "Estacionado",
-      "diferencia": "0.00"
+      "icono": "⬇️",
+      "estado": "bajando",
+      "texto": "Bajando (-0.02m)",
+      "diferencia": "-0.02"
     }
   },
   "concordia": {
