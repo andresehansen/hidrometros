@@ -17,6 +17,7 @@ const urlClima      = "https://api.open-meteo.com/v1/forecast?latitude=-34.8339&
 const urlPronostico    = "https://www.hidro.gov.ar/oceanografia/pronostico.asp";
 const urlAACRioPla     = "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp";
 const urlApiAlertasSHN = "https://api.shn.gob.ar/alerta/avisos/vigentes";
+const urlPNAXml        = "https://serviciosp.prefecturanaval.gob.ar/externo/ConsultaAlturas/Servicios/ConsultaAlturasUltimoRegistro";
 // Nota: hidrografia2 presenta timeouts en TLS/HTTPS, usamos HTTP primario con fallback
 const urlIguazu     = "http://hidrografia2.agpse.gob.ar/histdat/PUERTO_IGUAZU.dat";
 const urlConcordia  = "http://190.0.152.194:8080/alturas/web/user/alturas";
@@ -520,73 +521,129 @@ async function fetchGeoServerINA(bbox, nombrePuerto, seriesIds = []) {
     return fetchINA_geoserver(bbox, nombrePuerto);
 }
 
-// --- Fuente primaria / respaldo Prefectura Naval Argentina (PNA) ---
-let cachePNAHtml = null;
+// --- Fuente primaria / respaldo Prefectura Naval Argentina (PNA - Servicio XML Oficial) ---
+let cachePNARegistros = null;
 let pnaConsultado = false;
 
-async function obtenerHtmlPNA() {
-    if (pnaConsultado) return cachePNAHtml;
-    pnaConsultado = true;
-    try {
-        console.log(`  → Consultando tabla general de alturas de PNA...`);
-        const res = await fetch("https://contenidosweb.prefecturanaval.gob.ar/alturas/", {
-            headers: {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
-                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
-                'Accept-Language': 'es-AR,es;q=0.9,en;q=0.8',
-                'Cache-Control': 'no-cache'
-            },
-            signal: AbortSignal.timeout(6000)
-        });
-        if (res.ok) {
-            cachePNAHtml = await res.text();
-            return cachePNAHtml;
-        } else {
-            console.log(`⚠️ PNA HTTP ${res.status}`);
-        }
-    } catch(e) {
-        console.log(`⚠️ Aviso conexión PNA (${e.message}): Firewall institucional con geobloqueo a IPs cloud.`);
-        cachePNAHtml = null;
-    }
-    return cachePNAHtml;
+function extraerTagXML(bloque, tag) {
+    const m = bloque.match(new RegExp(`<(?:[\\w-]+:)?${tag}[^>]*>([\\s\\S]*?)<\\/(?:[\\w-]+:)?${tag}>`, 'i'));
+    return m ? m[1].trim() : '';
 }
 
-async function fetchPrefecturaPNA(nombrePuerto, regexSearch) {
+function parsearFechaPNA(raw) {
+    if (!raw) return null;
+    const m = raw.match(/(\d{1,2})\/([A-Z]{3})\/(\d{2,4})\s*-\s*(\d{2})(\d{2})/i);
+    if (!m) return null;
+    const mesesMap = {
+        JAN: '01', ENE: '01', FEB: '02', MAR: '03', APR: '04', ABR: '04',
+        MAY: '05', JUN: '06', JUL: '07', AUG: '08', AGO: '08',
+        SEP: '09', OCT: '10', NOV: '11', DEC: '12', DIC: '12'
+    };
+    const day = m[1].padStart(2, '0');
+    const month = mesesMap[m[2].toUpperCase()];
+    if (!month) return null;
+    const year = m[3].length === 2 ? '20' + m[3] : m[3];
+    const fechaStr = `${day}/${month}/${year}`;
+    const horaStr = `${m[4]}:${m[5]}`;
+    const fechaMed = parseFechaArgentina(fechaStr, horaStr);
+    if (!fechaMed || isNaN(fechaMed.getTime())) return null;
+    return { fechaStr, horaStr, fechaMed };
+}
+
+async function obtenerRegistrosPNA() {
+    if (pnaConsultado) return cachePNARegistros;
+    pnaConsultado = true;
     try {
-        const txtDat = await obtenerHtmlPNA();
-        if (!txtDat) return null;
-
-        const clean = txtDat.replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ');
-        const match = clean.match(regexSearch);
-        if (match) {
-            const alt = parseFloat(match[1].replace(',', '.')).toFixed(2);
-            const rawHora = match[3];
-            const horaStr = `${rawHora.substring(0, 2)}:${rawHora.substring(2, 4)}`;
-
-            const parts = match[2].split('/');
-            const mesesMap = { JAN: '01', FEB: '02', MAR: '03', APR: '04', MAY: '05', JUN: '06', JUL: '07', AUG: '08', SEP: '09', OCT: '10', NOV: '11', DEC: '12' };
-            const day = parts[0].padStart(2, '0');
-            const month = mesesMap[parts[1].toUpperCase()] || '08';
-            const year = '20' + parts[2];
-            const fechaStr = `${day}/${month}/${year}`;
-
-            const fechaMed = parseFechaArgentina(fechaStr, horaStr);
-            const antiguo = esAntiguo(fechaMed);
-
-            console.log(`  ✅ PNA ${nombrePuerto}: ${alt}m @ ${fechaStr} ${horaStr}`);
-
-            return {
-                altura:   alt,
-                horaStr:  horaStr,
-                fechaStr: fechaStr,
-                fuente:   "PNA",
-                antiguo,
-                ts:       fechaMed.getTime(),
-                textoFB:  `${alt}m (a las ${horaStr} hs)`
-            };
+        console.log("  → Consultando servicio XML oficial de alturas de PNA (ConsultaAlturasUltimoRegistro)...");
+        const res = await requestHttps(urlPNAXml, 10000, { 'Accept': 'text/xml, application/xml, */*' });
+        if (!res.ok) {
+            console.log(`  ⚠️ PNA XML HTTP ${res.status}`);
+            return null;
         }
-    } catch(e) {
-        console.log(`⚠️ Error procesando PNA ${nombrePuerto}:`, e.message);
+        const xml = await res.text();
+        const itemRegex = /<(?:[\w-]+:)?ReporteUltimoClass\b[^>]*>([\s\S]*?)<\/(?:[\w-]+:)?ReporteUltimoClass>/gi;
+        const registros = [];
+        let m;
+        while ((m = itemRegex.exec(xml)) !== null) {
+            const b = m[1];
+            registros.push({
+                puerto:           extraerTagXML(b, 'Puerto'),
+                rio:              extraerTagXML(b, 'Rio'),
+                ultimoRegistro:   extraerTagXML(b, 'UltimoRegistro'),
+                fechaHora:        extraerTagXML(b, 'FechaHora'),
+                registroAnterior: extraerTagXML(b, 'RegistroAnterior'),
+                fechaAnterior:    extraerTagXML(b, 'FechaAnterior'),
+                variacion:        extraerTagXML(b, 'Variacion'),
+                estado:           extraerTagXML(b, 'Estado'),
+                alerta:           extraerTagXML(b, 'Alerta'),
+                evacuacion:       extraerTagXML(b, 'Evacuacion')
+            });
+        }
+        if (registros.length > 0) {
+            cachePNARegistros = registros;
+            console.log(`  ✅ PNA XML: ${registros.length} puertos recibidos.`);
+        } else {
+            console.log("  ⚠️ PNA XML: respuesta sin registros ReporteUltimoClass.");
+        }
+    } catch (e) {
+        console.log(`  ⚠️ Aviso conexión PNA XML (${e.message}): posible geobloqueo/timeout para IPs cloud.`);
+        cachePNARegistros = null;
+    }
+    return cachePNARegistros;
+}
+
+async function fetchPrefecturaPNA(nombrePuerto, puertoExacto, rioExacto = null) {
+    try {
+        const registros = await obtenerRegistrosPNA();
+        if (!registros || registros.length === 0) return null;
+
+        const targetPuerto = puertoExacto.toUpperCase();
+        const targetRio = rioExacto ? rioExacto.toUpperCase() : null;
+
+        const reg = registros.find(r =>
+            r.puerto.toUpperCase() === targetPuerto &&
+            (!targetRio || r.rio.toUpperCase() === targetRio)
+        );
+        if (!reg) return null;
+
+        const altVal = parseFloat((reg.ultimoRegistro || '').replace(',', '.'));
+        if (isNaN(altVal)) return null;
+
+        const fh = parsearFechaPNA(reg.fechaHora);
+        if (!fh) return null;
+
+        const alt = altVal.toFixed(2);
+        const antiguo = esAntiguo(fh.fechaMed);
+
+        const historialLecturas = [];
+        const altAntVal = parseFloat((reg.registroAnterior || '').replace(',', '.'));
+        const fhAnt = parsearFechaPNA(reg.fechaAnterior);
+        if (!isNaN(altAntVal) && fhAnt) {
+            historialLecturas.push({
+                altura: altAntVal.toFixed(2),
+                fechaStr: fhAnt.fechaStr,
+                horaStr: fhAnt.horaStr
+            });
+        }
+        historialLecturas.push({
+            altura: alt,
+            fechaStr: fh.fechaStr,
+            horaStr: fh.horaStr
+        });
+
+        console.log(`  ✅ PNA XML ${nombrePuerto}: ${alt}m @ ${fh.fechaStr} ${fh.horaStr} (${reg.estado || 'OK'})`);
+
+        return {
+            altura:   alt,
+            horaStr:  fh.horaStr,
+            fechaStr: fh.fechaStr,
+            fuente:   "PNA",
+            antiguo,
+            ts:       fh.fechaMed.getTime(),
+            historialLecturas
+        };
+    } catch (e) {
+        console.log(`  ⚠️ Error procesando PNA XML ${nombrePuerto}:`, e.message);
     }
     return null;
 }
@@ -918,6 +975,11 @@ function parseAGPSE(txtDat) {
             lpDatos = await fetchGeoServerINA("-35.1,-58.2,-34.5,-57.5", "La Plata", [3314]);
         }
 
+        // 4. Fallback adicional: Prefectura Naval Argentina (PNA XML)
+        if (!lpDatos) {
+            lpDatos = await fetchPrefecturaPNA('La Plata', 'LA PLATA', 'DE LA PLATA');
+        }
+
         // ---- VIENTO ----
         let viento = null;
         try {
@@ -993,16 +1055,16 @@ function parseAGPSE(txtDat) {
                 pnaOficial = await fetchINA_a5([9], "Iguazú (Escala PNA Serie 9)");
             } catch (e) { console.log("  ⚠️ Error escala PNA Serie 9:", e.message); }
 
-            // 3. Respaldo directo: Web oficial de Prefectura Naval Argentina (PNA)
+            // 3. Respaldo directo: Servicio XML oficial de Prefectura Naval Argentina (PNA)
             try {
-                console.log("  → Consultando web de Prefectura (PNA) para Iguazú...");
-                const pnaWeb = await fetchPrefecturaPNA('Puerto Iguazú', /PUERTO IGUAZU\b[^\d]*(\d+[\.,]\d{1,2})\s+[-+]?\d+[\.,]\d{1,2}\s+\d+\s+(\d{2}\/[A-Z]{3}\/\d{2})\s*-\s*(\d{2}\d{2})/i);
+                console.log("  → Consultando servicio XML de Prefectura (PNA) para Iguazú...");
+                const pnaWeb = await fetchPrefecturaPNA('Puerto Iguazú', 'IGUAZU', 'IGUAZU');
                 if (pnaWeb) {
                     if (!pnaOficial || (pnaWeb.ts || 0) >= (pnaOficial.ts || 0)) {
                         pnaOficial = pnaWeb;
                     }
                 }
-            } catch (e) { console.log("  ⚠️ Error Iguazú PNA web:", e.message); }
+            } catch (e) { console.log("  ⚠️ Error Iguazú PNA XML:", e.message); }
 
             // 4. Arbitraje inteligente según la regla establecida
             if (inaAuto && pnaOficial) {
@@ -1071,18 +1133,22 @@ function parseAGPSE(txtDat) {
         } catch (e) { console.log("⚠️ Error Concordia primario:", e.message); }
 
         if (!coDatos) {
+            coDatos = await fetchPrefecturaPNA('Concordia', 'CONCORDIA', 'URUGUAY');
+            if (coDatos && parseFloat(coDatos.altura) <= 0.5) coDatos = null;
+        }
+        if (!coDatos) {
             coDatos = await fetchGeoServerINA("-31.41,-58.03,-31.38,-57.99", "Concordia", [79]);
             if (coDatos && parseFloat(coDatos.altura) <= 0.5) coDatos = null;
         }
 
         // ---- 4. SAN JAVIER ----
-        let sjDatos = await fetchPrefecturaPNA('San Javier', /SAN JAVIER\s+URUGUAY\s+(\d+[\.,]\d{1,2})\s+[-+]?\d+[\.,]\d{1,2}\s+\d+\s+(\d{2}\/[A-Z]{3}\/\d{2})\s*-\s*(\d{2}\d{2})/i);
+        let sjDatos = await fetchPrefecturaPNA('San Javier', 'SAN JAVIER', 'URUGUAY');
         if (!sjDatos) {
             sjDatos = await fetchGeoServerINA("-27.95,-55.20,-27.80,-55.05", "San Javier", [65]);
         }
 
         // ---- 5. SANTO TOMÉ ----
-        let stDatos = await fetchPrefecturaPNA('Santo Tomé', /SANTO TOME\s+URUGUAY\s+(\d+[\.,]\d{1,2})\s+[-+]?\d+[\.,]\d{1,2}\s+\d+\s+(\d{2}\/[A-Z]{3}\/\d{2})\s*-\s*(\d{2}\d{2})/i);
+        let stDatos = await fetchPrefecturaPNA('Santo Tomé', 'SANTO TOME', 'URUGUAY');
         if (!stDatos) {
             stDatos = await fetchGeoServerINA("-28.60,-56.10,-28.50,-55.95", "Santo Tomé", [68]);
         }
@@ -1127,19 +1193,28 @@ function parseAGPSE(txtDat) {
         }
 
         if (!sgArribaDatos) {
+            sgArribaDatos = await fetchPrefecturaPNA('Salto Grande Arriba', 'SALTO GRANDE ARRIBA', 'URUGUAY');
+        }
+        if (!sgArribaDatos) {
             sgArribaDatos = await fetchGeoServerINA("-31.32,-57.98,-31.22,-57.88", "Salto Grande Arriba", [77]);
+        }
+        if (!sgAbajoDatos) {
+            sgAbajoDatos = await fetchPrefecturaPNA('Salto Grande Abajo', 'SALTO GRANDE ABAJO', 'URUGUAY');
         }
         if (!sgAbajoDatos) {
             sgAbajoDatos  = await fetchGeoServerINA("-31.35,-57.98,-31.25,-57.88", "Salto Grande Abajo", [78]);
         }
 
-        // ---- 7. SAN FERNANDO (SHN + FALLBACK INA) ----
+        // ---- 7. SAN FERNANDO (SHN + FALLBACK PNA XML + INA) ----
         let sfDatos = null;
         try {
             console.log("  → Consultando SHN para San Fernando...");
             sfDatos = await fetchSHN_AlturasHorarias('SFER', 'San Fernando');
         } catch (e) {
             console.log("⚠️ Error San Fernando SHN:", e.message);
+        }
+        if (!sfDatos) {
+            sfDatos = await fetchPrefecturaPNA('San Fernando', 'SAN FERNANDO', 'DELTA PARANA');
         }
         if (!sfDatos) {
             sfDatos = await fetchGeoServerINA("-34.50,-58.62,-34.38,-58.48", "San Fernando");
@@ -1313,6 +1388,7 @@ function parseAGPSE(txtDat) {
             sgArribaDatos.alerta = 35.5;
             sgArribaDatos.evacuacion = 36.0;
             sgArribaDatos.historico = getHistorico('saltogrande', sgArribaDatos, 'arriba');
+            delete sgArribaDatos.historialLecturas;
             sgArribaDatos.tendencia = calcularTendencia(sgArribaDatos.historico, sgArribaDatos.altura);
         } else if (datosAnteriores.saltogrande?.arriba) {
             sgArribaDatos = datosAnteriores.saltogrande.arriba;
@@ -1322,6 +1398,7 @@ function parseAGPSE(txtDat) {
             sgAbajoDatos.alerta = 17.3;
             sgAbajoDatos.evacuacion = 17.8;
             sgAbajoDatos.historico = getHistorico('saltogrande', sgAbajoDatos, 'abajo');
+            delete sgAbajoDatos.historialLecturas;
             sgAbajoDatos.tendencia = calcularTendencia(sgAbajoDatos.historico, sgAbajoDatos.altura);
         } else if (datosAnteriores.saltogrande?.abajo) {
             sgAbajoDatos = datosAnteriores.saltogrande.abajo;
