@@ -1,23 +1,18 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "17/12/2026 a las 21:19 hs",
-  "generadoEn": "2026-12-17T21:19:21.000Z",
+  "fechaReporte": "17/12/2026 a las 22:13 hs",
+  "generadoEn": "2026-12-17T22:13:59.000Z",
   "laplata": {
-    "altura": "1.23",
-    "horaStr": "21:10",
+    "altura": "1.29",
+    "horaStr": "21:50",
     "fechaStr": "17/12/2026",
     "fuente": "AGPSE",
     "antiguo": false,
-    "ts": 1797552600000,
-    "textoFB": "1.23m (a las 21:10 hs)",
+    "ts": 1797555000000,
+    "textoFB": "1.29m (a las 21:50 hs)",
     "alerta": 2.5,
     "evacuacion": 2.8,
     "historico": [
-      {
-        "altura": "0.56",
-        "fechaStr": "16/12/2026",
-        "horaStr": "17:16"
-      },
       {
         "altura": "0.58",
         "fechaStr": "16/12/2026",
@@ -252,19 +247,24 @@
         "altura": "1.23",
         "fechaStr": "17/12/2026",
         "horaStr": "21:10"
+      },
+      {
+        "altura": "1.29",
+        "fechaStr": "17/12/2026",
+        "horaStr": "21:50"
       }
     ],
     "tendencia": {
       "icono": "⬆️",
       "estado": "subiendo",
-      "texto": "Subiendo (+0.29m)",
-      "diferencia": "+0.29"
+      "texto": "Subiendo (+0.06m)",
+      "diferencia": "+0.06"
     }
   },
   "viento": {
-    "velocidad": 2.4,
-    "direccion": "Noreste (NE)",
-    "temperatura": 22.7
+    "velocidad": 6.2,
+    "direccion": "Suroeste (SW)",
+    "temperatura": 20
   },
   "pronostico": null,
   "avisoOficialSHN": {
@@ -278,26 +278,26 @@
     "puertosDetalle": [],
     "fuente": "SHN - Centro de Prevención de Crecidas",
     "urlOficial": "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp",
-    "actualizadoEn": "2026-12-18T00:20:28.303Z"
+    "actualizadoEn": "2026-12-18T01:14:52.783Z"
   },
   "pronosticoSudestada": {
     "estado": "sin_riesgo",
     "nivelAlerta": "verde",
     "titulo": "🟢 Sin previsión de sudestada para las próximas 24 hs",
     "mensaje": "Nivel de marea dentro de parámetros habituales.",
-    "alturaActual": "1.23",
-    "alturaProyectada": "1.23",
+    "alturaActual": "1.29",
+    "alturaProyectada": "1.29",
     "proximaPleamar": null,
     "viento": {
-      "velocidad": 2.4,
-      "direccion": "Noreste (NE)",
+      "velocidad": 6.2,
+      "direccion": "Suroeste (SW)",
       "esSudeste": false
     },
-    "actualizadoEn": "2026-12-18T00:20:36.448Z"
+    "actualizadoEn": "2026-12-18T01:15:01.410Z"
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2026-12-18T00:20:29.984Z",
+    "actualizadoEn": "2026-12-18T01:14:54.917Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -446,214 +446,21 @@
     }
   },
   "iguazu": {
-    "altura": "30.80",
-    "horaStr": "18:00",
+    "altura": "31.12",
+    "horaStr": "21:00",
     "fechaStr": "17/12/2026",
-    "fuente": "PNA",
+    "fuente": "INA",
     "antiguo": false,
-    "ts": 1797541200000,
+    "ts": 1797552000000,
+    "trabado": false,
+    "textoFB": "31.12m (a las 21:00 hs) (Fuente: INA)",
     "alerta": 25,
     "evacuacion": 28,
     "historico": [
       {
-        "altura": "21.01",
-        "fechaStr": "03/12/2026",
-        "horaStr": "09:00"
-      },
-      {
-        "altura": "21.01",
-        "fechaStr": "03/12/2026",
-        "horaStr": "09:30"
-      },
-      {
-        "altura": "21.05",
-        "fechaStr": "03/12/2026",
-        "horaStr": "10:00"
-      },
-      {
-        "altura": "21.08",
-        "fechaStr": "03/12/2026",
-        "horaStr": "10:30"
-      },
-      {
-        "altura": "21.12",
-        "fechaStr": "03/12/2026",
-        "horaStr": "11:00"
-      },
-      {
-        "altura": "21.13",
-        "fechaStr": "03/12/2026",
-        "horaStr": "11:30"
-      },
-      {
-        "altura": "21.15",
-        "fechaStr": "03/12/2026",
-        "horaStr": "12:00"
-      },
-      {
-        "altura": "21.13",
-        "fechaStr": "03/12/2026",
-        "horaStr": "12:30"
-      },
-      {
-        "altura": "21.16",
-        "fechaStr": "03/12/2026",
-        "horaStr": "13:00"
-      },
-      {
-        "altura": "21.15",
-        "fechaStr": "03/12/2026",
-        "horaStr": "13:30"
-      },
-      {
-        "altura": "21.18",
-        "fechaStr": "03/12/2026",
-        "horaStr": "14:00"
-      },
-      {
-        "altura": "21.19",
-        "fechaStr": "03/12/2026",
-        "horaStr": "14:30"
-      },
-      {
-        "altura": "21.14",
-        "fechaStr": "03/12/2026",
-        "horaStr": "15:00"
-      },
-      {
-        "altura": "21.13",
-        "fechaStr": "03/12/2026",
-        "horaStr": "15:30"
-      },
-      {
-        "altura": "21.13",
-        "fechaStr": "03/12/2026",
-        "horaStr": "16:00"
-      },
-      {
-        "altura": "21.16",
-        "fechaStr": "03/12/2026",
-        "horaStr": "16:30"
-      },
-      {
-        "altura": "21.24",
-        "fechaStr": "03/12/2026",
-        "horaStr": "17:00"
-      },
-      {
-        "altura": "21.11",
-        "fechaStr": "03/12/2026",
-        "horaStr": "17:30"
-      },
-      {
-        "altura": "20.99",
-        "fechaStr": "03/12/2026",
-        "horaStr": "18:00"
-      },
-      {
-        "altura": "21.07",
-        "fechaStr": "03/12/2026",
-        "horaStr": "18:30"
-      },
-      {
-        "altura": "21.10",
-        "fechaStr": "04/12/2026",
-        "horaStr": "00:00"
-      },
-      {
-        "altura": "20.80",
-        "fechaStr": "05/12/2026",
-        "horaStr": "00:00"
-      },
-      {
-        "altura": "20.70",
-        "fechaStr": "06/12/2026",
-        "horaStr": "00:00"
-      },
-      {
-        "altura": "20.50",
-        "fechaStr": "07/12/2026",
-        "horaStr": "00:00"
-      },
-      {
-        "altura": "20.90",
-        "fechaStr": "08/12/2026",
-        "horaStr": "00:00"
-      },
-      {
-        "altura": "20.90",
-        "fechaStr": "09/12/2026",
-        "horaStr": "00:00"
-      },
-      {
-        "altura": "21.00",
-        "fechaStr": "10/12/2026",
-        "horaStr": "00:00"
-      },
-      {
-        "altura": "22.80",
-        "fechaStr": "11/12/2026",
-        "horaStr": "00:00"
-      },
-      {
-        "altura": "24.70",
-        "fechaStr": "12/12/2026",
-        "horaStr": "00:00"
-      },
-      {
-        "altura": "25.40",
-        "fechaStr": "13/12/2026",
-        "horaStr": "00:00"
-      },
-      {
-        "altura": "26.20",
-        "fechaStr": "14/12/2026",
-        "horaStr": "00:00"
-      },
-      {
-        "altura": "27.00",
-        "fechaStr": "15/12/2026",
-        "horaStr": "00:00"
-      },
-      {
-        "altura": "27.00",
-        "fechaStr": "15/12/2026",
-        "horaStr": "06:00"
-      },
-      {
-        "altura": "27.10",
-        "fechaStr": "15/12/2026",
-        "horaStr": "12:00"
-      },
-      {
-        "altura": "27.10",
-        "fechaStr": "15/12/2026",
-        "horaStr": "18:00"
-      },
-      {
-        "altura": "28.10",
+        "altura": "29.89",
         "fechaStr": "16/12/2026",
-        "horaStr": "00:00"
-      },
-      {
-        "altura": "28.40",
-        "fechaStr": "16/12/2026",
-        "horaStr": "03:00"
-      },
-      {
-        "altura": "28.40",
-        "fechaStr": "16/12/2026",
-        "horaStr": "06:00"
-      },
-      {
-        "altura": "29.00",
-        "fechaStr": "16/12/2026",
-        "horaStr": "12:00"
-      },
-      {
-        "altura": "29.40",
-        "fechaStr": "16/12/2026",
-        "horaStr": "18:00"
+        "horaStr": "20:30"
       },
       {
         "altura": "29.70",
@@ -661,9 +468,59 @@
         "horaStr": "21:00"
       },
       {
+        "altura": "30.02",
+        "fechaStr": "16/12/2026",
+        "horaStr": "21:30"
+      },
+      {
+        "altura": "30.03",
+        "fechaStr": "16/12/2026",
+        "horaStr": "22:00"
+      },
+      {
+        "altura": "30.06",
+        "fechaStr": "16/12/2026",
+        "horaStr": "22:30"
+      },
+      {
+        "altura": "30.05",
+        "fechaStr": "16/12/2026",
+        "horaStr": "23:00"
+      },
+      {
+        "altura": "30.02",
+        "fechaStr": "16/12/2026",
+        "horaStr": "23:30"
+      },
+      {
         "altura": "29.70",
         "fechaStr": "17/12/2026",
         "horaStr": "00:00"
+      },
+      {
+        "altura": "30.01",
+        "fechaStr": "17/12/2026",
+        "horaStr": "00:30"
+      },
+      {
+        "altura": "30.01",
+        "fechaStr": "17/12/2026",
+        "horaStr": "01:00"
+      },
+      {
+        "altura": "30.05",
+        "fechaStr": "17/12/2026",
+        "horaStr": "01:30"
+      },
+      {
+        "altura": "30.04",
+        "fechaStr": "17/12/2026",
+        "horaStr": "02:00"
+      },
+      {
+        "altura": "30.03",
+        "fechaStr": "17/12/2026",
+        "horaStr": "02:30"
       },
       {
         "altura": "29.60",
@@ -671,9 +528,59 @@
         "horaStr": "03:00"
       },
       {
+        "altura": "29.98",
+        "fechaStr": "17/12/2026",
+        "horaStr": "03:30"
+      },
+      {
+        "altura": "29.96",
+        "fechaStr": "17/12/2026",
+        "horaStr": "04:00"
+      },
+      {
+        "altura": "29.93",
+        "fechaStr": "17/12/2026",
+        "horaStr": "04:30"
+      },
+      {
+        "altura": "29.91",
+        "fechaStr": "17/12/2026",
+        "horaStr": "05:00"
+      },
+      {
+        "altura": "29.90",
+        "fechaStr": "17/12/2026",
+        "horaStr": "05:30"
+      },
+      {
         "altura": "29.60",
         "fechaStr": "17/12/2026",
         "horaStr": "06:00"
+      },
+      {
+        "altura": "29.91",
+        "fechaStr": "17/12/2026",
+        "horaStr": "06:30"
+      },
+      {
+        "altura": "30.00",
+        "fechaStr": "17/12/2026",
+        "horaStr": "07:00"
+      },
+      {
+        "altura": "30.00",
+        "fechaStr": "17/12/2026",
+        "horaStr": "07:30"
+      },
+      {
+        "altura": "30.01",
+        "fechaStr": "17/12/2026",
+        "horaStr": "08:00"
+      },
+      {
+        "altura": "29.99",
+        "fechaStr": "17/12/2026",
+        "horaStr": "08:30"
       },
       {
         "altura": "29.70",
@@ -681,9 +588,59 @@
         "horaStr": "09:00"
       },
       {
+        "altura": "30.01",
+        "fechaStr": "17/12/2026",
+        "horaStr": "09:30"
+      },
+      {
+        "altura": "30.04",
+        "fechaStr": "17/12/2026",
+        "horaStr": "10:00"
+      },
+      {
+        "altura": "30.19",
+        "fechaStr": "17/12/2026",
+        "horaStr": "10:30"
+      },
+      {
+        "altura": "30.35",
+        "fechaStr": "17/12/2026",
+        "horaStr": "11:00"
+      },
+      {
+        "altura": "30.44",
+        "fechaStr": "17/12/2026",
+        "horaStr": "11:30"
+      },
+      {
         "altura": "30.00",
         "fechaStr": "17/12/2026",
         "horaStr": "12:00"
+      },
+      {
+        "altura": "30.68",
+        "fechaStr": "17/12/2026",
+        "horaStr": "12:30"
+      },
+      {
+        "altura": "30.77",
+        "fechaStr": "17/12/2026",
+        "horaStr": "13:00"
+      },
+      {
+        "altura": "30.85",
+        "fechaStr": "17/12/2026",
+        "horaStr": "13:30"
+      },
+      {
+        "altura": "30.89",
+        "fechaStr": "17/12/2026",
+        "horaStr": "14:00"
+      },
+      {
+        "altura": "30.93",
+        "fechaStr": "17/12/2026",
+        "horaStr": "14:30"
       },
       {
         "altura": "30.50",
@@ -691,16 +648,61 @@
         "horaStr": "15:00"
       },
       {
+        "altura": "30.93",
+        "fechaStr": "17/12/2026",
+        "horaStr": "15:30"
+      },
+      {
+        "altura": "31.04",
+        "fechaStr": "17/12/2026",
+        "horaStr": "17:00"
+      },
+      {
+        "altura": "31.10",
+        "fechaStr": "17/12/2026",
+        "horaStr": "17:30"
+      },
+      {
         "altura": "30.80",
         "fechaStr": "17/12/2026",
         "horaStr": "18:00"
+      },
+      {
+        "altura": "31.09",
+        "fechaStr": "17/12/2026",
+        "horaStr": "18:30"
+      },
+      {
+        "altura": "31.04",
+        "fechaStr": "17/12/2026",
+        "horaStr": "19:00"
+      },
+      {
+        "altura": "31.05",
+        "fechaStr": "17/12/2026",
+        "horaStr": "19:30"
+      },
+      {
+        "altura": "31.04",
+        "fechaStr": "17/12/2026",
+        "horaStr": "20:00"
+      },
+      {
+        "altura": "31.06",
+        "fechaStr": "17/12/2026",
+        "horaStr": "20:30"
+      },
+      {
+        "altura": "31.12",
+        "fechaStr": "17/12/2026",
+        "horaStr": "21:00"
       }
     ],
     "tendencia": {
       "icono": "⬆️",
       "estado": "subiendo",
-      "texto": "Subiendo (+0.30m)",
-      "diferencia": "+0.30"
+      "texto": "Subiendo (+0.06m)",
+      "diferencia": "+0.06"
     }
   },
   "sanjavier": {
@@ -1220,34 +1222,14 @@
     }
   },
   "sanfernando": {
-    "altura": "0.35",
-    "horaStr": "21:15",
+    "altura": "0.71",
+    "horaStr": "22:11",
     "fechaStr": "17/12/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.8,
     "evacuacion": 3.2,
     "historico": [
-      {
-        "altura": "0.69",
-        "fechaStr": "17/12/2026",
-        "horaStr": "09:45"
-      },
-      {
-        "altura": "0.69",
-        "fechaStr": "17/12/2026",
-        "horaStr": "10:00"
-      },
-      {
-        "altura": "0.69",
-        "fechaStr": "17/12/2026",
-        "horaStr": "10:15"
-      },
-      {
-        "altura": "0.69",
-        "fechaStr": "17/12/2026",
-        "horaStr": "10:30"
-      },
       {
         "altura": "0.69",
         "fechaStr": "17/12/2026",
@@ -1467,49 +1449,44 @@
         "altura": "0.35",
         "fechaStr": "17/12/2026",
         "horaStr": "21:15"
+      },
+      {
+        "altura": "0.40",
+        "fechaStr": "17/12/2026",
+        "horaStr": "21:30"
+      },
+      {
+        "altura": "0.51",
+        "fechaStr": "17/12/2026",
+        "horaStr": "21:45"
+      },
+      {
+        "altura": "0.62",
+        "fechaStr": "17/12/2026",
+        "horaStr": "22:00"
+      },
+      {
+        "altura": "0.71",
+        "fechaStr": "17/12/2026",
+        "horaStr": "22:11"
       }
     ],
     "tendencia": {
-      "icono": "➡️",
-      "estado": "estacionado",
-      "texto": "Estacionado",
-      "diferencia": "0.00"
+      "icono": "⬆️",
+      "estado": "subiendo",
+      "texto": "Subiendo (+0.09m)",
+      "diferencia": "+0.09"
     }
   },
   "martingarcia": {
-    "altura": "0.86",
-    "horaStr": "21:14",
+    "altura": "0.96",
+    "horaStr": "22:08",
     "fechaStr": "17/12/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.3,
     "evacuacion": 2.6,
     "historico": [
-      {
-        "altura": "1.00",
-        "fechaStr": "17/12/2026",
-        "horaStr": "11:46"
-      },
-      {
-        "altura": "1.00",
-        "fechaStr": "17/12/2026",
-        "horaStr": "12:00"
-      },
-      {
-        "altura": "1.00",
-        "fechaStr": "17/12/2026",
-        "horaStr": "12:16"
-      },
-      {
-        "altura": "1.00",
-        "fechaStr": "17/12/2026",
-        "horaStr": "12:30"
-      },
-      {
-        "altura": "1.00",
-        "fechaStr": "17/12/2026",
-        "horaStr": "12:46"
-      },
       {
         "altura": "1.00",
         "fechaStr": "17/12/2026",
@@ -1724,13 +1701,38 @@
         "altura": "0.86",
         "fechaStr": "17/12/2026",
         "horaStr": "21:14"
+      },
+      {
+        "altura": "0.86",
+        "fechaStr": "17/12/2026",
+        "horaStr": "21:16"
+      },
+      {
+        "altura": "0.88",
+        "fechaStr": "17/12/2026",
+        "horaStr": "21:30"
+      },
+      {
+        "altura": "0.91",
+        "fechaStr": "17/12/2026",
+        "horaStr": "21:46"
+      },
+      {
+        "altura": "0.94",
+        "fechaStr": "17/12/2026",
+        "horaStr": "22:00"
+      },
+      {
+        "altura": "0.96",
+        "fechaStr": "17/12/2026",
+        "horaStr": "22:08"
       }
     ],
     "tendencia": {
-      "icono": "⬇️",
-      "estado": "bajando",
-      "texto": "Bajando (-0.02m)",
-      "diferencia": "-0.02"
+      "icono": "⬆️",
+      "estado": "subiendo",
+      "texto": "Subiendo (+0.02m)",
+      "diferencia": "+0.02"
     }
   },
   "concordia": {
