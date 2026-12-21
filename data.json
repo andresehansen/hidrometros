@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "21/12/2026 a las 18:19 hs",
-  "generadoEn": "2026-12-21T18:19:24.000Z",
+  "fechaReporte": "21/12/2026 a las 18:27 hs",
+  "generadoEn": "2026-12-21T18:27:50.000Z",
   "laplata": {
     "altura": "0.89",
     "horaStr": "18:00",
@@ -261,11 +261,7 @@
       "diferencia": "-0.11"
     }
   },
-  "viento": {
-    "velocidad": 7.2,
-    "direccion": "Norte (N)",
-    "temperatura": 29.8
-  },
+  "viento": null,
   "pronostico": null,
   "avisoOficialSHN": {
     "activo": false,
@@ -278,7 +274,7 @@
     "puertosDetalle": [],
     "fuente": "SHN - Centro de Prevención de Crecidas",
     "urlOficial": "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp",
-    "actualizadoEn": "2026-12-21T21:20:35.042Z"
+    "actualizadoEn": "2026-12-21T21:29:34.778Z"
   },
   "pronosticoSudestada": {
     "estado": "sin_riesgo",
@@ -288,16 +284,12 @@
     "alturaActual": "0.89",
     "alturaProyectada": "0.89",
     "proximaPleamar": null,
-    "viento": {
-      "velocidad": 7.2,
-      "direccion": "Norte (N)",
-      "esSudeste": false
-    },
-    "actualizadoEn": "2026-12-21T21:20:44.885Z"
+    "viento": null,
+    "actualizadoEn": "2026-12-21T21:29:42.991Z"
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2026-12-21T21:20:38.083Z",
+    "actualizadoEn": "2026-12-21T21:29:36.668Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -1194,19 +1186,14 @@
     }
   },
   "sanfernando": {
-    "altura": "1.08",
-    "horaStr": "18:15",
+    "altura": "1.06",
+    "horaStr": "18:26",
     "fechaStr": "21/12/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.8,
     "evacuacion": 3.2,
     "historico": [
-      {
-        "altura": "1.49",
-        "fechaStr": "21/12/2026",
-        "horaStr": "06:45"
-      },
       {
         "altura": "1.46",
         "fechaStr": "21/12/2026",
@@ -1441,29 +1428,29 @@
         "altura": "1.08",
         "fechaStr": "21/12/2026",
         "horaStr": "18:15"
+      },
+      {
+        "altura": "1.06",
+        "fechaStr": "21/12/2026",
+        "horaStr": "18:26"
       }
     ],
     "tendencia": {
       "icono": "⬇️",
       "estado": "bajando",
-      "texto": "Bajando (-0.03m)",
-      "diferencia": "-0.03"
+      "texto": "Bajando (-0.02m)",
+      "diferencia": "-0.02"
     }
   },
   "martingarcia": {
     "altura": "1.34",
-    "horaStr": "18:14",
+    "horaStr": "18:16",
     "fechaStr": "21/12/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.3,
     "evacuacion": 2.6,
     "historico": [
-      {
-        "altura": "1.42",
-        "fechaStr": "21/12/2026",
-        "horaStr": "08:30"
-      },
       {
         "altura": "1.41",
         "fechaStr": "21/12/2026",
@@ -1698,22 +1685,27 @@
         "altura": "1.34",
         "fechaStr": "21/12/2026",
         "horaStr": "18:14"
+      },
+      {
+        "altura": "1.34",
+        "fechaStr": "21/12/2026",
+        "horaStr": "18:16"
       }
     ],
     "tendencia": {
-      "icono": "⬇️",
-      "estado": "bajando",
-      "texto": "Bajando (-0.01m)",
-      "diferencia": "-0.01"
+      "icono": "➡️",
+      "estado": "estacionado",
+      "texto": "Estacionado",
+      "diferencia": "0.00"
     }
   },
   "concordia": {
     "altura": "9.99",
     "horaStr": "12:00",
     "fechaStr": "21/12/2026",
-    "fuente": "SRH",
+    "fuente": "PNA",
     "antiguo": false,
-    "textoFB": "9.99m (a las 12:00 hs)",
+    "ts": 1797865200000,
     "alerta": 11,
     "evacuacion": 12.5,
     "historico": [
@@ -1970,9 +1962,9 @@
       "altura": "32.24",
       "horaStr": "12:00",
       "fechaStr": "21/12/2026",
-      "fuente": "CARU",
+      "fuente": "PNA",
       "antiguo": false,
-      "textoFB": "32.24m (a las 12:00 hs)",
+      "ts": 1797865200000,
       "alerta": 35.5,
       "evacuacion": 36,
       "historico": [
@@ -2228,9 +2220,9 @@
       "altura": "13.01",
       "horaStr": "12:00",
       "fechaStr": "21/12/2026",
-      "fuente": "CARU",
+      "fuente": "PNA",
       "antiguo": false,
-      "textoFB": "13.01m (a las 12:00 hs)",
+      "ts": 1797865200000,
       "alerta": 17.3,
       "evacuacion": 17.8,
       "historico": [
