@@ -172,21 +172,13 @@ function setMap(s){if(!s.cam||!$('#world').firstChild)return;const[lo,la,k]=s.ca
   e.style.setProperty('--c',d?{ok:'var(--ok)',alerta:'var(--al)',evac:'var(--ev)'}[estado(d)[0]]:'var(--ac)')}}
 
 // ---- voz ----
-let voiceRetries=0;
-function pickVoice(){const v=speechSynthesis.getVoices();voice=['es-AR','es-US','es-MX','es-ES'].map(l=>v.find(x=>x.lang.replace('_','-')===l)).find(Boolean)||v.find(x=>x.lang.startsWith('es'))||null;if(voice&&blocked&&!mute&&S[i]){blocked=false;flags();say(S[i].v)}}
+function pickVoice(){const v=speechSynthesis.getVoices();voice=['es-AR','es-US','es-MX','es-ES'].map(l=>v.find(x=>x.lang.replace('_','-')===l)).find(Boolean)||v.find(x=>x.lang.startsWith('es'))||null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(txt,retry=0){return new Promise(res=>{
- if(mute||!('speechSynthesis' in window)){res();return}
- if(blocked&&retry===0){res();return}
+function say(txt){return new Promise(res=>{
+ if(mute||blocked||!('speechSynthesis' in window)){res();return}
  const u=new SpeechSynthesisUtterance(txt);u.lang=voice?.lang||'es-AR';if(voice)u.voice=voice;u.rate=.95;
- u.onstart=()=>{blocked=false;voiceRetries=0;flags()};
- u.onend=res;
- u.onerror=e=>{if(e.error==='not-allowed'&&retry<1){setTimeout(()=>say(txt,retry+1).then(res),400);return}if(e.error==='not-allowed'){blocked=true;flags()}res()};
- try{speechSynthesis.cancel();speechSynthesis.resume();speechSynthesis.speak(u)}catch(_){res();return}
- setTimeout(res,MAX_MS)})}
-function unlockVoice(){if(blocked&&!mute){blocked=false;flags();if(S[i])say(S[i].v)}}
-document.addEventListener('pointerdown',unlockVoice,{passive:true});
-document.addEventListener('click',unlockVoice,{passive:true});
+ u.onend=res;u.onerror=e=>{if(e.error==='not-allowed'){blocked=true;flags()}res()};
+ speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(res,MAX_MS)})}
 function flags(){$('#flags').innerHTML=(demo?'<span class="badge">Datos de ejemplo</span> ':'')+(blocked?'<span class="badge">🔇 Presioná OK para activar la voz</span> ':'')+(mute?'<span class="badge">Voz silenciada</span> ':'')+(paused?'<span class="badge">⏸ Pausa</span>':'')}
 
 // ---- reproducción ----
