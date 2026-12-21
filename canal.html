@@ -172,13 +172,48 @@ function setMap(s){if(!s.cam||!$('#world').firstChild)return;const[lo,la,k]=s.ca
   e.style.setProperty('--c',d?{ok:'var(--ok)',alerta:'var(--al)',evac:'var(--ev)'}[estado(d)[0]]:'var(--ac)')}}
 
 // ---- voz ----
-function pickVoice(){const v=speechSynthesis.getVoices();voice=['es-AR','es-US','es-MX','es-ES'].map(l=>v.find(x=>x.lang.replace('_','-')===l)).find(Boolean)||v.find(x=>x.lang.startsWith('es'))||null}
+let parentSayDone=null,parentSayAck=false;
+window.addEventListener('message',e=>{
+ const d=e&&e.data;if(!d||typeof d!=='object')return;
+ if(d.type==='inforio-say-ack'){parentSayAck=true}
+ else if(d.type==='inforio-say-done'&&parentSayDone){const fn=parentSayDone;parentSayDone=null;fn()}
+});
+function cancelSpeech(){
+ if(window.parent!==window){try{window.parent.postMessage({type:'inforio-cancel'},'*')}catch(_){}}
+ if(parentSayDone){const fn=parentSayDone;parentSayDone=null;fn()}
+ if('speechSynthesis' in window){try{speechSynthesis.cancel()}catch(_){}}
+}
+function pickVoice(){const v=speechSynthesis.getVoices();voice=['es-AR','es-US','es-MX','es-ES'].map(l=>v.find(x=>x.lang.replace('_','-')===l)).find(Boolean)||v.find(x=>x.lang.startsWith('es'))||null;if(voice&&blocked&&!mute&&S[i]){blocked=false;flags();say(S[i].v)}}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(txt){return new Promise(res=>{
- if(mute||blocked||!('speechSynthesis' in window)){res();return}
+function sayLocal(txt,retry=0){return new Promise(res=>{
+ if(mute||!('speechSynthesis' in window)){res();return}
+ if(blocked&&retry===0){res();return}
  const u=new SpeechSynthesisUtterance(txt);u.lang=voice?.lang||'es-AR';if(voice)u.voice=voice;u.rate=.95;
- u.onend=res;u.onerror=e=>{if(e.error==='not-allowed'){blocked=true;flags()}res()};
- speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(res,MAX_MS)})}
+ let settled=false;const done=()=>{if(settled)return;settled=true;res()};
+ u.onstart=()=>{blocked=false;flags()};
+ u.onend=done;
+ u.onerror=e=>{if(e.error==='not-allowed'&&retry<1){setTimeout(()=>sayLocal(txt,retry+1).then(done),350);return}if(e.error==='not-allowed'){blocked=true;flags()}done()};
+ try{speechSynthesis.cancel();speechSynthesis.resume();speechSynthesis.speak(u)}catch(_){done();return}
+ setTimeout(done,MAX_MS)})}
+function say(txt){return new Promise(res=>{
+ if(mute){res();return}
+ if(window.parent!==window){
+  let settled=false;const done=()=>{if(settled)return;settled=true;parentSayDone=null;res()};
+  parentSayAck=false;parentSayDone=done;
+  try{window.parent.postMessage({type:'inforio-say',text:txt,lang:voice?.lang||'es-AR',rate:.95},'*')}catch(_){}
+  setTimeout(()=>{if(!settled&&!parentSayAck){parentSayDone=null;sayLocal(txt).then(done)}},180);
+  setTimeout(done,MAX_MS);
+  return;
+ }
+ sayLocal(txt).then(res);
+})}
+function unlockVoice(){
+ if('speechSynthesis' in window){try{const u=new SpeechSynthesisUtterance('');u.volume=0;speechSynthesis.speak(u)}catch(_){}}
+ if(blocked&&!mute){blocked=false;flags();if(S[i])say(S[i].v)}
+}
+document.addEventListener('pointerdown',unlockVoice,{passive:true});
+document.addEventListener('click',unlockVoice,{passive:true});
+document.addEventListener('touchstart',unlockVoice,{passive:true});
 function flags(){$('#flags').innerHTML=(demo?'<span class="badge">Datos de ejemplo</span> ':'')+(blocked?'<span class="badge">🔇 Presioná OK para activar la voz</span> ':'')+(mute?'<span class="badge">Voz silenciada</span> ':'')+(paused?'<span class="badge">⏸ Pausa</span>':'')}
 
 // ---- reproducción ----
@@ -189,14 +224,14 @@ function show(){const s=S[i];setMap(s);$('#stage').innerHTML=`<div class="slide"
 async function play(){const t=++tok;show();
  await Promise.all([new Promise(r=>setTimeout(r,MIN_MS)),say(S[i].v)]);
  if(t===tok&&!paused)go(1)}
-function go(d){if('speechSynthesis' in window)speechSynthesis.cancel();i+=d;
+function go(d){cancelSpeech();i+=d;
  if(i>=S.length){i=0;S=armar()}if(i<0)i=S.length-1;play()}
 document.addEventListener('keydown',e=>{
- if(blocked){blocked=false;flags();if(e.key==='Enter'){play();return}}
+ if(blocked){unlockVoice();if(e.key==='Enter'){play();return}}
  if(e.key==='ArrowRight'){paused=false;flags();go(1)}
  else if(e.key==='ArrowLeft'){paused=false;flags();go(-1)}
- else if(e.key==='Enter'){paused=!paused;flags();if(paused){tok++;speechSynthesis?.cancel()}else play()}
- else if(e.key==='ArrowUp'){mute=!mute;flags();if(mute)speechSynthesis?.cancel()}});
+ else if(e.key==='Enter'){paused=!paused;flags();if(paused){tok++;cancelSpeech()}else play()}
+ else if(e.key==='ArrowUp'){mute=!mute;flags();if(mute)cancelSpeech();else if(S[i])say(S[i].v)}});
 
 // ---- datos ----
 async function load(){
