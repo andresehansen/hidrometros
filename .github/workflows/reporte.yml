@@ -10,7 +10,7 @@ jobs:
   reporte:
     runs-on: ubuntu-latest
     permissions:
-      contents: write   # Necesario para que el script pueda escribir data.json en el repo
+      contents: write   # Necesario para que el script pueda escribir data.json y publicar audios
 
     steps:
       - name: Checkout del repositorio
@@ -28,3 +28,27 @@ jobs:
           GITHUB_TOKEN:       ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY:  ${{ github.repository }}
         run: node index.js
+
+      - name: Instalar Python para locución MP3
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar motores TTS (edge-tts + gTTS)
+        run: pip install -q edge-tts gTTS
+
+      - name: Generar audios MP3 del canal Info Río
+        run: python scripts/generar_audio.py
+
+      - name: Publicar audios en rama huérfana audio-live (sin historial)
+        run: |
+          mkdir -p /tmp/audio-publish/audio
+          cp -r audio_out/* /tmp/audio-publish/audio/
+          cd /tmp/audio-publish
+          git init
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan audio-live
+          git add audio
+          git commit -m "audio: actualización horaria Info Río"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" audio-live:audio-live

@@ -8,19 +8,56 @@
 :root{--bg:#061826;--bg2:#0b3250;--card:#0e2d47;--line:#1f5a85;--tx:#eef5f6;--mut:#93b6cc;--ac:#5fd0e0;--ok:#3ddc97;--al:#ffb43a;--ev:#ff5a5f}
 *{box-sizing:border-box;margin:0}
 html{font-size:min(1.25vw,2.2vh)}
-body{height:100vh;overflow:hidden;background:linear-gradient(160deg,var(--bg2),var(--bg) 62%);color:var(--tx);font-family:"Trebuchet MS","Segoe UI",Roboto,sans-serif}
-#app{position:relative;z-index:1;height:100vh;padding:3.5vh 4vw;display:flex;flex-direction:column;gap:1.6vh}
+body{height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#0e4268 0%,var(--bg2) 38%,var(--bg) 78%);color:var(--tx);font-family:"Trebuchet MS","Segoe UI",Roboto,sans-serif}
+
+/* Luz ambiental animada de fondo */
+#bg-glow{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(circle at 30% 28%,rgba(95,208,224,.14),transparent 42%),radial-gradient(circle at 72% 60%,rgba(61,220,151,.09),transparent 45%);animation:ambientDrift 18s ease-in-out infinite alternate}
+@keyframes ambientDrift{0%{transform:translate3d(-2%,-1%,0) scale(1)}100%{transform:translate3d(2.5%,1.8%,0) scale(1.06)}}
+
+#app{position:relative;z-index:1;height:100vh;padding:3.2vh 4vw;display:flex;flex-direction:column;gap:1.5vh}
 header,footer{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
-header b{font-size:1.5rem;letter-spacing:.02em}
-#clock{font-size:1.8rem;font-variant-numeric:tabular-nums}
-.badge{font-size:1rem;padding:.25rem .8rem;border-radius:2rem;background:var(--al);color:#251800;font-weight:700}
-#stage{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:1.6rem}
-h1{font-size:2.4rem;font-weight:700;text-shadow:0 .1rem .6rem #000}
-.slide{display:flex;flex-direction:column;gap:1.6rem;animation:in .7s ease}
-@keyframes in{from{opacity:0}}
-.grid{display:grid;gap:1.4rem;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
-.card{background:rgba(9,36,58,.92);border-left:.45rem solid var(--ok);padding:1.2rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;border-radius:.4rem}
-.card.alerta{border-color:var(--al)}.card.evac{border-color:var(--ev)}
+.brand{display:flex;align-items:center;gap:.9rem}
+header b{font-size:1.55rem;letter-spacing:.02em;text-shadow:0 .12rem .5rem rgba(0,0,0,.6)}
+.live-pill{display:inline-flex;align-items:center;gap:.45rem;font-size:.85rem;font-weight:800;letter-spacing:.08em;padding:.22rem .75rem;border-radius:2rem;background:rgba(255,90,95,.18);border:1px solid rgba(255,90,95,.55);color:#ffd2d4}
+.live-dot{position:relative;width:.55rem;height:.55rem;border-radius:50%;background:var(--ev)}
+.live-dot::after{content:'';position:absolute;inset:-.25rem;border-radius:50%;border:2px solid var(--ev);animation:livePing 1.8s ease-out infinite}
+@keyframes livePing{0%{transform:scale(.6);opacity:.95}100%{transform:scale(2.1);opacity:0}}
+
+/* Ecualizador de voz en vivo */
+#eq{display:inline-flex;align-items:flex-end;gap:.2rem;height:1.25rem;padding:.15rem .55rem;border-radius:2rem;background:rgba(95,208,224,.14);border:1px solid rgba(95,208,224,.35);opacity:.45;transition:opacity .35s,border-color .35s}
+#eq.speaking{opacity:1;border-color:var(--ac);box-shadow:0 0 12px rgba(95,208,224,.28)}
+#eq i{display:block;width:.2rem;height:25%;border-radius:.15rem;background:var(--ac);transition:height .2s}
+#eq.speaking i{animation:eqBar .85s ease-in-out infinite alternate}
+#eq.speaking i:nth-child(1){animation-delay:0s;animation-duration:.65s}
+#eq.speaking i:nth-child(2){animation-delay:.18s;animation-duration:.82s}
+#eq.speaking i:nth-child(3){animation-delay:.08s;animation-duration:.58s}
+#eq.speaking i:nth-child(4){animation-delay:.26s;animation-duration:.76s}
+#eq.speaking i:nth-child(5){animation-delay:.12s;animation-duration:.68s}
+@keyframes eqBar{0%{height:22%}100%{height:100%}}
+
+#clock{font-size:1.85rem;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 .1rem .5rem rgba(0,0,0,.6)}
+.badge{font-size:1rem;padding:.25rem .85rem;border-radius:2rem;background:var(--al);color:#251800;font-weight:700;box-shadow:0 .2rem .8rem rgba(0,0,0,.35);animation:badgePop .35s ease}
+@keyframes badgePop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+
+#stage{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:1.5rem}
+h1{font-size:2.45rem;font-weight:700;text-shadow:0 .14rem .7rem rgba(0,0,0,.85);animation:titleIn .65s cubic-bezier(.22,1,.36,1) both}
+@keyframes titleIn{from{opacity:0;transform:translateX(-1.8rem)}to{opacity:1;transform:translateX(0)}}
+
+.slide{display:flex;flex-direction:column;gap:1.45rem}
+.grid{display:grid;gap:1.35rem;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+
+/* Tarjetas con entrada escalonada y brillo sutil */
+.card,.kpi,.banner{position:relative;overflow:hidden;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.card{background:linear-gradient(155deg,rgba(13,47,74,.93),rgba(7,28,46,.92));border-left:.45rem solid var(--ok);border-top:1px solid rgba(255,255,255,.1);padding:1.2rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;border-radius:.55rem;box-shadow:0 .6rem 1.8rem rgba(0,0,0,.38);opacity:0;animation:cardIn .65s cubic-bezier(.22,1,.36,1) calc(var(--idx,0) * 95ms) forwards}
+.card::after{content:'';position:absolute;top:0;left:-120%;width:65%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.06),transparent);animation:cardSheen 1.4s ease calc(var(--idx,0) * 95ms + 320ms) 1}
+@keyframes cardIn{from{opacity:0;transform:translateY(1.8rem) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes cardSheen{from{left:-120%}to{left:140%}}
+
+.card.alerta{border-color:var(--al);animation:cardIn .65s cubic-bezier(.22,1,.36,1) calc(var(--idx,0) * 95ms) forwards,alertGlow 2.4s ease-in-out infinite}
+.card.evac{border-color:var(--ev);animation:cardIn .65s cubic-bezier(.22,1,.36,1) calc(var(--idx,0) * 95ms) forwards,evacGlow 1.6s ease-in-out infinite}
+@keyframes alertGlow{0%,100%{box-shadow:0 .6rem 1.8rem rgba(0,0,0,.38),0 0 0 rgba(255,180,58,0)}50%{box-shadow:0 .6rem 1.8rem rgba(0,0,0,.38),0 0 22px rgba(255,180,58,.38)}}
+@keyframes evacGlow{0%,100%{box-shadow:0 .6rem 1.8rem rgba(0,0,0,.38),0 0 0 rgba(255,90,95,0)}50%{box-shadow:0 .6rem 1.8rem rgba(0,0,0,.38),0 0 26px rgba(255,90,95,.5)}}
+
 .top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-size:1.35rem}
 .chip{font-size:1rem;padding:.15rem .7rem;border-radius:2rem;background:var(--ok);color:#03281a;font-weight:700;white-space:nowrap}
 .chip.alerta{background:var(--al);color:#251800}.chip.evac{background:var(--ev);color:#2b0002}
@@ -28,40 +65,79 @@ h1{font-size:2.4rem;font-weight:700;text-shadow:0 .1rem .6rem #000}
 .val small,.kpi small{font-size:1.6rem;font-weight:400;color:var(--mut)}
 .tr{font-size:1.3rem}.lim,.meta{font-size:1.05rem;color:var(--mut)}
 .old{color:var(--al);font-weight:700}
-.bar{position:relative;height:.6rem;background:#08202f;border-radius:1rem;margin-top:.3rem}
-.bar i{display:block;height:100%;border-radius:1rem;background:var(--ok)}
-.alerta .bar i{background:var(--al)}.evac .bar i{background:var(--ev)}
-.bar u{position:absolute;top:-.3rem;width:.18rem;height:1.2rem;background:var(--tx)}
-.sp{width:100%;height:2.6rem}.sp polyline{stroke:var(--ac);stroke-width:2}
-.banner{padding:1.2rem 1.6rem;font-size:1.9rem;border-left:.45rem solid var(--ok);background:rgba(9,36,58,.92);border-radius:.4rem}
+
+/* Barras de nivel animadas */
+.bar{position:relative;height:.65rem;background:#071b28;border-radius:1rem;margin-top:.3rem;overflow:visible}
+.bar i{display:block;height:100%;border-radius:1rem;background:linear-gradient(90deg,#1ea874,var(--ok));transform-origin:left center;animation:barGrow 1s cubic-bezier(.22,1,.36,1) calc(var(--idx,0) * 95ms + 220ms) both}
+.alerta .bar i{background:linear-gradient(90deg,#e08b1a,var(--al))}.evac .bar i{background:linear-gradient(90deg,#d62c32,var(--ev))}
+@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bar u{position:absolute;top:-.3rem;width:.18rem;height:1.25rem;background:var(--tx);border-radius:1px}
+
+/* Sparklines que se dibujan progresivamente */
+.sp{width:100%;height:2.7rem;overflow:visible}
+.sp polyline{stroke:var(--ac);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:sparkDraw 1.5s cubic-bezier(.22,1,.36,1) calc(var(--idx,0) * 95ms + 250ms) forwards;filter:drop-shadow(0 0 4px rgba(95,208,224,.55))}
+@keyframes sparkDraw{to{stroke-dashoffset:0}}
+
+.banner{padding:1.2rem 1.6rem;font-size:1.85rem;border-left:.45rem solid var(--ok);border-top:1px solid rgba(255,255,255,.1);background:linear-gradient(135deg,rgba(12,44,70,.94),rgba(7,26,43,.92));border-radius:.55rem;box-shadow:0 .5rem 1.6rem rgba(0,0,0,.35);opacity:0;animation:cardIn .6s cubic-bezier(.22,1,.36,1) 40ms forwards}
 .banner.al{border-color:var(--al)}.banner.ev{border-color:var(--ev)}
 .banner small{display:block;font-size:1.2rem;color:var(--mut);margin-top:.4rem}
-.kpi{font-size:3.6rem;font-weight:700}.kpi div{font-size:1.3rem;font-weight:400;color:var(--mut)}
-.now{display:flex;align-items:center;gap:2rem}.now .big{font-size:7rem}
+
+.kpi{font-size:3.6rem;font-weight:700;padding:1.1rem 1.4rem;border-radius:.55rem;background:linear-gradient(155deg,rgba(13,47,74,.9),rgba(7,28,46,.88));border-top:1px solid rgba(255,255,255,.1);border-left:.35rem solid var(--ac);box-shadow:0 .5rem 1.5rem rgba(0,0,0,.35);opacity:0;animation:cardIn .65s cubic-bezier(.22,1,.36,1) calc(var(--idx,0) * 100ms + 100ms) forwards}
+.kpi div{font-size:1.3rem;font-weight:400;color:var(--mut);margin-top:.2rem}
+
+/* Clima animado */
+.now{display:flex;align-items:center;gap:2rem;padding:1rem 1.4rem;border-radius:.6rem;background:linear-gradient(135deg,rgba(12,44,70,.85),rgba(7,26,43,.78));border-top:1px solid rgba(255,255,255,.08);opacity:0;animation:cardIn .6s cubic-bezier(.22,1,.36,1) 50ms forwards}
+.now .big{font-size:6.8rem;display:inline-block;animation:weatherFloat 3.6s ease-in-out infinite;filter:drop-shadow(0 .4rem .8rem rgba(0,0,0,.45))}
+@keyframes weatherFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-.45rem) scale(1.05)}}
+.wx-ico{display:inline-block;font-size:1.75rem;animation:weatherBob 3.2s ease-in-out infinite}
+@keyframes weatherBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.22rem)}}
+
 .rows{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;font-size:1.2rem;align-items:baseline}
 .rows b{font-size:1.6rem}.rows span{color:var(--mut);font-size:1rem}
+
 footer{font-size:1rem;color:var(--mut);white-space:nowrap}
-#prog{height:.35rem;background:#08202f;border-radius:1rem;overflow:hidden}
-#prog i{display:block;height:100%;width:0;background:var(--ac)}
-#dots span{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:#1b4766;margin-right:.5rem}
-#dots .on{background:var(--ac)}
+#prog{position:relative;height:.4rem;background:#08202f;border-radius:1rem;overflow:hidden}
+#prog i{position:relative;display:block;height:100%;width:0;background:linear-gradient(90deg,#2da8c4,var(--ac),#9ff0fc);border-radius:1rem;transition:width .24s linear}
+#prog i::after{content:'';position:absolute;top:0;right:0;width:3rem;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75));filter:blur(2px)}
+#dots span{display:inline-block;width:.7rem;height:.7rem;border-radius:1rem;background:#1b4766;margin-right:.5rem;transition:width .4s cubic-bezier(.22,1,.36,1),background .35s}
+#dots .on{width:1.9rem;background:var(--ac);box-shadow:0 0 10px rgba(95,208,224,.65)}
+
+/* Mapa 3D y flujo animado de ríos */
 #map{position:fixed;inset:0;z-index:0;perspective:1500px;perspective-origin:50% 34%;overflow:hidden}
 #tilt{position:absolute;left:50%;top:34%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(52deg)}
-#world{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform-origin:0 0;transition:transform 4.5s cubic-bezier(.45,0,.2,1);will-change:transform}
+#world{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform-origin:0 0;transition:transform 4.2s cubic-bezier(.45,0,.2,1);will-change:transform}
+.riv-flow{stroke-dasharray:10 14;animation:riverFlow 2.2s linear infinite}
+@keyframes riverFlow{from{stroke-dashoffset:48}to{stroke-dashoffset:0}}
+
 .mk{position:absolute;width:0;height:0;transform-style:preserve-3d;opacity:0;transition:opacity 1s}
 .mk.act{opacity:1}
-.pin{position:absolute;left:0;top:0;transform-style:preserve-3d;transform-origin:0 0;transform:translateZ(18px) rotateX(-52deg) scale(var(--inv,1));transition:transform 4.5s cubic-bezier(.45,0,.2,1)}
-.pin .dot{position:absolute;left:-.6rem;top:-.6rem;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--c,var(--ac));border:.17rem solid #fff}
-.pin .ring{position:absolute;left:-1.5rem;top:-1.5rem;width:3rem;height:3rem;border-radius:50%;border:.2rem solid var(--c,var(--ac));animation:pul 2.2s ease-out infinite}
-.pin b{position:absolute;left:1.1rem;top:-1.6rem;white-space:nowrap;font-size:1.4rem;text-shadow:0 .1rem .5rem #000,0 0 .2rem #000}
-@keyframes pul{from{transform:scale(.4);opacity:1}to{transform:scale(1.2);opacity:0}}
-@media (prefers-reduced-motion:reduce){.slide{animation:none}}
+.pin{position:absolute;left:0;top:0;transform-style:preserve-3d;transform-origin:0 0;transform:translateZ(18px) rotateX(-52deg) scale(var(--inv,1));transition:transform 4.2s cubic-bezier(.45,0,.2,1)}
+.pin .dot{position:absolute;left:-.6rem;top:-.6rem;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--c,var(--ac));border:.17rem solid #fff;box-shadow:0 0 14px var(--c,var(--ac))}
+.pin .ring,.pin .ring2{position:absolute;left:-1.6rem;top:-1.6rem;width:3.2rem;height:3.2rem;border-radius:50%;border:.2rem solid var(--c,var(--ac));animation:pul 2.4s ease-out infinite}
+.pin .ring2{animation-delay:1.2s}
+.pin b{position:absolute;left:1.15rem;top:-1.6rem;white-space:nowrap;font-size:1.4rem;text-shadow:0 .1rem .5rem #000,0 0 .25rem #000;animation:pinBob 3.4s ease-in-out infinite}
+@keyframes pul{from{transform:scale(.35);opacity:1}to{transform:scale(1.35);opacity:0}}
+@keyframes pinBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.18rem)}}
+
+@media (prefers-reduced-motion:reduce){
+  #bg-glow,.slide,.card,.kpi,.banner,h1,.now .big,.wx-ico,.riv-flow,.pin .ring,.pin .ring2,.pin b,.live-dot::after,#eq.speaking i,.bar i,.sp polyline{animation:none!important;opacity:1!important}
+}
 </style>
 </head>
 <body>
+<div id="bg-glow"></div>
 <div id="map"><div id="tilt"><div id="world"></div></div></div>
+<audio id="voice-audio" preload="auto" playsinline></audio>
 <div id="app">
-  <header><b>🌊 Reporte Fluvial: Info Río y Clima</b><span id="flags"></span><span id="clock"></span></header>
+  <header>
+    <div class="brand">
+      <span class="live-pill"><i class="live-dot"></i>EN VIVO</span>
+      <b>🌊 Reporte Fluvial: Info Río y Clima</b>
+      <span id="eq" title="Locución de voz"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <span id="flags"></span>
+    <span id="clock"></span>
+  </header>
   <div id="stage"></div>
   <div id="prog"><i></i></div>
   <footer>
@@ -72,10 +148,10 @@ footer{font-size:1rem;color:var(--mut);white-space:nowrap}
 </div>
 <script>
 const DATA_URL = (window.location && window.location.pathname && window.location.pathname.includes('/hidrometros/')) ? './data.json' : 'https://andresehansen.github.io/hidrometros/data.json';
+const AUDIO_BASE = 'https://raw.githubusercontent.com/andresehansen/hidrometros/audio-live/audio/';
 const MIN_MS=12000,MAX_MS=60000,LAT=-34.8339,LON=-57.8803;
 const T={subiendo:'⬆️',bajando:'⬇️',estacionado:'➡️'};
 const mk=(a,h,f,fu,al,ev,e,d,old)=>({altura:a,horaStr:h,fechaStr:f,fuente:fu,alerta:al,evacuacion:ev,antiguo:!!old,tendencia:{icono:T[e],estado:e,texto:e[0].toUpperCase()+e.slice(1)+' ('+d+'m)'}});
-// Datos de ejemplo (solo si no se puede leer data.json). Sin pronóstico INA.
 const DEMO={fechaReporte:'18/11/2026 a las 10:19 hs',
  laplata:mk('1.57','09:45','18/11/2026','SHN',2.5,2.8,'subiendo','+0.02'),
  sanfernando:mk('1.34','09:45','18/11/2026','SHN',2.8,3.2,'subiendo','+0.15'),
@@ -97,27 +173,30 @@ const fl=iso=>new Date(iso+'T12:00').toLocaleDateString('es-AR',{day:'numeric',m
 const WMO=c=>c===0?['☀️','despejado']:c<=2?['🌤️','parcialmente nublado']:c===3?['☁️','nublado']:c<=48?['🌫️','con niebla']:c<=57?['🌦️','con llovizna']:c<=67?['🌧️','con lluvia']:c<=77?['❄️','con nevadas']:c<=82?['🌧️','con chubascos']:c<=86?['❄️','con nevadas']:['⛈️','con tormentas'];
 
 let D=null,W=null,W2=null,demo=false,wAt=0,S=[],i=0,tok=0,paused=false,mute=false,blocked=false,voice=null;
+let audioManifest=null,audioVer=Date.now();
+const audioEl=$('#voice-audio');
 
+function setSpeaking(on){$('#eq')?.classList.toggle('speaking',!!on)}
 function estado(e){const a=+e.altura;
  if(e.evacuacion&&a>=e.evacuacion)return['evac','Evacuación','de evacuación'];
  if(e.alerta&&a>=e.alerta)return['alerta','Alerta','de alerta'];
  return['ok','Normal','normal']}
 function spark(h){if(!h||h.length<3)return'';const v=h.slice(-48).map(x=>+x.altura),lo=Math.min(...v),r=(Math.max(...v)-lo)||1;
  return`<svg class="sp" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" vector-effect="non-scaling-stroke" points="${v.map((y,k)=>(k/(v.length-1)*100).toFixed(1)+','+(28-(y-lo)/r*26).toFixed(1)).join(' ')}"/></svg>`}
-function card(n,e){const[c,tx]=estado(e),a=+e.altura,m=e.evacuacion||e.alerta||a*1.2,p=Math.max(2,Math.min(100,a/m*100));
- return`<div class="card ${c}"><div class="top"><b>${n}</b><span class="chip ${c}">${tx}</span></div>
- <div class="val">${fmt(a)}<small> m</small></div><div class="tr">${e.tendencia?.icono||''} ${e.tendencia?.texto||''}</div>
+function card(n,e,idx=0){const[c,tx]=estado(e),a=+e.altura,m=e.evacuacion||e.alerta||a*1.2,p=Math.max(2,Math.min(100,a/m*100));
+ return`<div class="card ${c}" style="--idx:${idx}"><div class="top"><b>${n}</b><span class="chip ${c}">${tx}</span></div>
+ <div class="val"><span class="cnt" data-to="${a}" data-dec="2">${fmt(a)}</span><small> m</small></div><div class="tr">${e.tendencia?.icono||''} ${e.tendencia?.texto||''}</div>
  <div class="bar"><i style="width:${p}%"></i>${e.alerta?`<u style="left:${Math.min(99,e.alerta/m*100)}%"></u>`:''}</div>
  <div class="lim">Alerta ${e.alerta??'—'} m, evacuación ${e.evacuacion??'—'} m</div>${spark(e.historico)}
  <div class="meta">${e.fuente||''}, ${e.horaStr||''} del ${e.fechaStr||''}${e.antiguo?' <span class="old">dato con retraso</span>':''}</div></div>`}
 const vozE=(n,e)=>`${n.replace('·',',')}: ${fmt(e.altura)} metros, ${e.tendencia?.estado||'sin tendencia'}. Nivel ${estado(e)[2]}.${e.antiguo?' Dato con retraso.':''}`;
 
 function armar(){
- const all=[],grp=(t,l,intro,cam)=>{const c=l.filter(x=>x[1]);all.push(...c);
-  return{t,cam,m:c.map(x=>x[2]),h:`<div class="grid" style="--n:${c.length}">${c.map(x=>card(...x)).join('')}</div>`,v:intro+' '+c.map(x=>vozE(...x)).join(' ')}};
- const g1=grp('🌊 Río de la Plata',[['La Plata',D.laplata,'laplata'],['San Fernando',D.sanfernando,'sanfernando'],['Martín García',D.martingarcia,'martingarcia']],'Río de la Plata.',[-58.2,-34.55,4.6]);
- const g2=grp('🏞️ Río Uruguay',[['Salto Grande, embalse',D.saltogrande?.arriba,'saltogrande'],['Salto Grande, restitución',D.saltogrande?.abajo,'saltogrande'],['Concordia',D.concordia,'concordia'],['Santo Tomé',D.santotome,'santotome']],'Río Uruguay.',[-57.2,-30.0,2.4]);
- const g3=grp('💧 Iguazú y Paraná',[['Puerto Iguazú',D.iguazu,'iguazu'],['San Javier',D.sanjavier,'sanjavier']],'Ríos Iguazú y Paraná.',[-57.3,-28.2,1.8]);
+ const all=[],grp=(id,t,l,intro,cam)=>{const c=l.filter(x=>x[1]);all.push(...c);
+  return{id,t,cam,m:c.map(x=>x[2]),h:`<div class="grid" style="--n:${c.length}">${c.map((x,k)=>card(x[0],x[1],k)).join('')}</div>`,v:intro+' '+c.map(x=>vozE(...x)).join(' ')}};
+ const g1=grp('riodelaplata','🌊 Río de la Plata',[['La Plata',D.laplata,'laplata'],['San Fernando',D.sanfernando,'sanfernando'],['Martín García',D.martingarcia,'martingarcia']],'Río de la Plata.',[-58.2,-34.55,4.6]);
+ const g2=grp('uruguay','🏞️ Río Uruguay',[['Salto Grande, embalse',D.saltogrande?.arriba,'saltogrande'],['Salto Grande, restitución',D.saltogrande?.abajo,'saltogrande'],['Concordia',D.concordia,'concordia'],['Santo Tomé',D.santotome,'santotome']],'Río Uruguay.',[-57.2,-30.0,2.4]);
+ const g3=grp('iguazu','💧 Iguazú y Paraná',[['Puerto Iguazú',D.iguazu,'iguazu'],['San Javier',D.sanjavier,'sanjavier']],'Ríos Iguazú y Paraná.',[-57.3,-28.2,1.8]);
  const bad=all.filter(x=>estado(x[1])[0]!=='ok'),L=[];
  // portada
  const sd=D.pronosticoSudestada,lp=D.laplata,c=W?.current;
@@ -126,27 +205,27 @@ function armar(){
  const hr=(D.fechaReporte||'').match(/\d{1,2}:\d{2}/)?.[0]||'';
  const viejo=!demo&&D.generadoEn&&(Date.now()-Date.parse(D.generadoEn))/36e5>3;
  const sc=!sd?'':sd.nivelAlerta==='verde'?'':sd.nivelAlerta==='rojo'?'ev':'al';
- L.push({t:'Reporte del día',cam:[-64,-38.5,.72],m:['laplata','concordia','iguazu'],h:`<div class="banner ${sc}">${D.fechaReporte||''}${sd?`<br>${sd.titulo}<small>${sd.mensaje}</small>`:''}</div>
-  <div class="grid" style="--n:3"><div class="kpi">${fmt(lp.altura)}<small> m</small><div>Río de la Plata en La Plata, ${lp.tendencia?.estado||''}</div></div>
-  <div class="kpi">${tem}<small> °C</small><div>Temperatura</div></div><div class="kpi">${vel}<small> km/h</small><div>Viento del ${dw}</div></div></div>`,
+ L.push({id:'portada',t:'Reporte del día',cam:[-64,-38.5,.72],m:['laplata','concordia','iguazu'],h:`<div class="banner ${sc}">${D.fechaReporte||''}${sd?`<br>${sd.titulo}<small>${sd.mensaje}</small>`:''}</div>
+  <div class="grid" style="--n:3"><div class="kpi" style="--idx:0"><span class="cnt" data-to="${+lp.altura}" data-dec="2">${fmt(lp.altura)}</span><small> m</small><div>Río de la Plata en La Plata, ${lp.tendencia?.estado||''}</div></div>
+  <div class="kpi" style="--idx:1"><span class="cnt" data-to="${tem}" data-dec="0">${tem}</span><small> °C</small><div>Temperatura</div></div><div class="kpi" style="--idx:2"><span class="cnt" data-to="${vel}" data-dec="0">${vel}</span><small> km/h</small><div>Viento del ${dw}</div></div></div>`,
   v:`Reporte fluvial, actualizado a las ${hr} horas. ${viejo?'Atención: los datos tienen más de tres horas de antigüedad. ':''}${sd?lim(sd.titulo)+'. ':''}En La Plata el río marca ${fmt(lp.altura)} metros y está ${lp.tendencia?.estado}. Temperatura de ${tem} grados, viento del ${dw} a ${vel} kilómetros por hora.`});
- if(bad.length)L.push({t:'🚨 Atención: niveles de alerta',cam:[-64,-38.5,.72],m:bad.map(x=>x[2]),h:`<div class="grid" style="--n:${Math.min(bad.length,4)}">${bad.slice(0,4).map(x=>card(...x)).join('')}</div>`,v:'Atención. '+bad.map(x=>vozE(...x)).join(' ')});
+ if(bad.length)L.push({id:'alertas',t:'🚨 Atención: niveles de alerta',cam:[-64,-38.5,.72],m:bad.map(x=>x[2]),h:`<div class="grid" style="--n:${Math.min(bad.length,4)}">${bad.slice(0,4).map((x,k)=>card(x[0],x[1],k)).join('')}</div>`,v:'Atención. '+bad.map(x=>vozE(...x)).join(' ')});
  L.push(g1);
  // mareas
- const P=D.pronostico;if(P?.pleamar||sd){const m=(n,x)=>x?`<div class="card"><div class="top"><b>${n}</b></div><div class="val">${x.hora}<small> h</small></div><div class="tr">Altura prevista ${fmt(x.altura)} m</div><div class="meta">${x.fecha||''}</div></div>`:'';
-  L.push({t:'🌙 Pronóstico de mareas en La Plata',cam:[-57.9,-34.8,4.6],m:['laplata'],h:`<div class="grid" style="--n:2">${m('Pleamar',P?.pleamar)}${m('Bajamar',P?.bajamar)}</div>${sd?`<div class="banner ${sc}">${sd.titulo}<small>${sd.mensaje}</small></div>`:''}`,
+ const P=D.pronostico;if(P?.pleamar||sd){const m=(n,x,k)=>x?`<div class="card" style="--idx:${k}"><div class="top"><b>${n}</b></div><div class="val">${x.hora}<small> h</small></div><div class="tr">Altura prevista ${fmt(x.altura)} m</div><div class="meta">${x.fecha||''}</div></div>`:'';
+  L.push({id:'mareas',t:'🌙 Pronóstico de mareas en La Plata',cam:[-57.9,-34.8,4.6],m:['laplata'],h:`<div class="grid" style="--n:2">${m('Pleamar',P?.pleamar,0)}${m('Bajamar',P?.bajamar,1)}</div>${sd?`<div class="banner ${sc}">${sd.titulo}<small>${sd.mensaje}</small></div>`:''}`,
   v:`Pronóstico de mareas para La Plata. ${P?.pleamar?`Pleamar a las ${P.pleamar.hora}, con ${fmt(P.pleamar.altura)} metros. `:''}${P?.bajamar?`Bajamar a las ${P.bajamar.hora}, con ${fmt(P.bajamar.altura)} metros. `:''}${sd?lim(sd.titulo)+'.':''}`})}
  // clima
- const cl=(nom,w,cam,mk)=>{if(!w)return;const c=w.current,d=w.daily,[ic,ds]=WMO(c.weather_code),t=Math.round(c.temperature_2m),v=Math.round(c.wind_speed_10m),dd=dir8(c.wind_direction_10m),
+ const cl=(id,nom,w,cam,mk)=>{if(!w)return;const c=w.current,d=w.daily,[ic,ds]=WMO(c.weather_code),t=Math.round(c.temperature_2m),v=Math.round(c.wind_speed_10m),dd=dir8(c.wind_direction_10m),
   nm=k=>k===0?'Hoy':k===1?'Mañana':new Date(d.time[k]+'T12:00').toLocaleDateString('es-AR',{weekday:'long'}),vm=k=>Math.round(d.wind_speed_10m_max?.[k]);
-  L.push({t:'⛅ Clima en '+nom,cam,m:[mk],h:`<div class="now"><div class="big">${ic}</div><div><div class="val">${t}<small> °C</small></div><div class="tr">${ds}, sensación ${Math.round(c.apparent_temperature)}°, humedad ${c.relative_humidity_2m}%, viento del ${dd} a ${v} km/h</div></div></div>
-  <div class="grid" style="--n:${d.time.length}">${d.time.map((f,k)=>`<div class="card"><div class="top"><b>${nm(k)}</b><span>${WMO(d.weather_code[k])[0]}</span></div><div class="val">${Math.round(d.temperature_2m_max[k])}°<small> / ${Math.round(d.temperature_2m_min[k])}°</small></div><div class="meta">Lluvia ${d.precipitation_probability_max[k]??'—'}%, viento hasta ${vm(k)} km/h</div></div>`).join('')}</div>`,
+  L.push({id,t:'⛅ Clima en '+nom,cam,m:[mk],h:`<div class="now"><div class="big">${ic}</div><div><div class="val"><span class="cnt" data-to="${t}" data-dec="0">${t}</span><small> °C</small></div><div class="tr">${ds}, sensación ${Math.round(c.apparent_temperature)}°, humedad ${c.relative_humidity_2m}%, viento del ${dd} a ${v} km/h</div></div></div>
+  <div class="grid" style="--n:${d.time.length}">${d.time.map((f,k)=>`<div class="card" style="--idx:${k}"><div class="top"><b>${nm(k)}</b><span class="wx-ico">${WMO(d.weather_code[k])[0]}</span></div><div class="val">${Math.round(d.temperature_2m_max[k])}°<small> / ${Math.round(d.temperature_2m_min[k])}°</small></div><div class="meta">Lluvia ${d.precipitation_probability_max[k]??'—'}%, viento hasta ${vm(k)} km/h</div></div>`).join('')}</div>`,
   v:`Clima en ${nom}. Ahora ${t} grados, ${ds}, viento del ${dd} a ${v} kilómetros por hora. `+d.time.map((f,k)=>`${nm(k)}: máxima de ${Math.round(d.temperature_2m_max[k])}, mínima de ${Math.round(d.temperature_2m_min[k])}, probabilidad de lluvia ${d.precipitation_probability_max[k]??0} por ciento, viento de hasta ${vm(k)} kilómetros por hora.`).join(' ')})};
- cl('La Plata',W,[-57.9,-34.8,2.3],'laplata');cl('Villa Paranacito',W2,[-58.65,-33.72,3.2],'paranacito');
+ cl('clima_lp','La Plata',W,[-57.9,-34.8,2.3],'laplata');cl('clima_vp','Villa Paranacito',W2,[-58.65,-33.72,3.2],'paranacito');
  L.push(g2,g3);
  // INA
  const I=D.pronosticosINA?.estaciones;if(I){const es=Object.values(I).filter(x=>x.proyecciones?.length);
-  L.push({t:'📈 Pronóstico del INA',cam:[-58.8,-29.5,1.7],m:['iguazu','corrientes','parana','rosario'],h:`<div class="grid" style="--n:${es.length}">${es.map(x=>`<div class="card"><div class="top"><b>${x.nombre}</b><span class="chip">${x.tendencia}</span></div><div class="meta">${x.cuenca}</div><div class="rows">${x.proyecciones.map(p=>`<b>${fmt(p.esperado)} m</b><span>${p.fechaIso.slice(8)}/${p.fechaIso.slice(5,7)}, entre ${fmt(p.min)} y ${fmt(p.max)}</span>`).join('')}</div></div>`).join('')}</div>`,
+  L.push({id:'ina',t:'📈 Pronóstico del INA',cam:[-58.8,-29.5,1.7],m:['iguazu','corrientes','parana','rosario'],h:`<div class="grid" style="--n:${es.length}">${es.map((x,k)=>`<div class="card" style="--idx:${k}"><div class="top"><b>${x.nombre}</b><span class="chip">${x.tendencia}</span></div><div class="meta">${x.cuenca}</div><div class="rows">${x.proyecciones.map(p=>`<b>${fmt(p.esperado)} m</b><span>${p.fechaIso.slice(8)}/${p.fechaIso.slice(5,7)}, entre ${fmt(p.min)} y ${fmt(p.max)}</span>`).join('')}</div></div>`).join('')}</div>`,
   v:'Pronóstico del Instituto Nacional del Agua. '+es.map(x=>{const a=x.proyecciones[0],z=x.proyecciones.at(-1);return`${x.nombre}, ${x.tendencia}: se espera ${fmt(a.esperado)} metros el ${fl(a.fechaIso)} y ${fmt(z.esperado)} metros el ${fl(z.fechaIso)}.`}).join(' ')})}
  return L}
 
@@ -161,8 +240,9 @@ function buildMap(){let s='';
  const L=(z,body)=>`<svg style="position:absolute;left:0;top:0;transform:translateZ(${z}px)" width="${MW}" height="${MH}" viewBox="0 0 ${MW} ${MH}">${body}</svg>`;
  s+=L(-1,`<path d="${GEO.nb}" fill="#0d3350" stroke="#1d5a82" stroke-width="1"/>`);
  for(let k=0;k<NL-1;k++)s+=L(k*2.5,`<path d="${GEO.ar}" fill="hsl(205,62%,${16+k*2}%)"/>`);
- s+=L((NL-1)*2.5,`<path d="${GEO.ar}" fill="#2a7ba9" stroke="#a6eaf3" stroke-width="1.6" stroke-linejoin="round"/>`+RIV.map(r=>`<polyline fill="none" stroke="#bdf3ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${r.map(p=>PX(p).toFixed(0)+','+PY(p).toFixed(0)).join(' ')}"/>`).join(''));
- s+=Object.entries(MK).map(([k,v])=>`<div class="mk" id="mk-${k}" style="left:${PX(v[1])}px;top:${PY(v[1])}px"><div class="pin"><i class="ring"></i><i class="dot"></i><b style="${v[3]||''}">${v[0]}</b></div></div>`).join('');
+ const rivSvg=RIV.map(r=>{const pts=r.map(p=>PX(p).toFixed(0)+','+PY(p).toFixed(0)).join(' ');return`<polyline fill="none" stroke="#6dd8ec" stroke-opacity=".55" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/><polyline class="riv-flow" fill="none" stroke="#e4fbff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>`}).join('');
+ s+=L((NL-1)*2.5,`<path d="${GEO.ar}" fill="#2a7ba9" stroke="#a6eaf3" stroke-width="1.6" stroke-linejoin="round"/>`+rivSvg);
+ s+=Object.entries(MK).map(([k,v])=>`<div class="mk" id="mk-${k}" style="left:${PX(v[1])}px;top:${PY(v[1])}px"><div class="pin"><i class="ring"></i><i class="ring2"></i><i class="dot"></i><b style="${v[3]||''}">${v[0]}</b></div></div>`).join('');
  $('#world').innerHTML=s}
 function setMap(s){if(!s.cam||!$('#world').firstChild)return;const[lo,la,k]=s.cam,kk=k*innerHeight/1080;
  $('#world').style.transform=`scale(${kk}) translate(${-PX([lo,la])}px,${-PY([lo,la])}px)`;
@@ -171,72 +251,133 @@ function setMap(s){if(!s.cam||!$('#world').firstChild)return;const[lo,la,k]=s.ca
   e.classList.toggle('act',(s.m||[]).includes(id));
   e.style.setProperty('--c',d?{ok:'var(--ok)',alerta:'var(--al)',evac:'var(--ev)'}[estado(d)[0]]:'var(--ac)')}}
 
-// ---- voz ----
-let parentSayDone=null,parentSayAck=false;
+// ---- animación de números (count-up) ----
+function animateNumbers(){
+ document.querySelectorAll('#stage .cnt').forEach(el=>{
+  const to=parseFloat(el.dataset.to),dec=parseInt(el.dataset.dec||'0',10);
+  if(isNaN(to))return;
+  const from=to*0.65,dur=620,t0=performance.now();
+  (function step(now){
+   const p=Math.min(1,(now-t0)/dur),ease=1-Math.pow(1-p,3),val=from+(to-from)*ease;
+   el.textContent=dec>0?fmt(val):Math.round(val);
+   if(p<1)requestAnimationFrame(step);
+   else el.textContent=dec>0?fmt(to):Math.round(to);
+  })(t0);
+ });
+}
+
+// ---- motor de voz: MP3 real (<audio>) + respaldo TTS ----
+let parentSayDone=null,parentSayAck=false,audioAbort=null;
 window.addEventListener('message',e=>{
  const d=e&&e.data;if(!d||typeof d!=='object')return;
- if(d.type==='inforio-say-ack'){parentSayAck=true}
- else if(d.type==='inforio-say-done'&&parentSayDone){const fn=parentSayDone;parentSayDone=null;fn()}
+ if(d.type==='inforio-say-ack'){parentSayAck=true;setSpeaking(true)}
+ else if(d.type==='inforio-say-done'&&parentSayDone){const fn=parentSayDone;parentSayDone=null;setSpeaking(false);fn()}
 });
 function cancelSpeech(){
+ setSpeaking(false);
+ if(audioAbort){const fn=audioAbort;audioAbort=null;fn()}
+ try{audioEl.pause();audioEl.currentTime=0}catch(_){}
  if(window.parent!==window){try{window.parent.postMessage({type:'inforio-cancel'},'*')}catch(_){}}
  if(parentSayDone){const fn=parentSayDone;parentSayDone=null;fn()}
  if('speechSynthesis' in window){try{speechSynthesis.cancel()}catch(_){}}
 }
-function pickVoice(){const v=speechSynthesis.getVoices();voice=['es-AR','es-US','es-MX','es-ES'].map(l=>v.find(x=>x.lang.replace('_','-')===l)).find(Boolean)||v.find(x=>x.lang.startsWith('es'))||null;if(voice&&blocked&&!mute&&S[i]){blocked=false;flags();say(S[i].v)}}
+function pickVoice(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();voice=['es-AR','es-US','es-MX','es-ES'].map(l=>v.find(x=>x.lang.replace('_','-')===l)).find(Boolean)||v.find(x=>x.lang.startsWith('es'))||null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function sayLocal(txt,retry=0){return new Promise(res=>{
+
+function sayMp3(slideId){return new Promise(res=>{
+ const file=audioManifest?.slides?.[slideId];
+ if(!file){res(false);return}
+ const url=AUDIO_BASE+file+'?v='+encodeURIComponent(audioVer);
+ let settled=false;
+ const finish=(ok)=>{if(settled)return;settled=true;audioAbort=null;setSpeaking(false);audioEl.onended=null;audioEl.onerror=null;audioEl.onplaying=null;res(ok)};
+ audioAbort=()=>finish(true);
+ audioEl.onplaying=()=>{blocked=false;setSpeaking(true);flags()};
+ audioEl.onended=()=>finish(true);
+ audioEl.onerror=()=>finish(false);
+ audioEl.muted=false;audioEl.volume=1;
+ audioEl.src=url;
+ try{
+  const pr=audioEl.play();
+  if(pr&&typeof pr.then==='function'){
+   pr.then(()=>{blocked=false;flags()}).catch(err=>{
+    if(err&&err.name==='NotAllowedError'){blocked=true;flags();finish(true)}
+    else finish(false);
+   });
+  }
+ }catch(_){finish(false)}
+ setTimeout(()=>finish(true),MAX_MS);
+})}
+
+function sayLocalTTS(txt){return new Promise(res=>{
  if(mute||!('speechSynthesis' in window)){res();return}
- if(blocked&&retry===0){res();return}
  const u=new SpeechSynthesisUtterance(txt);u.lang=voice?.lang||'es-AR';if(voice)u.voice=voice;u.rate=.95;
- let settled=false;const done=()=>{if(settled)return;settled=true;res()};
- u.onstart=()=>{blocked=false;flags()};
+ let settled=false;const done=()=>{if(settled)return;settled=true;setSpeaking(false);res()};
+ u.onstart=()=>{blocked=false;setSpeaking(true);flags()};
  u.onend=done;
- u.onerror=e=>{if(e.error==='not-allowed'&&retry<1){setTimeout(()=>sayLocal(txt,retry+1).then(done),350);return}if(e.error==='not-allowed'){blocked=true;flags()}done()};
- try{speechSynthesis.cancel();speechSynthesis.resume();speechSynthesis.speak(u)}catch(_){done();return}
- setTimeout(done,MAX_MS)})}
-function say(txt){return new Promise(res=>{
+ u.onerror=e=>{if(e.error==='not-allowed'){blocked=true;flags()}done()};
+ try{
+  speechSynthesis.cancel();
+  setTimeout(()=>{if(settled||mute)return;try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(_){done()}},60);
+ }catch(_){done();return}
+ setTimeout(done,MAX_MS);
+})}
+
+function sayTTS(txt){return new Promise(res=>{
  if(mute){res();return}
  if(window.parent!==window){
-  let settled=false;const done=()=>{if(settled)return;settled=true;parentSayDone=null;res()};
+  let settled=false;const done=()=>{if(settled)return;settled=true;parentSayDone=null;setSpeaking(false);res()};
   parentSayAck=false;parentSayDone=done;
   try{window.parent.postMessage({type:'inforio-say',text:txt,lang:voice?.lang||'es-AR',rate:.95},'*')}catch(_){}
-  setTimeout(()=>{if(!settled&&!parentSayAck){parentSayDone=null;sayLocal(txt).then(done)}},180);
+  setTimeout(()=>{if(!settled&&!parentSayAck){parentSayDone=null;sayLocalTTS(txt).then(done)}},200);
   setTimeout(done,MAX_MS);
   return;
  }
- sayLocal(txt).then(res);
+ sayLocalTTS(txt).then(res);
 })}
+
+async function say(slide){
+ if(mute||!slide)return;
+ if(slide.id&&audioManifest?.slides?.[slide.id]){
+  const played=await sayMp3(slide.id);
+  if(played)return;
+ }
+ await sayTTS(slide.v);
+}
+
 function unlockVoice(){
- if('speechSynthesis' in window){try{const u=new SpeechSynthesisUtterance('');u.volume=0;speechSynthesis.speak(u)}catch(_){}}
- if(blocked&&!mute){blocked=false;flags();if(S[i])say(S[i].v)}
+ if(blocked&&!mute){
+  blocked=false;flags();
+  if(S[i])say(S[i]);
+ }
 }
 document.addEventListener('pointerdown',unlockVoice,{passive:true});
 document.addEventListener('click',unlockVoice,{passive:true});
 document.addEventListener('touchstart',unlockVoice,{passive:true});
-function flags(){$('#flags').innerHTML=(demo?'<span class="badge">Datos de ejemplo</span> ':'')+(blocked?'<span class="badge">🔇 Presioná OK para activar la voz</span> ':'')+(mute?'<span class="badge">Voz silenciada</span> ':'')+(paused?'<span class="badge">⏸ Pausa</span>':'')}
+function flags(){$('#flags').innerHTML=(demo?'<span class="badge">Datos de ejemplo</span> ':'')+(blocked?'<span class="badge">🔇 Tocá o presioná OK para activar la voz</span> ':'')+(mute?'<span class="badge">Voz silenciada</span> ':'')+(paused?'<span class="badge">⏸ Pausa</span>':'')}
 
 // ---- reproducción ----
 function show(){const s=S[i];setMap(s);$('#stage').innerHTML=`<div class="slide"><h1>${s.t}</h1>${s.h}</div>`;
+ animateNumbers();
  $('#dots').innerHTML=S.map((_,k)=>`<span class="${k===i?'on':''}"></span>`).join('');
  const est=Math.max(MIN_MS,mute?0:s.v.length/14*1000),t0=Date.now(),t=tok,b=$('#prog i');
- (function f(){if(t!==tok)return;b.style.width=Math.min(100,(Date.now()-t0)/est*100)+'%';setTimeout(f,250)})()}
+ (function f(){if(t!==tok)return;b.style.width=Math.min(100,(Date.now()-t0)/est*100)+'%';setTimeout(f,200)})()}
 async function play(){const t=++tok;show();
- await Promise.all([new Promise(r=>setTimeout(r,MIN_MS)),say(S[i].v)]);
+ await Promise.all([new Promise(r=>setTimeout(r,MIN_MS)),say(S[i])]);
  if(t===tok&&!paused)go(1)}
 function go(d){cancelSpeech();i+=d;
  if(i>=S.length){i=0;S=armar()}if(i<0)i=S.length-1;play()}
 document.addEventListener('keydown',e=>{
- if(blocked){unlockVoice();if(e.key==='Enter'){play();return}}
+ if(blocked){unlockVoice();if(e.key==='Enter')return}
  if(e.key==='ArrowRight'){paused=false;flags();go(1)}
  else if(e.key==='ArrowLeft'){paused=false;flags();go(-1)}
  else if(e.key==='Enter'){paused=!paused;flags();if(paused){tok++;cancelSpeech()}else play()}
- else if(e.key==='ArrowUp'){mute=!mute;flags();if(mute)cancelSpeech();else if(S[i])say(S[i].v)}});
+ else if(e.key==='ArrowUp'){mute=!mute;flags();if(mute)cancelSpeech();else if(S[i])say(S[i])}});
 
 // ---- datos ----
 async function load(){
  try{const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;D=await r.json();demo=false}
  catch(e){if(!D){D=DEMO;demo=true}}
+ try{const mr=await fetch(AUDIO_BASE+'manifest.json?t='+Date.now(),{cache:'no-store'});if(mr.ok){audioManifest=await mr.json();audioVer=audioManifest.generatedAt||Date.now()}}catch(_){}
  const fw=async(la,lo)=>{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=America%2FArgentina%2FBuenos_Aires&forecast_days=3`);if(!r.ok)throw 0;return r.json()};
  if(Date.now()-wAt>9e5)try{[W,W2]=await Promise.all([fw(LAT,LON),fw(-33.72,-58.65).catch(()=>W2)]);wAt=Date.now()}catch(e){}
  flags()}
