@@ -1,23 +1,18 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "25/12/2026 a las 08:57 hs",
-  "generadoEn": "2026-12-25T08:57:21.000Z",
+  "fechaReporte": "25/12/2026 a las 09:19 hs",
+  "generadoEn": "2026-12-25T09:19:31.000Z",
   "laplata": {
-    "altura": "1.38",
-    "horaStr": "08:50",
+    "altura": "1.35",
+    "horaStr": "09:10",
     "fechaStr": "25/12/2026",
     "fuente": "AGPSE",
     "antiguo": false,
-    "ts": 1798199400000,
-    "textoFB": "1.38m (a las 08:50 hs)",
+    "ts": 1798200600000,
+    "textoFB": "1.35m (a las 09:10 hs)",
     "alerta": 2.5,
     "evacuacion": 2.8,
     "historico": [
-      {
-        "altura": "1.20",
-        "fechaStr": "24/12/2026",
-        "horaStr": "20:16"
-      },
       {
         "altura": "1.15",
         "fechaStr": "24/12/2026",
@@ -252,19 +247,24 @@
         "altura": "1.38",
         "fechaStr": "25/12/2026",
         "horaStr": "08:50"
+      },
+      {
+        "altura": "1.35",
+        "fechaStr": "25/12/2026",
+        "horaStr": "09:10"
       }
     ],
     "tendencia": {
       "icono": "⬇️",
       "estado": "bajando",
-      "texto": "Bajando (-0.05m)",
-      "diferencia": "-0.05"
+      "texto": "Bajando (-0.03m)",
+      "diferencia": "-0.03"
     }
   },
   "viento": {
-    "velocidad": 13,
+    "velocidad": 17.9,
     "direccion": "Este (E)",
-    "temperatura": 26.9
+    "temperatura": 27.5
   },
   "pronostico": {
     "pleamar": null,
@@ -320,26 +320,26 @@
     ],
     "fuente": "SHN - Centro de Prevención de Crecidas",
     "urlOficial": "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp",
-    "actualizadoEn": "2026-12-25T11:58:04.288Z"
+    "actualizadoEn": "2026-12-25T12:20:43.721Z"
   },
   "pronosticoSudestada": {
     "estado": "alerta_preventiva",
     "nivelAlerta": "naranja",
     "titulo": "⚠️ AVISO POR CRECIDA Nro. 1 — Río de la Plata",
-    "mensaje": "Boletín oficial vigente del Centro de Prevención de Crecidas (SHN). Pico estimado en La Plata: 2.20m el 25/12/2026 a las 19:00 hs. Viento actual: 13 km/h Este (E).",
-    "alturaActual": "1.38",
+    "mensaje": "Boletín oficial vigente del Centro de Prevención de Crecidas (SHN). Pico estimado en La Plata: 2.20m el 25/12/2026 a las 19:00 hs. Viento actual: 17.9 km/h Este (E).",
+    "alturaActual": "1.35",
     "alturaProyectada": "2.20",
     "proximaPleamar": null,
     "viento": {
-      "velocidad": 13,
+      "velocidad": 17.9,
       "direccion": "Este (E)",
       "esSudeste": false
     },
-    "actualizadoEn": "2026-12-25T11:58:12.817Z"
+    "actualizadoEn": "2026-12-25T12:20:52.151Z"
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2026-12-25T11:58:06.506Z",
+    "actualizadoEn": "2026-12-25T12:20:45.707Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -488,35 +488,17 @@
     }
   },
   "iguazu": {
-    "altura": "32.70",
-    "horaStr": "06:00",
+    "altura": "32.30",
+    "horaStr": "08:00",
     "fechaStr": "25/12/2026",
-    "fuente": "PNA",
+    "fuente": "INA",
     "antiguo": false,
-    "ts": 1798189200000,
+    "ts": 1798196400000,
+    "trabado": false,
+    "textoFB": "32.30m (a las 08:00 hs) (Fuente: INA)",
     "alerta": 25,
     "evacuacion": 28,
     "historico": [
-      {
-        "altura": "32.95",
-        "fechaStr": "24/12/2026",
-        "horaStr": "06:30"
-      },
-      {
-        "altura": "32.86",
-        "fechaStr": "24/12/2026",
-        "horaStr": "07:00"
-      },
-      {
-        "altura": "32.75",
-        "fechaStr": "24/12/2026",
-        "horaStr": "07:30"
-      },
-      {
-        "altura": "32.77",
-        "fechaStr": "24/12/2026",
-        "horaStr": "08:00"
-      },
       {
         "altura": "32.85",
         "fechaStr": "24/12/2026",
@@ -736,13 +718,33 @@
         "altura": "32.70",
         "fechaStr": "25/12/2026",
         "horaStr": "06:00"
+      },
+      {
+        "altura": "32.55",
+        "fechaStr": "25/12/2026",
+        "horaStr": "06:30"
+      },
+      {
+        "altura": "32.48",
+        "fechaStr": "25/12/2026",
+        "horaStr": "07:00"
+      },
+      {
+        "altura": "32.37",
+        "fechaStr": "25/12/2026",
+        "horaStr": "07:30"
+      },
+      {
+        "altura": "32.30",
+        "fechaStr": "25/12/2026",
+        "horaStr": "08:00"
       }
     ],
     "tendencia": {
-      "icono": "⬆️",
-      "estado": "subiendo",
-      "texto": "Subiendo (+0.18m)",
-      "diferencia": "+0.18"
+      "icono": "⬇️",
+      "estado": "bajando",
+      "texto": "Bajando (-0.07m)",
+      "diferencia": "-0.07"
     }
   },
   "sanjavier": {
@@ -802,24 +804,14 @@
     }
   },
   "sanfernando": {
-    "altura": "1.87",
-    "horaStr": "08:56",
+    "altura": "1.84",
+    "horaStr": "09:15",
     "fechaStr": "25/12/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.8,
     "evacuacion": 3.2,
     "historico": [
-      {
-        "altura": "1.54",
-        "fechaStr": "24/12/2026",
-        "horaStr": "21:15"
-      },
-      {
-        "altura": "1.50",
-        "fechaStr": "24/12/2026",
-        "horaStr": "21:30"
-      },
       {
         "altura": "1.46",
         "fechaStr": "24/12/2026",
@@ -1049,34 +1041,34 @@
         "altura": "1.87",
         "fechaStr": "25/12/2026",
         "horaStr": "08:56"
+      },
+      {
+        "altura": "1.87",
+        "fechaStr": "25/12/2026",
+        "horaStr": "09:00"
+      },
+      {
+        "altura": "1.84",
+        "fechaStr": "25/12/2026",
+        "horaStr": "09:15"
       }
     ],
     "tendencia": {
-      "icono": "➡️",
-      "estado": "estacionado",
-      "texto": "Estacionado",
-      "diferencia": "0.00"
+      "icono": "⬇️",
+      "estado": "bajando",
+      "texto": "Bajando (-0.03m)",
+      "diferencia": "-0.03"
     }
   },
   "martingarcia": {
-    "altura": "1.70",
-    "horaStr": "08:54",
+    "altura": "1.71",
+    "horaStr": "09:14",
     "fechaStr": "25/12/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.3,
     "evacuacion": 2.6,
     "historico": [
-      {
-        "altura": "1.61",
-        "fechaStr": "24/12/2026",
-        "horaStr": "22:00"
-      },
-      {
-        "altura": "1.58",
-        "fechaStr": "24/12/2026",
-        "horaStr": "22:16"
-      },
       {
         "altura": "1.56",
         "fechaStr": "24/12/2026",
@@ -1306,6 +1298,16 @@
         "altura": "1.70",
         "fechaStr": "25/12/2026",
         "horaStr": "08:54"
+      },
+      {
+        "altura": "1.71",
+        "fechaStr": "25/12/2026",
+        "horaStr": "09:00"
+      },
+      {
+        "altura": "1.71",
+        "fechaStr": "25/12/2026",
+        "horaStr": "09:14"
       }
     ],
     "tendencia": {
