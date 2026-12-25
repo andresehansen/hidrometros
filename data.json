@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "25/12/2026 a las 15:19 hs",
-  "generadoEn": "2026-12-25T15:19:25.000Z",
+  "fechaReporte": "25/12/2026 a las 15:33 hs",
+  "generadoEn": "2026-12-25T15:33:46.000Z",
   "laplata": {
     "altura": "1.69",
     "horaStr": "15:10",
@@ -262,9 +262,9 @@
     }
   },
   "viento": {
-    "velocidad": 16.4,
-    "direccion": "Noreste (NE)",
-    "temperatura": 25.5
+    "velocidad": 14.2,
+    "direccion": "Este (E)",
+    "temperatura": 25.2
   },
   "pronostico": {
     "pleamar": null,
@@ -320,26 +320,26 @@
     ],
     "fuente": "SHN - Centro de Prevención de Crecidas",
     "urlOficial": "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp",
-    "actualizadoEn": "2026-12-25T18:20:27.278Z"
+    "actualizadoEn": "2026-12-25T18:35:04.400Z"
   },
   "pronosticoSudestada": {
     "estado": "alerta_preventiva",
     "nivelAlerta": "naranja",
     "titulo": "⚠️ AVISO POR CRECIDA Nro. 1 — Río de la Plata",
-    "mensaje": "Boletín oficial vigente del Centro de Prevención de Crecidas (SHN). Pico estimado en La Plata: 2.20m el 25/12/2026 a las 19:00 hs. Viento actual: 16.4 km/h Noreste (NE).",
+    "mensaje": "Boletín oficial vigente del Centro de Prevención de Crecidas (SHN). Pico estimado en La Plata: 2.20m el 25/12/2026 a las 19:00 hs. Viento actual: 14.2 km/h Este (E).",
     "alturaActual": "1.69",
     "alturaProyectada": "2.20",
     "proximaPleamar": null,
     "viento": {
-      "velocidad": 16.4,
-      "direccion": "Noreste (NE)",
+      "velocidad": 14.2,
+      "direccion": "Este (E)",
       "esSudeste": false
     },
-    "actualizadoEn": "2026-12-25T18:20:35.451Z"
+    "actualizadoEn": "2026-12-25T18:35:13.417Z"
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2026-12-25T18:20:29.138Z",
+    "actualizadoEn": "2026-12-25T18:35:07.035Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -814,19 +814,14 @@
     }
   },
   "sanfernando": {
-    "altura": "1.10",
-    "horaStr": "15:15",
+    "altura": "1.09",
+    "horaStr": "15:30",
     "fechaStr": "25/12/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.8,
     "evacuacion": 3.2,
     "historico": [
-      {
-        "altura": "0.73",
-        "fechaStr": "25/12/2026",
-        "horaStr": "03:45"
-      },
       {
         "altura": "0.72",
         "fechaStr": "25/12/2026",
@@ -1061,34 +1056,29 @@
         "altura": "1.10",
         "fechaStr": "25/12/2026",
         "horaStr": "15:15"
+      },
+      {
+        "altura": "1.09",
+        "fechaStr": "25/12/2026",
+        "horaStr": "15:30"
       }
     ],
     "tendencia": {
       "icono": "⬇️",
       "estado": "bajando",
-      "texto": "Bajando (-0.02m)",
-      "diferencia": "-0.02"
+      "texto": "Bajando (-0.01m)",
+      "diferencia": "-0.01"
     }
   },
   "martingarcia": {
     "altura": "1.32",
-    "horaStr": "15:14",
+    "horaStr": "15:30",
     "fechaStr": "25/12/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.3,
     "evacuacion": 2.6,
     "historico": [
-      {
-        "altura": "1.30",
-        "fechaStr": "25/12/2026",
-        "horaStr": "06:00"
-      },
-      {
-        "altura": "1.34",
-        "fechaStr": "25/12/2026",
-        "horaStr": "06:14"
-      },
       {
         "altura": "1.35",
         "fechaStr": "25/12/2026",
@@ -1318,13 +1308,23 @@
         "altura": "1.32",
         "fechaStr": "25/12/2026",
         "horaStr": "15:14"
+      },
+      {
+        "altura": "1.32",
+        "fechaStr": "25/12/2026",
+        "horaStr": "15:16"
+      },
+      {
+        "altura": "1.32",
+        "fechaStr": "25/12/2026",
+        "horaStr": "15:30"
       }
     ],
     "tendencia": {
-      "icono": "⬇️",
-      "estado": "bajando",
-      "texto": "Bajando (-0.01m)",
-      "diferencia": "-0.01"
+      "icono": "➡️",
+      "estado": "estacionado",
+      "texto": "Estacionado",
+      "diferencia": "0.00"
     }
   },
   "concordia": {
