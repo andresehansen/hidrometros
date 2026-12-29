@@ -1,23 +1,18 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "29/12/2026 a las 15:31 hs",
-  "generadoEn": "2026-12-29T15:31:51.000Z",
+  "fechaReporte": "29/12/2026 a las 16:19 hs",
+  "generadoEn": "2026-12-29T16:19:29.000Z",
   "laplata": {
-    "altura": "0.10",
-    "horaStr": "15:00",
+    "altura": "0.05",
+    "horaStr": "16:00",
     "fechaStr": "29/12/2026",
     "fuente": "AGPSE",
     "antiguo": false,
-    "ts": 1798567200000,
-    "textoFB": "0.10m (a las 15:00 hs)",
+    "ts": 1798570800000,
+    "textoFB": "0.05m (a las 16:00 hs)",
     "alerta": 2.5,
     "evacuacion": 2.8,
     "historico": [
-      {
-        "altura": "1.16",
-        "fechaStr": "28/12/2026",
-        "horaStr": "06:30"
-      },
       {
         "altura": "1.16",
         "fechaStr": "28/12/2026",
@@ -252,24 +247,26 @@
         "altura": "0.10",
         "fechaStr": "29/12/2026",
         "horaStr": "15:00"
+      },
+      {
+        "altura": "0.05",
+        "fechaStr": "29/12/2026",
+        "horaStr": "16:00"
       }
     ],
     "tendencia": {
       "icono": "⬇️",
       "estado": "bajando",
-      "texto": "Bajando (-0.10m)",
-      "diferencia": "-0.10"
+      "texto": "Bajando (-0.05m)",
+      "diferencia": "-0.05"
     }
   },
   "viento": {
-    "velocidad": 15.4,
+    "velocidad": 15.9,
     "direccion": "Norte (N)",
-    "temperatura": 31.3
+    "temperatura": 31.5
   },
-  "pronostico": {
-    "pleamar": null,
-    "bajamar": null
-  },
+  "pronostico": null,
   "avisoOficialSHN": {
     "activo": true,
     "tipo": "alerta",
@@ -320,26 +317,26 @@
     ],
     "fuente": "SHN - Centro de Prevención de Crecidas",
     "urlOficial": "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp",
-    "actualizadoEn": "2026-12-29T18:33:43.815Z"
+    "actualizadoEn": "2026-12-29T19:20:31.659Z"
   },
   "pronosticoSudestada": {
     "estado": "alerta_critica",
     "nivelAlerta": "rojo",
     "titulo": "🚨 ALERTA POR CRECIDA Nro. 1 — Río de la Plata",
-    "mensaje": "Boletín oficial vigente del Centro de Prevención de Crecidas (SHN). Pico estimado en La Plata: 2.90m el 30/12/2026 a las 22:00 hs. Viento actual: 15.4 km/h Norte (N).",
-    "alturaActual": "0.10",
+    "mensaje": "Boletín oficial vigente del Centro de Prevención de Crecidas (SHN). Pico estimado en La Plata: 2.90m el 30/12/2026 a las 22:00 hs. Viento actual: 15.9 km/h Norte (N).",
+    "alturaActual": "0.05",
     "alturaProyectada": "2.90",
     "proximaPleamar": null,
     "viento": {
-      "velocidad": 15.4,
+      "velocidad": 15.9,
       "direccion": "Norte (N)",
       "esSudeste": false
     },
-    "actualizadoEn": "2026-12-29T18:33:51.926Z"
+    "actualizadoEn": "2026-12-29T19:20:41.127Z"
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2026-12-29T18:33:45.592Z",
+    "actualizadoEn": "2026-12-29T19:20:34.064Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -836,29 +833,14 @@
     }
   },
   "sanfernando": {
-    "altura": "0.43",
-    "horaStr": "15:30",
+    "altura": "0.41",
+    "horaStr": "16:15",
     "fechaStr": "29/12/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.8,
     "evacuacion": 3.2,
     "historico": [
-      {
-        "altura": "1.21",
-        "fechaStr": "29/12/2026",
-        "horaStr": "04:00"
-      },
-      {
-        "altura": "1.18",
-        "fechaStr": "29/12/2026",
-        "horaStr": "04:15"
-      },
-      {
-        "altura": "1.14",
-        "fechaStr": "29/12/2026",
-        "horaStr": "04:30"
-      },
       {
         "altura": "1.11",
         "fechaStr": "29/12/2026",
@@ -1083,6 +1065,21 @@
         "altura": "0.43",
         "fechaStr": "29/12/2026",
         "horaStr": "15:30"
+      },
+      {
+        "altura": "0.43",
+        "fechaStr": "29/12/2026",
+        "horaStr": "15:45"
+      },
+      {
+        "altura": "0.42",
+        "fechaStr": "29/12/2026",
+        "horaStr": "16:00"
+      },
+      {
+        "altura": "0.41",
+        "fechaStr": "29/12/2026",
+        "horaStr": "16:15"
       }
     ],
     "tendencia": {
@@ -1097,7 +1094,7 @@
     "horaStr": "12:44",
     "fechaStr": "29/12/2026",
     "fuente": "SHN",
-    "antiguo": false,
+    "antiguo": true,
     "alerta": 2.3,
     "evacuacion": 2.6,
     "historico": [
