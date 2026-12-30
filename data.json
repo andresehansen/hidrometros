@@ -1,26 +1,16 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "29/12/2026 a las 22:02 hs",
-  "generadoEn": "2026-12-29T22:02:24.000Z",
+  "fechaReporte": "29/12/2026 a las 22:12 hs",
+  "generadoEn": "2026-12-29T22:12:35.000Z",
   "laplata": {
-    "altura": "1.55",
-    "horaStr": "21:58",
+    "altura": "1.57",
+    "horaStr": "22:08",
     "fechaStr": "29/12/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.5,
     "evacuacion": 2.8,
     "historico": [
-      {
-        "altura": "0.39",
-        "fechaStr": "29/12/2026",
-        "horaStr": "11:30"
-      },
-      {
-        "altura": "0.37",
-        "fechaStr": "29/12/2026",
-        "horaStr": "11:46"
-      },
       {
         "altura": "0.35",
         "fechaStr": "29/12/2026",
@@ -250,19 +240,44 @@
         "altura": "1.55",
         "fechaStr": "29/12/2026",
         "horaStr": "21:58"
+      },
+      {
+        "altura": "1.55",
+        "fechaStr": "29/12/2026",
+        "horaStr": "22:00"
+      },
+      {
+        "altura": "1.57",
+        "fechaStr": "29/12/2026",
+        "horaStr": "22:08"
       }
     ],
     "tendencia": {
       "icono": "⬆️",
       "estado": "subiendo",
-      "texto": "Subiendo (+0.01m)",
-      "diferencia": "+0.01"
+      "texto": "Subiendo (+0.02m)",
+      "diferencia": "+0.02"
     }
   },
   "viento": {
     "velocidad": 15,
+    "rafagas": 37,
     "direccion": "Noroeste (NW)",
-    "temperatura": 22.9
+    "grados": 323,
+    "rotacion": {
+      "rota": true,
+      "hora": "23:00",
+      "nuevaDireccion": "Sur (S)",
+      "velocidadEsperada": 15,
+      "rafagasEsperadas": 28,
+      "texto": "Rota al Sur (S) hacia las 23:00 hs (~15 km/h)"
+    },
+    "temperatura": 22.9,
+    "presion": 1004,
+    "presionTendencia": "estable",
+    "uv": 0,
+    "uvNivel": "Nulo",
+    "temperaturaAgua": 27.9
   },
   "pronostico": {
     "pleamar": null,
@@ -318,14 +333,14 @@
     ],
     "fuente": "SHN - Centro de Prevención de Crecidas",
     "urlOficial": "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp",
-    "actualizadoEn": "2026-12-30T01:02:43.474Z"
+    "actualizadoEn": "2026-12-30T01:13:03.619Z"
   },
   "pronosticoSudestada": {
     "estado": "alerta_critica",
     "nivelAlerta": "rojo",
     "titulo": "🚨 ALERTA POR CRECIDA Nro. 1 — Río de la Plata",
     "mensaje": "Boletín oficial vigente del Centro de Prevención de Crecidas (SHN). Pico estimado en La Plata: 2.90m el 30/12/2026 a las 22:00 hs. Viento actual: 15 km/h Noroeste (NW).",
-    "alturaActual": "1.55",
+    "alturaActual": "1.57",
     "alturaProyectada": "2.90",
     "proximaPleamar": null,
     "viento": {
@@ -333,7 +348,7 @@
       "direccion": "Noroeste (NW)",
       "esSudeste": false
     },
-    "actualizadoEn": "2026-12-30T01:02:52.233Z"
+    "actualizadoEn": "2026-12-30T01:13:12.392Z"
   },
   "pronosticoBrazoChico": {
     "modelo": "Propagación Hidráulica (+6 hs desde Río de la Plata)",
@@ -342,20 +357,20 @@
     "etiquetaRiesgo": "🚨 Riesgo Alto de Crecida (+6 hs)",
     "estadoActual": {
       "estado": "bajando",
-      "texto": "En bajante / drenando en respuesta al descenso de La Plata de hace ~6 hs (-0.18 m)."
+      "texto": "En bajante / drenando en respuesta al descenso de La Plata de hace ~6 hs (-0.13 m)."
     },
     "proximaTendencia": {
       "estado": "creciendo",
-      "horaEstimada": "03:58 hs (30/12)",
-      "titulo": "⬆️ Crecida prevista hacia las 03:58 hs",
-      "detalle": "El Río de la Plata en La Plata está en ascenso (1.55 m, +1.01 m en las últimas horas). Por la demora habitual de ~6 hs, se espera que el repunte comience a notarse en Arroyo Brazo Chico alrededor de las 03:58 hs (30/12)."
+      "horaEstimada": "04:08 hs (30/12)",
+      "titulo": "⬆️ Crecida prevista hacia las 04:08 hs",
+      "detalle": "El Río de la Plata en La Plata está en ascenso (1.57 m, +0.90 m en las últimas horas). Por la demora habitual de ~6 hs, se espera que el repunte comience a notarse en Arroyo Brazo Chico alrededor de las 04:08 hs (30/12)."
     },
     "referenciaLaPlata": {
-      "altura": "1.55",
-      "horaStr": "21:58",
+      "altura": "1.57",
+      "horaStr": "22:08",
       "fechaStr": "29/12/2026",
       "tendenciaReciente": "creciendo",
-      "variacionReciente": "+1.01 m"
+      "variacionReciente": "+0.90 m"
     },
     "validacionMG": {
       "estado": "estable",
@@ -373,14 +388,14 @@
     "factorViento": {
       "efecto": "neutro",
       "icono": "🌬️",
-      "texto": "Viento 15 km/h Noroeste (NW): incidencia moderada/baja sobre el escurrimiento."
+      "texto": "Viento 15 km/h Noroeste (NW): incidencia moderada/baja sobre el escurrimiento. ⚠️ Rota al Sur (S) hacia las 23:00 hs (~15 km/h) (podría frenar el drenaje)."
     },
     "factorUruguay": "Río Uruguay elevado (Concordia en 12.12 m): aporta un nivel base más alto en el Delta inferior.",
-    "actualizadoEn": "2026-12-30T01:02:52.235Z"
+    "actualizadoEn": "2026-12-30T01:13:12.393Z"
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2026-12-30T01:02:45.934Z",
+    "actualizadoEn": "2026-12-30T01:13:06.043Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -905,19 +920,14 @@
     }
   },
   "sanfernando": {
-    "altura": "0.72",
-    "horaStr": "22:00",
+    "altura": "0.86",
+    "horaStr": "22:11",
     "fechaStr": "29/12/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.8,
     "evacuacion": 3.2,
     "historico": [
-      {
-        "altura": "0.57",
-        "fechaStr": "29/12/2026",
-        "horaStr": "10:15"
-      },
       {
         "altura": "0.56",
         "fechaStr": "29/12/2026",
@@ -1152,13 +1162,18 @@
         "altura": "0.72",
         "fechaStr": "29/12/2026",
         "horaStr": "22:00"
+      },
+      {
+        "altura": "0.86",
+        "fechaStr": "29/12/2026",
+        "horaStr": "22:11"
       }
     ],
     "tendencia": {
       "icono": "⬆️",
       "estado": "subiendo",
-      "texto": "Subiendo (+0.17m)",
-      "diferencia": "+0.17"
+      "texto": "Subiendo (+0.14m)",
+      "diferencia": "+0.14"
     }
   },
   "martingarcia": {
