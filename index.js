@@ -13,7 +13,8 @@ const http  = require('http');
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 
 const urlLaPlata    = "https://hidrografia.agpse.gob.ar/histdat/LAPLATA.dat";
-const urlClima      = "https://api.open-meteo.com/v1/forecast?latitude=-34.8339&longitude=-57.8803&current_weather=true&timezone=America/Argentina/Buenos_Aires";
+const urlClima      = "https://api.open-meteo.com/v1/forecast?latitude=-34.8339&longitude=-57.8803&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,uv_index&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl&past_hours=3&forecast_hours=12&timezone=America/Argentina/Buenos_Aires";
+const urlAguaMarine = "https://marine-api.open-meteo.com/v1/marine?latitude=-34.80&longitude=-57.80&current=sea_surface_temperature&timezone=America/Argentina/Buenos_Aires";
 const urlPronostico    = "https://www.hidro.gov.ar/oceanografia/pronostico.asp";
 const urlAACRioPla     = "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp";
 const urlApiAlertasSHN = "https://api.shn.gob.ar/alerta/avisos/vigentes";
@@ -995,6 +996,12 @@ function calcularPronosticoBrazoChico(lpDatos, mgDatos, viento, pronostico, avis
             texto: `Viento del ${dirViento} (${velViento} km/h): favorece el escurrimiento hacia el estuario y acelera la bajante.`
         };
     }
+    if (viento?.rotacion?.rota) {
+        const rotaASudeste = /SE|Sureste|Sur|SSE|ESE|Este\s*\(E\)/i.test(viento.rotacion.nuevaDireccion || '');
+        factorViento.texto += rotaASudeste
+            ? ` ⚠️ ${viento.rotacion.texto} (podría frenar el drenaje).`
+            : ` 🔄 ${viento.rotacion.texto}.`;
+    }
 
     // 7. Factor Río Uruguay (si Concordia viene alto)
     let factorUruguay = null;
@@ -1207,16 +1214,107 @@ function parseAGPSE(txtDat) {
             lpDatos = await fetchPrefecturaPNA('La Plata', 'LA PLATA', 'DE LA PLATA');
         }
 
-        // ---- VIENTO ----
+        // ---- VIENTO, CLIMA NÁUTICO Y TEMPERATURA DEL AGUA (OPEN-METEO) ----
         let viento = null;
         try {
             const rc = await fetch(urlClima, { signal: AbortSignal.timeout(10000) });
             const dc = await rc.json();
+            const cur = dc.current || {};
+            const velActual = cur.wind_speed_10m ?? dc.current_weather?.windspeed ?? null;
+            const degActual = cur.wind_direction_10m ?? dc.current_weather?.winddirection ?? null;
+            const dirActual = degActual !== null ? gradosACardinal(degActual) : '—';
+            const tempAire  = cur.temperature_2m ?? dc.current_weather?.temperature ?? null;
+            const rafagas   = cur.wind_gusts_10m !== undefined && cur.wind_gusts_10m !== null ? Math.round(cur.wind_gusts_10m) : null;
+            const presion   = cur.pressure_msl !== undefined && cur.pressure_msl !== null ? Math.round(cur.pressure_msl) : null;
+            const uvVal     = cur.uv_index !== undefined && cur.uv_index !== null ? parseFloat(cur.uv_index.toFixed(1)) : null;
+
+            let uvNivel = null;
+            if (uvVal !== null) {
+                if (uvVal < 1) uvNivel = 'Nulo';
+                else if (uvVal < 3) uvNivel = 'Bajo';
+                else if (uvVal < 6) uvNivel = 'Moderado';
+                else if (uvVal < 8) uvNivel = 'Alto';
+                else if (uvVal < 11) uvNivel = 'Muy alto';
+                else uvNivel = 'Extremo';
+            }
+
+            // Tendencia de presión (comparando con 3 hs atrás)
+            let presionTendencia = null;
+            const hPress = dc.hourly?.pressure_msl;
+            if (presion !== null && Array.isArray(hPress) && hPress.length > 0 && hPress[0] !== null) {
+                const diffP = presion - hPress[0];
+                if (diffP >= 1.5) presionTendencia = 'subiendo';
+                else if (diffP <= -1.5) presionTendencia = 'bajando';
+                else presionTendencia = 'estable';
+            }
+
+            // Detección de rotación de viento en las próximas 12 horas (>= 60° de giro real)
+            let rotacion = null;
+            const hTimes = dc.hourly?.time || [];
+            const hDirs  = dc.hourly?.wind_direction_10m || [];
+            const hSpds  = dc.hourly?.wind_speed_10m || [];
+            const hGusts = dc.hourly?.wind_gusts_10m || [];
+            if (degActual !== null && hTimes.length > 3) {
+                const diffAngulo = (a, b) => {
+                    const d = Math.abs(a - b) % 360;
+                    return d > 180 ? 360 - d : d;
+                };
+                // Índice 3 corresponde a la hora actual (porque past_hours=3)
+                let cambio = null;
+                for (let i = 4; i < hTimes.length; i++) {
+                    const degF = hDirs[i];
+                    if (degF === null || degF === undefined) continue;
+                    if (diffAngulo(degActual, degF) >= 60) {
+                        const nuevaDir = gradosACardinal(degF);
+                        if (nuevaDir !== dirActual) {
+                            const horaF = (hTimes[i].split('T')[1] || '').substring(0, 5);
+                            const velF  = hSpds[i] !== null && hSpds[i] !== undefined ? Math.round(hSpds[i]) : null;
+                            const rafF  = hGusts[i] !== null && hGusts[i] !== undefined ? Math.round(hGusts[i]) : null;
+                            cambio = {
+                                rota: true,
+                                hora: horaF,
+                                nuevaDireccion: nuevaDir,
+                                velocidadEsperada: velF,
+                                rafagasEsperadas: rafF,
+                                texto: `Rota al ${nuevaDir} hacia las ${horaF} hs${velF ? ` (~${velF} km/h)` : ''}`
+                            };
+                            break;
+                        }
+                    }
+                }
+                rotacion = cambio || {
+                    rota: false,
+                    texto: `Se mantiene del ${dirActual} en las próximas 12 hs`
+                };
+            }
+
+            // Temperatura superficial del agua (Río de la Plata - Open-Meteo Marine API)
+            let temperaturaAgua = null;
+            try {
+                const rm = await fetch(urlAguaMarine, { signal: AbortSignal.timeout(8000) });
+                if (rm.ok) {
+                    const dm = await rm.json();
+                    const sst = dm.current?.sea_surface_temperature;
+                    if (sst !== null && sst !== undefined && !isNaN(parseFloat(sst))) {
+                        temperaturaAgua = parseFloat(parseFloat(sst).toFixed(1));
+                    }
+                }
+            } catch (e) { console.log("⚠️ Aviso temperatura del agua (Marine API):", e.message); }
+
             viento = {
-                velocidad:   dc.current_weather.windspeed,
-                direccion:   gradosACardinal(dc.current_weather.winddirection),
-                temperatura: dc.current_weather.temperature
+                velocidad:        velActual,
+                rafagas,
+                direccion:        dirActual,
+                grados:           degActual,
+                rotacion,
+                temperatura:      tempAire,
+                presion,
+                presionTendencia,
+                uv:               uvVal,
+                uvNivel,
+                temperaturaAgua
             };
+            console.log(`  ✅ Clima náutico La Plata: ${velActual} km/h ${dirActual}${rafagas ? ` (ráf. ${rafagas})` : ''} | ${presion ?? '-'} hPa | UV ${uvVal ?? '-'} | Agua ${temperaturaAgua ?? '-'}°C`);
         } catch (e) { console.log("⚠️ Error clima:", e.message); }
 
         // ---- PRONÓSTICO ----
@@ -1698,4 +1796,3 @@ function parseAGPSE(txtDat) {
 }
 
 obtenerDatos();
-
