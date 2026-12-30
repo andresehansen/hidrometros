@@ -486,6 +486,116 @@
   body.modo-letra-grande .aviso-shn-titulo { font-size: 1.3rem; }
   body.modo-letra-grande .aviso-shn-pico-valor { font-size: 1.65rem; }
 
+  /* Tarjeta Pronóstico Experimental: Arroyo Brazo Chico (+6 hs) */
+  .tarjeta.tarjeta-brazochico {
+    border-left: 6px solid #0d9488;
+  }
+  .tarjeta.tarjeta-brazochico.riesgo-atencion { border-left-color: var(--amarillo-alerta); }
+  .tarjeta.tarjeta-brazochico.riesgo-alerta { border-left-color: var(--naranja-alerta); }
+  .tarjeta.tarjeta-brazochico.riesgo-critico { border-left-color: var(--rojo-evacuacion); }
+  .bc-header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .bc-badge-exp {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--azul-claro);
+    color: var(--azul-medio);
+    border: 1px solid rgba(26, 111, 168, 0.3);
+  }
+  .bc-riesgo-pill {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    margin: 6px 0 14px;
+  }
+  .bc-riesgo-pill.normal { background: var(--verde-bg); color: var(--verde-ok); border: 1px solid var(--verde-border); }
+  .bc-riesgo-pill.atencion { background: var(--amarillo-bg); color: var(--amarillo-alerta); border: 1px solid var(--amarillo-border); }
+  .bc-riesgo-pill.alerta { background: var(--naranja-bg); color: var(--naranja-alerta); border: 1px solid var(--naranja-border); }
+  .bc-riesgo-pill.critico { background: var(--rojo-bg); color: var(--rojo-evacuacion); border: 1px solid var(--rojo-border); }
+  .bc-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  @media (min-width: 600px) {
+    .bc-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .bc-panel {
+    background: var(--fondo-sub);
+    border: 1px solid var(--borde-sub);
+    border-radius: 14px;
+    padding: 13px 15px;
+  }
+  .bc-panel-etiqueta {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--color-sub);
+    margin-bottom: 6px;
+  }
+  .bc-panel-titulo {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--azul-rio);
+    margin-bottom: 4px;
+  }
+  .bc-panel-texto {
+    font-size: 0.91rem;
+    line-height: 1.5;
+    color: var(--texto);
+  }
+  .bc-pico-box {
+    background: var(--azul-claro);
+    color: var(--azul-rio);
+    border: 1.5px solid rgba(26, 111, 168, 0.35);
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .bc-pico-box.critico, .bc-pico-box.alerta {
+    background: var(--rojo-bg);
+    color: var(--rojo-evacuacion);
+    border-color: var(--rojo-border);
+  }
+  .bc-factores {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: var(--color-sub);
+    padding-top: 10px;
+    border-top: 1px dashed var(--borde-sub);
+    line-height: 1.45;
+  }
+  .bc-nota-pie {
+    margin-top: 10px;
+    font-size: 0.79rem;
+    color: var(--color-sub);
+    opacity: 0.88;
+    line-height: 1.45;
+  }
+  body.modo-letra-grande .bc-panel-titulo { font-size: 1.22rem; }
+  body.modo-letra-grande .bc-panel-texto,
+  body.modo-letra-grande .bc-pico-box,
+  body.modo-letra-grande .bc-factores { font-size: 1.08rem; }
+
   /* Módulo de Alerta Temprana en Cascada (Río Uruguay) */
   .tarjeta.tarjeta-cascada {
     border-left: 6px solid #0284c7;
@@ -1117,6 +1227,7 @@
   <nav class="nav-saltos-container" aria-label="Accesos directos a localidades">
     <div class="nav-saltos">
       <button type="button" class="btn-salto destacado" onclick="irAPuerto('tarjeta-laplata')">La Plata</button>
+      <button type="button" class="btn-salto" onclick="irAPuerto('tarjeta-brazochico')">Arroyo Brazo Chico</button>
       <button type="button" class="btn-salto" onclick="irAPuerto('tarjeta-iguazu')">Iguazú</button>
       <button type="button" class="btn-salto" onclick="irAPuerto('tarjeta-saltogrande')">Salto Grande</button>
       <button type="button" class="btn-salto" onclick="irAPuerto('tarjeta-concordia')">Concordia</button>
@@ -1841,6 +1952,80 @@ function tarjetaLP(d, viento, pron, sudestada) {
     </div></div>
     ${histHTML}
   </div>`;
+}
+
+// ─────────────────────────────────────────────────────────────
+// TARJETA PRONÓSTICO EXPERIMENTAL: ARROYO BRAZO CHICO (+6 HS)
+// ─────────────────────────────────────────────────────────────
+function tarjetaBrazoChico(bc) {
+  if (!bc) {
+    return `<div id="tarjeta-brazochico" style="display:none;"></div>`;
+  }
+
+  const riesgo = ['normal', 'atencion', 'alerta', 'critico'].includes(bc.nivelRiesgo) ? bc.nivelRiesgo : 'normal';
+  const iconoAhora = bc.estadoActual?.estado === 'creciendo' ? '⬆️' : (bc.estadoActual?.estado === 'bajando' ? '⬇️' : '➡️');
+  const tituloAhora = bc.estadoActual?.estado === 'creciendo'
+    ? '⬆️ Creciendo / recibiendo repunte'
+    : (bc.estadoActual?.estado === 'bajando' ? '⬇️ Bajando / drenando' : '➡️ Tendencia estable');
+
+  const picoHTML = bc.picoProyectado?.texto
+    ? `<div class="bc-pico-box ${riesgo}">
+         <strong>⏱️ Arribo estimado de pico (+${bc.desfaseHoras || 6} hs):</strong><br>
+         ${escaparHTML(bc.picoProyectado.texto)}
+       </div>`
+    : '';
+
+  const refLP = bc.referenciaLaPlata
+    ? `<div>📍 <strong>Señal base (La Plata):</strong> ${escaparHTML(bc.referenciaLaPlata.altura)} m a las ${escaparHTML(bc.referenciaLaPlata.horaStr)} hs (variación reciente: ${escaparHTML(bc.referenciaLaPlata.variacionReciente)}).</div>`
+    : '';
+  const valMG = bc.validacionMG?.texto
+    ? `<div>🧭 <strong>Validación estuario:</strong> ${escaparHTML(bc.validacionMG.texto)}</div>`
+    : '';
+  const facViento = bc.factorViento?.texto
+    ? `<div>${bc.factorViento.icono || '🌬️'} <strong>Viento:</strong> ${escaparHTML(bc.factorViento.texto)}</div>`
+    : '';
+  const facUru = bc.factorUruguay
+    ? `<div>🏞️ <strong>Cuenca Uruguay:</strong> ${escaparHTML(bc.factorUruguay)}</div>`
+    : '';
+
+  return `
+    <div class="tarjeta tarjeta-brazochico riesgo-${riesgo}" id="tarjeta-brazochico">
+      <div class="bc-header-row">
+        <div>
+          <div class="tarjeta-titulo">Arroyo Brazo Chico</div>
+          <div class="tarjeta-fecha" style="margin-bottom:0;">Delta del Paraná • Estimación por propagación (+${bc.desfaseHoras || 6} hs desde Río de la Plata)</div>
+        </div>
+        <span class="bc-badge-exp">⏱️ Desfase +${bc.desfaseHoras || 6} hs</span>
+      </div>
+
+      <div class="bc-riesgo-pill ${riesgo}">${escaparHTML(bc.etiquetaRiesgo || '🟢 Régimen Normal')}</div>
+
+      <div class="bc-grid">
+        <div class="bc-panel">
+          <div class="bc-panel-etiqueta">${iconoAhora} Escenario actual estimado</div>
+          <div class="bc-panel-titulo">${tituloAhora}</div>
+          <div class="bc-panel-texto">${escaparHTML(bc.estadoActual?.texto || 'Sin datos históricos suficientes de hace 6 hs.')}</div>
+        </div>
+        <div class="bc-panel">
+          <div class="bc-panel-etiqueta">🔮 Próximas 6 horas</div>
+          <div class="bc-panel-titulo">${escaparHTML(bc.proximaTendencia?.titulo || 'Sin cambios bruscos previstos')}</div>
+          <div class="bc-panel-texto">${escaparHTML(bc.proximaTendencia?.detalle || '')}</div>
+        </div>
+      </div>
+
+      ${picoHTML}
+
+      <div class="bc-factores">
+        ${refLP}
+        ${valMG}
+        ${facViento}
+        ${facUru}
+      </div>
+
+      <div class="bc-nota-pie">
+        ℹ️ <strong>Estimación orientativa:</strong> calculada automáticamente a partir de la tendencia de La Plata (+6 hs de propagación), validada con Isla Martín García y viento costero. No reemplaza un hidrómetro oficial en el arroyo.
+      </div>
+    </div>`;
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -2767,6 +2952,7 @@ async function cargarDatos(esAuto = false) {
 
       actualizarTarjetaEnLugar('bloque-aviso-shn', renderAvisoOficialSHN(d.avisoOficialSHN));
       actualizarTarjetaEnLugar('tarjeta-laplata', tarjetaLP(d.laplata, d.viento, d.pronostico, d.pronosticoSudestada));
+      actualizarTarjetaEnLugar('tarjeta-brazochico', tarjetaBrazoChico(d.pronosticoBrazoChico));
       actualizarTarjetaEnLugar('tarjeta-iguazu', tarjetaRio('Iguazú', d.iguazu, 'iguazu', 'iguazu'));
       actualizarTarjetaEnLugar('tarjeta-saltogrande', tarjetaSaltoGrande(d.saltogrande));
       actualizarTarjetaEnLugar('tarjeta-concordia', tarjetaRio('Concordia', d.concordia, 'concordia', 'concordia'));
@@ -2780,6 +2966,7 @@ async function cargarDatos(esAuto = false) {
       panel.innerHTML = renderBannerAlertas(d) +
                         renderAvisoOficialSHN(d.avisoOficialSHN) +
                         tarjetaLP(d.laplata, d.viento, d.pronostico, d.pronosticoSudestada) + 
+                        tarjetaBrazoChico(d.pronosticoBrazoChico) +
                         tarjetaRio('Iguazú', d.iguazu, 'iguazu', 'iguazu') + 
                         tarjetaSaltoGrande(d.saltogrande) + 
                         tarjetaRio('Concordia', d.concordia, 'concordia', 'concordia') + 
