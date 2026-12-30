@@ -819,6 +819,233 @@ function calcularPronosticoSudestada(lpDatos, pronostico, viento, avisoOficialSH
     };
 }
 
+// --- HELPER PRONÓSTICO EXPERIMENTAL: ARROYO BRAZO CHICO (+6 HS DESDE RÍO DE LA PLATA) ---
+function sumarHorasArgentina(dateObj, horas) {
+    if (!dateObj || isNaN(dateObj.getTime())) return null;
+    const futuroUtc = new Date(dateObj.getTime() + horas * 3600 * 1000);
+    const arg = new Date(futuroUtc.getTime() - 3 * 3600 * 1000);
+    const dd = arg.getUTCDate().toString().padStart(2, '0');
+    const mm = (arg.getUTCMonth() + 1).toString().padStart(2, '0');
+    const yyyy = arg.getUTCFullYear();
+    const hh = arg.getUTCHours().toString().padStart(2, '0');
+    const min = arg.getUTCMinutes().toString().padStart(2, '0');
+    return { fechaStr: `${dd}/${mm}/${yyyy}`, fechaCorta: `${dd}/${mm}`, horaStr: `${hh}:${min}` };
+}
+
+function analizarVentanaHistorico(historico, refTs, horasAtrasInicio, horasAtrasFin) {
+    if (!Array.isArray(historico) || historico.length < 2) return null;
+    const puntos = historico
+        .map(h => {
+            const d = parseFechaArgentina(h.fechaStr, h.horaStr);
+            const alt = parseFloat(h.altura);
+            return (d && !isNaN(d.getTime()) && !isNaN(alt)) ? { ts: d.getTime(), alt, fechaStr: h.fechaStr, horaStr: h.horaStr } : null;
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.ts - b.ts);
+
+    if (puntos.length < 2) return null;
+    const tMin = refTs - horasAtrasInicio * 3600 * 1000;
+    const tMax = refTs - horasAtrasFin * 3600 * 1000;
+    const enVentana = puntos.filter(p => p.ts >= tMin && p.ts <= tMax);
+
+    // Si la ventana reciente tiene menos de 2 puntos, usar los últimos 2 puntos disponibles
+    const muestra = (enVentana.length >= 2) ? enVentana : (horasAtrasFin === 0 ? puntos.slice(-3) : []);
+    if (muestra.length < 2) return null;
+
+    const primero = muestra[0];
+    const ultimo = muestra[muestra.length - 1];
+    const delta = ultimo.alt - primero.alt;
+    const estado = delta >= 0.08 ? 'creciendo' : (delta <= -0.08 ? 'bajando' : 'estable');
+    return {
+        estado,
+        delta: parseFloat(delta.toFixed(2)),
+        deltaStr: `${delta > 0 ? '+' : ''}${delta.toFixed(2)} m`,
+        desdeHora: primero.horaStr,
+        hastaHora: ultimo.horaStr,
+        ultimoTs: ultimo.ts,
+        ultimaAltura: ultimo.alt
+    };
+}
+
+function calcularPronosticoBrazoChico(lpDatos, mgDatos, viento, pronostico, avisoOficialSHN, coDatos) {
+    if (!lpDatos) return null;
+
+    const LAG_HORAS = 6;
+    const lpAlt = parseFloat(lpDatos.altura);
+    const lpFecha = lpDatos.ts ? new Date(lpDatos.ts) : parseFechaArgentina(lpDatos.fechaStr, lpDatos.horaStr);
+    const refTs = (lpFecha && !isNaN(lpFecha.getTime())) ? lpFecha.getTime() : Date.now();
+
+    // 1. Tendencia reciente en La Plata (últimas ~3-4 hs) -> lo que llegará a Brazo Chico en +6 hs
+    const recLP = analizarVentanaHistorico(lpDatos.historico, refTs, 4, 0);
+    const estadoLP = recLP ? recLP.estado : (
+        lpDatos.tendencia?.estado === 'subiendo' ? 'creciendo'
+            : (lpDatos.tendencia?.estado === 'bajando' ? 'bajando' : 'estable')
+    );
+    const deltaLPStr = recLP ? recLP.deltaStr : (lpDatos.tendencia?.diferencia ? `${lpDatos.tendencia.diferencia} m` : '0.00 m');
+
+    // 2. Qué pasó en La Plata hace ~6 horas (ventana -9h a -5h) -> refleja lo que estaría pasando AHORA en Brazo Chico
+    const hace6hLP = analizarVentanaHistorico(lpDatos.historico, refTs, 9, 5);
+    let estadoActualTexto = "Régimen estable (sin pulso marcado en tránsito desde hace 6 hs).";
+    let estadoActualClave = "estable";
+    if (hace6hLP) {
+        if (hace6hLP.estado === 'creciendo') {
+            estadoActualClave = 'creciendo';
+            estadoActualTexto = `En ascenso / recibiendo el pulso de crecida registrado en La Plata hace ~6 hs (${hace6hLP.deltaStr}).`;
+        } else if (hace6hLP.estado === 'bajando') {
+            estadoActualClave = 'bajando';
+            estadoActualTexto = `En bajante / drenando en respuesta al descenso de La Plata de hace ~6 hs (${hace6hLP.deltaStr}).`;
+        } else {
+            estadoActualTexto = `Estable (La Plata se mantuvo sin grandes cambios hace ~6 hs: ${hace6hLP.deltaStr}).`;
+        }
+    }
+
+    // 3. Validación con Isla Martín García (más cercana a la boca del Delta)
+    let validacionMG = null;
+    if (mgDatos && mgDatos.altura !== undefined) {
+        const recMG = analizarVentanaHistorico(mgDatos.historico, refTs, 4, 0);
+        const estMG = recMG ? recMG.estado : (
+            mgDatos.tendencia?.estado === 'subiendo' ? 'creciendo'
+                : (mgDatos.tendencia?.estado === 'bajando' ? 'bajando' : 'estable')
+        );
+        const coincide = (estMG === estadoLP);
+        const etiquetaEstMG = estMG === 'creciendo' ? 'subiendo' : (estMG === 'bajando' ? 'bajando' : 'estable');
+        validacionMG = {
+            estado: estMG,
+            coincide,
+            altura: mgDatos.altura,
+            texto: coincide
+                ? `Confirmado por Isla Martín García (${mgDatos.altura} m, ${etiquetaEstMG}).`
+                : `Isla Martín García (${mgDatos.altura} m) aún ${etiquetaEstMG}: la onda desde La Plata está en tránsito hacia el Delta.`
+        };
+    }
+
+    // 4. Proyección +6 hs para Arroyo Brazo Chico
+    const llegadaObj = sumarHorasArgentina(new Date(refTs), LAG_HORAS);
+    const horaLlegada = llegadaObj ? `${llegadaObj.horaStr} hs (${llegadaObj.fechaCorta})` : '+6 hs';
+
+    let proximaTendencia = 'estable';
+    let proximoTitulo = '➡️ Sin cambios bruscos previstos (+6 hs)';
+    let proximoDetalle = `El Río de la Plata en La Plata se mantiene estable (${lpDatos.altura} m, variación reciente ${deltaLPStr}). No se anticipan variaciones bruscas en Arroyo Brazo Chico hacia las ${horaLlegada}.`;
+
+    if (estadoLP === 'creciendo') {
+        proximaTendencia = 'creciendo';
+        proximoTitulo = `⬆️ Crecida prevista hacia las ${llegadaObj ? llegadaObj.horaStr + ' hs' : '+6 hs'}`;
+        proximoDetalle = `El Río de la Plata en La Plata está en ascenso (${lpDatos.altura} m, ${deltaLPStr} en las últimas horas). Por la demora habitual de ~6 hs, se espera que el repunte comience a notarse en Arroyo Brazo Chico alrededor de las ${horaLlegada}.`;
+    } else if (estadoLP === 'bajando') {
+        proximaTendencia = 'bajando';
+        proximoTitulo = `⬇️ Bajante prevista hacia las ${llegadaObj ? llegadaObj.horaStr + ' hs' : '+6 hs'}`;
+        proximoDetalle = `El Río de la Plata en La Plata está descendiendo (${lpDatos.altura} m, ${deltaLPStr} en las últimas horas). Por la demora habitual de ~6 hs, se espera que el drenaje / bajante se refleje en Arroyo Brazo Chico alrededor de las ${horaLlegada}.`;
+    }
+
+    // 5. Proyección de pico oficial SHN o pleamar (+6 hs)
+    let picoProyectado = null;
+    const picoSHNLP = avisoOficialSHN?.activo && avisoOficialSHN.tipo !== 'cese'
+        ? avisoOficialSHN.pronosticosPuertos?.laplata
+        : null;
+    if (picoSHNLP && picoSHNLP.fecha && picoSHNLP.hora) {
+        const fPicoLP = parseFechaArgentina(picoSHNLP.fecha, picoSHNLP.hora);
+        const arriboPico = sumarHorasArgentina(fPicoLP, LAG_HORAS);
+        if (arriboPico) {
+            picoProyectado = {
+                origen: 'Alerta Oficial SHN (La Plata)',
+                horaOrigen: `${picoSHNLP.hora} hs (${picoSHNLP.fecha.slice(0, 5)})`,
+                alturaReferenciaLP: `${picoSHNLP.altura} m`,
+                arriboEstimado: `${arriboPico.horaStr} hs del ${arriboPico.fechaCorta}`,
+                texto: `El pico oficial del SHN previsto en La Plata (${picoSHNLP.altura} m a las ${picoSHNLP.hora} hs) impactaría en Arroyo Brazo Chico hacia las ${arriboPico.horaStr} hs del ${arriboPico.fechaCorta} (+6 hs).`
+            };
+        }
+    } else if (pronostico?.pleamar?.hora && pronostico?.pleamar?.fecha) {
+        const anio = obtenerHoraArgentina().getFullYear();
+        const fPlea = parseFechaArgentina(`${pronostico.pleamar.fecha}/${anio}`, pronostico.pleamar.hora);
+        const arriboPlea = sumarHorasArgentina(fPlea, LAG_HORAS);
+        if (arriboPlea) {
+            picoProyectado = {
+                origen: 'Pleamar SHN (La Plata)',
+                horaOrigen: `${pronostico.pleamar.hora} hs (${pronostico.pleamar.fecha})`,
+                alturaReferenciaLP: `${pronostico.pleamar.altura} m`,
+                arriboEstimado: `${arriboPlea.horaStr} hs del ${arriboPlea.fechaCorta}`,
+                texto: `La próxima pleamar en La Plata (${pronostico.pleamar.altura} m a las ${pronostico.pleamar.hora} hs) propagaría su máximo hacia Arroyo Brazo Chico cerca de las ${arriboPlea.horaStr} hs del ${arriboPlea.fechaCorta} (+6 hs).`
+            };
+        }
+    }
+
+    // 6. Factor Viento
+    const velViento = viento ? parseFloat(viento.velocidad) : 0;
+    const dirViento = viento?.direccion || '';
+    const esVientoSudeste = /SE|Sureste|Sur|SSE|ESE|Este\s*\(E\)/i.test(dirViento) && velViento >= 20;
+    const esVientoNoroeste = /NO|Noroeste|Norte|Oeste/i.test(dirViento) && velViento >= 20;
+
+    let factorViento = {
+        efecto: 'neutro',
+        icono: '🌬️',
+        texto: viento
+            ? `Viento ${velViento} km/h ${dirViento}: incidencia moderada/baja sobre el escurrimiento.`
+            : 'Datos de viento no disponibles.'
+    };
+    if (esVientoSudeste) {
+        factorViento = {
+            efecto: 'frena_drenaje',
+            icono: '💨',
+            texto: `Viento del ${dirViento} (${velViento} km/h): dificulta el drenaje del Delta y puede potenciar o sostener la crecida en Brazo Chico.`
+        };
+    } else if (esVientoNoroeste) {
+        factorViento = {
+            efecto: 'favorece_drenaje',
+            icono: '🍃',
+            texto: `Viento del ${dirViento} (${velViento} km/h): favorece el escurrimiento hacia el estuario y acelera la bajante.`
+        };
+    }
+
+    // 7. Factor Río Uruguay (si Concordia viene alto)
+    let factorUruguay = null;
+    if (coDatos && parseFloat(coDatos.altura) >= 9.5) {
+        factorUruguay = `Río Uruguay elevado (Concordia en ${coDatos.altura} m): aporta un nivel base más alto en el Delta inferior.`;
+    }
+
+    // 8. Semáforo de riesgo estimado
+    let nivelRiesgo = 'normal';
+    let etiquetaRiesgo = '🟢 Régimen Normal';
+    if ((avisoOficialSHN?.activo && avisoOficialSHN.tipo === 'alerta') || lpAlt >= 2.80) {
+        nivelRiesgo = 'critico';
+        etiquetaRiesgo = '🚨 Riesgo Alto de Crecida (+6 hs)';
+    } else if ((avisoOficialSHN?.activo && avisoOficialSHN.tipo === 'crecida') || lpAlt >= 2.50 || (lpAlt >= 2.00 && estadoLP === 'creciendo' && esVientoSudeste)) {
+        nivelRiesgo = 'alerta';
+        etiquetaRiesgo = '⚠️ Alerta por Crecida en Tránsito (+6 hs)';
+    } else if ((recLP && recLP.delta >= 0.25) || (lpAlt >= 1.80 && esVientoSudeste)) {
+        nivelRiesgo = 'atencion';
+        etiquetaRiesgo = '🟡 Atención: Repunte en Tránsito (+6 hs)';
+    }
+
+    return {
+        modelo: "Propagación Hidráulica (+6 hs desde Río de la Plata)",
+        desfaseHoras: LAG_HORAS,
+        nivelRiesgo,
+        etiquetaRiesgo,
+        estadoActual: {
+            estado: estadoActualClave,
+            texto: estadoActualTexto
+        },
+        proximaTendencia: {
+            estado: proximaTendencia,
+            horaEstimada: horaLlegada,
+            titulo: proximoTitulo,
+            detalle: proximoDetalle
+        },
+        referenciaLaPlata: {
+            altura: lpDatos.altura,
+            horaStr: lpDatos.horaStr,
+            fechaStr: lpDatos.fechaStr,
+            tendenciaReciente: estadoLP,
+            variacionReciente: deltaLPStr
+        },
+        validacionMG,
+        picoProyectado,
+        factorViento,
+        factorUruguay,
+        actualizadoEn: new Date().toISOString()
+    };
+}
+
 // --- PUBLICAR data.json EN EL REPO ---
 async function publicarDataJson(datos) {
     const token = process.env.GITHUB_TOKEN;
@@ -1433,10 +1660,14 @@ function parseAGPSE(txtDat) {
         console.log("\n[SHN] Consultando Avisos, Alertas y Ceses del Río de la Plata...");
         const avisoOficialSHN = await fetchSHN_AACRIOPLA(datosAnteriores);
 
-        // ---- 10. PRONÓSTICOS HIDROLÓGICOS INA Y PREVISIÓN DE SUDESTADA ----
+        // ---- 10. PRONÓSTICOS HIDROLÓGICOS INA, SUDESTADA Y ARROYO BRAZO CHICO (+6 HS) ----
         console.log("\n[INA] Obteniendo Pronósticos Hidrológicos Oficiales del INA...");
         const pronosticosINA = await fetchPronosticosINA(datosAnteriores);
         const pronosticoSudestada = calcularPronosticoSudestada(lpDatos, pronostico, viento, avisoOficialSHN);
+        const pronosticoBrazoChico = calcularPronosticoBrazoChico(lpDatos, mgDatos, viento, pronostico, avisoOficialSHN, coDatos);
+        if (pronosticoBrazoChico) {
+            console.log(`  ✅ Pronóstico Arroyo Brazo Chico (+6h): ${pronosticoBrazoChico.etiquetaRiesgo} — ${pronosticoBrazoChico.proximaTendencia.titulo}`);
+        }
 
         // ---- GENERAR data.json PARA EL SITIO WEB ----
         const dataJson = {
@@ -1448,6 +1679,7 @@ function parseAGPSE(txtDat) {
             pronostico,
             avisoOficialSHN,
             pronosticoSudestada,
+            pronosticoBrazoChico,
             pronosticosINA,
             iguazu:      igDatos,
             sanjavier:   sjDatos,
@@ -1466,3 +1698,4 @@ function parseAGPSE(txtDat) {
 }
 
 obtenerDatos();
+
