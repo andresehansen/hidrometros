@@ -15,8 +15,9 @@ process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 const urlLaPlata    = "https://hidrografia.agpse.gob.ar/histdat/LAPLATA.dat";
 const urlClima      = "https://api.open-meteo.com/v1/forecast?latitude=-34.8339&longitude=-57.8803&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,uv_index&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl&past_hours=3&forecast_hours=12&timezone=America/Argentina/Buenos_Aires";
 const urlAguaMarine = "https://marine-api.open-meteo.com/v1/marine?latitude=-34.80&longitude=-57.80&current=sea_surface_temperature&timezone=America/Argentina/Buenos_Aires";
-const urlPronostico    = "https://www.hidro.gov.ar/oceanografia/pronostico.asp";
-const urlAACRioPla     = "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp";
+const urlPronostico      = "https://www.hidro.gov.ar/oceanografia/pronostico.asp";
+const urlApiPronostico   = "https://api.shn.gob.ar/pronostico-mareologico/ultimo";
+const urlAACRioPla       = "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp";
 const urlApiAlertasSHN = "https://api.shn.gob.ar/alerta/avisos/vigentes";
 const urlPNAXml        = "https://serviciosp.prefecturanaval.gob.ar/externo/ConsultaAlturas/Servicios/ConsultaAlturasUltimoRegistro";
 // Nota: hidrografia2 presenta timeouts en TLS/HTTPS, usamos HTTP primario con fallback
@@ -649,6 +650,31 @@ async function fetchPrefecturaPNA(nombrePuerto, puertoExacto, rioExacto = null) 
     return null;
 }
 
+// Helper compacto para extraer referencias internas del XML de PNA ya cacheado (sin nuevas peticiones)
+async function obtenerResumenPNA(etiqueta, puertoExacto, rioExacto = null) {
+    const registros = await obtenerRegistrosPNA();
+    if (!registros || registros.length === 0) return null;
+    const tP = puertoExacto.toUpperCase();
+    const tR = rioExacto ? rioExacto.toUpperCase() : null;
+    const reg = registros.find(r =>
+        r.puerto.toUpperCase() === tP && (!tR || r.rio.toUpperCase() === tR)
+    );
+    if (!reg) return null;
+    const altVal = parseFloat((reg.ultimoRegistro || '').replace(',', '.'));
+    if (isNaN(altVal)) return null;
+    const fh = parsearFechaPNA(reg.fechaHora);
+    const est = (reg.estado || '').trim();
+    const nivel = /EVACUACION/i.test(est) ? 'evacuacion' : (/ALERTA/i.test(est) ? 'alerta' : 'normal');
+    return {
+        nombre: etiqueta,
+        altura: altVal.toFixed(2),
+        estado: est || 'OK',
+        nivel,
+        horaStr: fh ? fh.horaStr : null,
+        fechaStr: fh ? fh.fechaStr : null
+    };
+}
+
 // --- HELPER PRONÓSTICOS OFICIALES INA (CUENCA DEL PLATA) ---
 async function fetchPronosticosINA(datosAnteriores = null) {
     try {
@@ -868,7 +894,7 @@ function analizarVentanaHistorico(historico, refTs, horasAtrasInicio, horasAtras
     };
 }
 
-function calcularPronosticoBrazoChico(lpDatos, mgDatos, viento, pronostico, avisoOficialSHN, coDatos) {
+function calcularPronosticoBrazoChico(lpDatos, mgDatos, viento, pronostico, avisoOficialSHN, coDatos, entornoDelta = []) {
     if (!lpDatos) return null;
 
     const LAG_HORAS = 6;
@@ -1009,13 +1035,17 @@ function calcularPronosticoBrazoChico(lpDatos, mgDatos, viento, pronostico, avis
         factorUruguay = `Río Uruguay elevado (Concordia en ${coDatos.altura} m): aporta un nivel base más alto en el Delta inferior.`;
     }
 
-    // 8. Semáforo de riesgo estimado
+    // 8. Semáforo de riesgo estimado (integrando validación real de entorno Delta PNA)
+    const deltaValido = Array.isArray(entornoDelta) ? entornoDelta.filter(Boolean) : [];
+    const deltaEnEvac = deltaValido.some(e => e.nivel === 'evacuacion');
+    const deltaEnAlerta = deltaValido.some(e => e.nivel === 'alerta');
+
     let nivelRiesgo = 'normal';
     let etiquetaRiesgo = '🟢 Régimen Normal';
-    if ((avisoOficialSHN?.activo && avisoOficialSHN.tipo === 'alerta') || lpAlt >= 2.80) {
+    if ((avisoOficialSHN?.activo && avisoOficialSHN.tipo === 'alerta') || lpAlt >= 2.80 || deltaEnEvac) {
         nivelRiesgo = 'critico';
         etiquetaRiesgo = '🚨 Riesgo Alto de Crecida (+6 hs)';
-    } else if ((avisoOficialSHN?.activo && avisoOficialSHN.tipo === 'crecida') || lpAlt >= 2.50 || (lpAlt >= 2.00 && estadoLP === 'creciendo' && esVientoSudeste)) {
+    } else if ((avisoOficialSHN?.activo && avisoOficialSHN.tipo === 'crecida') || lpAlt >= 2.50 || deltaEnAlerta || (lpAlt >= 2.00 && estadoLP === 'creciendo' && esVientoSudeste)) {
         nivelRiesgo = 'alerta';
         etiquetaRiesgo = '⚠️ Alerta por Crecida en Tránsito (+6 hs)';
     } else if ((recLP && recLP.delta >= 0.25) || (lpAlt >= 1.80 && esVientoSudeste)) {
@@ -1046,6 +1076,7 @@ function calcularPronosticoBrazoChico(lpDatos, mgDatos, viento, pronostico, avis
             variacionReciente: deltaLPStr
         },
         validacionMG,
+        entornoDelta: deltaValido,
         picoProyectado,
         factorViento,
         factorUruguay,
@@ -1317,33 +1348,50 @@ function parseAGPSE(txtDat) {
             console.log(`  ✅ Clima náutico La Plata: ${velActual} km/h ${dirActual}${rafagas ? ` (ráf. ${rafagas})` : ''} | ${presion ?? '-'} hPa | UV ${uvVal ?? '-'} | Agua ${temperaturaAgua ?? '-'}°C`);
         } catch (e) { console.log("⚠️ Error clima:", e.message); }
 
-        // ---- PRONÓSTICO ----
+        // ---- PRONÓSTICO MAREOLÓGICO (API OFICIAL SHN) ----
         let pronostico = null;
         try {
-            const rpText = await new Promise((resolve, reject) => {
-                const req = https.request(urlPronostico, { 
-                    rejectUnauthorized: false,
-                    headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0 Safari/537.36' }
-                }, (res) => {
-                    let buf = '';
-                    res.on('data', chunk => buf += chunk);
-                    res.on('end', () => resolve(buf));
-                });
-                req.on('error', reject);
-                req.setTimeout(15000, () => { req.destroy(new Error('timeout')); });
-                req.end();
+            console.log("  → Consultando Pronóstico Mareológico SHN (api.shn.gob.ar/pronostico-mareologico/ultimo)...");
+            const rpRes = await requestHttps(urlApiPronostico, 12000, {
+                'Origin': 'https://www.hidro.gov.ar',
+                'Referer': 'https://www.hidro.gov.ar/oceanografia/pronostico.asp',
+                'Accept': 'application/json'
             });
+            if (!rpRes.ok) throw new Error(`HTTP ${rpRes.status}`);
+            const rpJson = await rpRes.json();
+            const zonas = Array.isArray(rpJson?.zonas) ? rpJson.zonas : [];
+            const zonaInterior = zonas.find(z => /interior/i.test(z?.zona || '')) || zonas[0];
+            const puertosZona = Array.isArray(zonaInterior?.puertos) ? zonaInterior.puertos : [];
 
-            const hp = rpText.replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ');
-            const mp = hp.match(/PUERTO LA PLATA.*?PLEA-?MAR\s*(\d{2}:\d{2})\s*(\d+\.\d{2})\s*(\d{2}\/\d{2}\/\d{4})/i);
-            const mb = hp.match(/PUERTO LA PLATA.*?BAJAMAR\s*(\d{2}:\d{2})\s*(\d+\.\d{2})\s*(\d{2}\/\d{2}\/\d{4})/i);
-            
-            pronostico = {
-                pleamar: mp ? { hora: mp[1], altura: mp[2], fecha: mp[3].substring(0, 5) } : null,
-                bajamar: mb ? { hora: mb[1], altura: mb[2], fecha: mb[3].substring(0, 5) } : null
+            const extraerExtremos = (regexPuerto) => {
+                const p = puertosZona.find(x => regexPuerto.test(x?.puerto || ''));
+                if (!p || !Array.isArray(p.valores)) return { pleamar: null, bajamar: null };
+                const valido = v => v && v.altura && v.altura !== '---' && v.hora && v.hora !== '---' && v.fecha && v.fecha !== '---';
+                const pPlea = p.valores.find(v => /PLEA/i.test(v?.extremo || '') && valido(v));
+                const pBaja = p.valores.find(v => /BAJA/i.test(v?.extremo || '') && valido(v));
+                return {
+                    pleamar: pPlea ? { hora: pPlea.hora.trim(), altura: parseFloat(String(pPlea.altura).replace(',', '.')).toFixed(2), fecha: pPlea.fecha.trim().substring(0, 5) } : null,
+                    bajamar: pBaja ? { hora: pBaja.hora.trim(), altura: parseFloat(String(pBaja.altura).replace(',', '.')).toFixed(2), fecha: pBaja.fecha.trim().substring(0, 5) } : null
+                };
             };
-        } catch (e) { 
-            console.log("⚠️ Error pronóstico:", e.message); 
+
+            const lpExt = extraerExtremos(/LA\s+PLATA/i);
+            const sfExt = extraerExtremos(/SAN\s+FERNANDO/i);
+            if (lpExt.pleamar || lpExt.bajamar) {
+                pronostico = {
+                    pleamar: lpExt.pleamar,
+                    bajamar: lpExt.bajamar,
+                    sanfernando: (sfExt.pleamar || sfExt.bajamar) ? sfExt : null,
+                    observacion: zonaInterior?.observacion || null,
+                    correccion: zonaInterior?.correccion || null
+                };
+                console.log(`  ✅ Pronóstico Mareológico SHN La Plata: Pleamar ${lpExt.pleamar ? lpExt.pleamar.altura + 'm @ ' + lpExt.pleamar.hora : 'S/D'} | Bajamar ${lpExt.bajamar ? lpExt.bajamar.altura + 'm @ ' + lpExt.bajamar.hora : 'S/D'}`);
+            }
+        } catch (e) {
+            console.log("  ⚠️ Error pronóstico mareológico SHN:", e.message);
+            if (datosAnteriores?.pronostico) {
+                pronostico = datosAnteriores.pronostico;
+            }
         }
 
         // ---- 2. IGUAZÚ ----
@@ -1758,11 +1806,35 @@ function parseAGPSE(txtDat) {
         console.log("\n[SHN] Consultando Avisos, Alertas y Ceses del Río de la Plata...");
         const avisoOficialSHN = await fetchSHN_AACRIOPLA(datosAnteriores);
 
-        // ---- 10. PRONÓSTICOS HIDROLÓGICOS INA, SUDESTADA Y ARROYO BRAZO CHICO (+6 HS) ----
+        // ---- 10. REFERENCIAS INTERNAS DE CUENCAS (PNA XML CACHEADO) Y PRONÓSTICOS ----
+        const entornoDelta = (await Promise.all([
+            obtenerResumenPNA('Paranacito', 'PARANACITO', 'URUGUAY'),
+            obtenerResumenPNA('Guazucito', 'GUAZUCITO', 'DELTA PARANA'),
+            obtenerResumenPNA('Ibicuy', 'IBICUY', 'IBICUY')
+        ])).filter(Boolean);
+
+        const refUruguay = (await Promise.all([
+            obtenerResumenPNA('El Soberbio', 'EL SOBERBIO', 'URUGUAY'),
+            obtenerResumenPNA('Paso de los Libres', 'PASO DE LOS LIBRES', 'URUGUAY'),
+            obtenerResumenPNA('Colón', 'COLON', 'URUGUAY'),
+            obtenerResumenPNA('C. del Uruguay', 'CONCEPCION DEL URUGUAY', 'URUGUAY')
+        ])).filter(Boolean);
+
+        const refParana = (await Promise.all([
+            obtenerResumenPNA('Andresito', 'ANDRESITO', 'IGUAZU'),
+            obtenerResumenPNA('Corrientes', 'CORRIENTES', 'PARANA'),
+            obtenerResumenPNA('Rosario', 'ROSARIO', 'PARANA')
+        ])).filter(Boolean);
+
+        const referenciasCuenca = {
+            uruguay: refUruguay.length > 0 ? refUruguay : (datosAnteriores.referenciasCuenca?.uruguay || []),
+            parana:  refParana.length > 0 ? refParana : (datosAnteriores.referenciasCuenca?.parana || [])
+        };
+
         console.log("\n[INA] Obteniendo Pronósticos Hidrológicos Oficiales del INA...");
         const pronosticosINA = await fetchPronosticosINA(datosAnteriores);
         const pronosticoSudestada = calcularPronosticoSudestada(lpDatos, pronostico, viento, avisoOficialSHN);
-        const pronosticoBrazoChico = calcularPronosticoBrazoChico(lpDatos, mgDatos, viento, pronostico, avisoOficialSHN, coDatos);
+        const pronosticoBrazoChico = calcularPronosticoBrazoChico(lpDatos, mgDatos, viento, pronostico, avisoOficialSHN, coDatos, entornoDelta);
         if (pronosticoBrazoChico) {
             console.log(`  ✅ Pronóstico Arroyo Brazo Chico (+6h): ${pronosticoBrazoChico.etiquetaRiesgo} — ${pronosticoBrazoChico.proximaTendencia.titulo}`);
         }
@@ -1778,6 +1850,7 @@ function parseAGPSE(txtDat) {
             avisoOficialSHN,
             pronosticoSudestada,
             pronosticoBrazoChico,
+            referenciasCuenca,
             pronosticosINA,
             iguazu:      igDatos,
             sanjavier:   sjDatos,
