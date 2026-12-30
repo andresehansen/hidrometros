@@ -1334,31 +1334,36 @@
       </div>
     </div>
 
-    <h2 style="font-family:'Merriweather',serif;font-size:1.1rem;font-weight:700;color:var(--azul-rio);margin-bottom:10px;margin-top:18px;">🛳️ Puertos monitoreados</h2>
-    <ul style="font-size:.92rem;line-height:1.85;color:var(--texto);padding-left:20px;">
-      <li><strong>La Plata (Bs. As.)</strong> — Datos de AGPSE cada 10 minutos con respaldo oficial del SHN. Incluye viento y pronóstico de mareas.</li>
-      <li><strong>Puerto Iguazú (Misiones)</strong> — Datos de AGPSE cada 20 minutos con respaldo oficial del INA (Serie 9). Río Iguazú en el límite con Brasil.</li>
-      <li><strong>Salto Grande (Entre Ríos)</strong> — Datos de CARU (Comisión Administradora del Río Uruguay). Cota del embalse y nivel de restitución aguas abajo.</li>
-      <li><strong>Concordia (Entre Ríos)</strong> — Datos de CARU cada hora. Río Uruguay a la altura de la ciudad de Concordia.</li>
-      <li><strong>San Javier (Santa Fe)</strong> — Datos de Prefectura Naval Argentina (PNA) con respaldo del INA (Serie 65). Río Paraná.</li>
-      <li><strong>Santo Tomé (Corrientes)</strong> — Datos de Prefectura Naval Argentina (PNA) con respaldo del INA (Serie 68). Río Uruguay.</li>
-      <li><strong>San Fernando (Bs. As.)</strong> — Datos del mareógrafo oficial del Servicio de Hidrografía Naval (SHN) en el Delta / Río Luján.</li>
-      <li><strong>Isla Martín García / Atalaya</strong> — Mediciones mareográficas oficiales del Servicio de Hidrografía Naval (SHN) en el Río de la Plata.</li>
-    </ul>
+    <details style="margin-top:16px;">
+      <summary style="cursor:pointer;font-family:'Merriweather',serif;font-size:1.05rem;font-weight:700;color:var(--azul-rio);padding:6px 0;">🛳️ Puertos monitoreados</summary>
+      <ul style="font-size:.92rem;line-height:1.85;color:var(--texto);padding-left:20px;margin-top:10px;">
+        <li><strong>La Plata (Bs. As.)</strong> — Datos de AGPSE cada 10 minutos con respaldo oficial del SHN. Incluye viento, condiciones náuticas y pronóstico de mareas.</li>
+        <li><strong>Arroyo Brazo Chico (Delta)</strong> — Estimación por propagación hidráulica (+6 hs desde Río de la Plata) validada con Isla Martín García, viento y el entorno cercano del Delta (Paranacito, Guazucito e Ibicuy vía PNA).</li>
+        <li><strong>Puerto Iguazú (Misiones)</strong> — Datos de AGPSE, telemetría INA y escala oficial de Prefectura (PNA). Río Iguazú en el límite con Brasil.</li>
+        <li><strong>Salto Grande (Entre Ríos)</strong> — Datos de CARU con respaldo PNA e INA. Cota del embalse y nivel de restitución aguas abajo.</li>
+        <li><strong>Concordia (Entre Ríos)</strong> — Datos de CARU/SRH con respaldo PNA e INA. Río Uruguay a la altura de la ciudad de Concordia.</li>
+        <li><strong>San Javier (Misiones)</strong> — Datos oficiales de Prefectura Naval Argentina (PNA) con respaldo del INA (Serie 65). Río Uruguay.</li>
+        <li><strong>Santo Tomé (Corrientes)</strong> — Datos oficiales de Prefectura Naval Argentina (PNA) con respaldo del INA (Serie 68). Río Uruguay.</li>
+        <li><strong>San Fernando (Bs. As.)</strong> — Datos del mareógrafo oficial del Servicio de Hidrografía Naval (SHN) con respaldo PNA. Delta / Río Luján.</li>
+        <li><strong>Isla Martín García / Atalaya</strong> — Mediciones mareográficas oficiales del Servicio de Hidrografía Naval (SHN) en el Río de la Plata.</li>
+      </ul>
+    </details>
 
-    <h2 style="font-family:'Merriweather',serif;font-size:1.1rem;font-weight:700;color:var(--azul-rio);margin-bottom:10px;margin-top:18px;">❓ Preguntas frecuentes</h2>
-    <div style="font-size:.92rem;line-height:1.7;color:var(--texto);">
-      <p style="margin-bottom:8px;"><strong>¿Cómo consultar el pronóstico hidrológico y de sudestada del Río de La Plata?</strong><br>
-      Reporte Fluvial integra el modelo numérico del INA con proyecciones semanales a 14-21 días y el pronóstico mareológico del SHN para anticipar alertas preventivas de sudestada en la costa rioplatense.</p>
-      <p style="margin-bottom:8px;"><strong>¿Dónde consultar la altura del Río de La Plata hoy en tiempo real?</strong><br>
-      En Reporte Fluvial podés consultar la altura del Río de La Plata hoy en tiempo real, actualizada cada 10 minutos con datos del mareógrafo oficial de AGPSE, pronóstico de mareas del SHN y viento costero.</p>
-      <p style="margin-bottom:8px;"><strong>¿Con qué frecuencia se actualizan los datos?</strong><br>
-      El sistema se actualiza automáticamente cada hora mediante una tarea programada en GitHub Actions. Los datos de La Plata e Iguazú se refrescan cada 10-20 minutos en la fuente original.</p>
-      <p style="margin-bottom:8px;"><strong>¿Los datos son oficiales?</strong><br>
-      Sí. Todas las fuentes son organismos gubernamentales argentinos: AGPSE, INA, CARU, PNA y SHN. Los datos de viento provienen de Open-Meteo, plataforma meteorológica de código abierto.</p>
-      <p style="margin-bottom:0;"><strong>¿Qué hago ante una emergencia hidrológica?</strong><br>
-      Este sitio tiene propósito informativo. Ante una emergencia, comunicate con la <strong>Prefectura Naval Argentina</strong> (línea 106) o con el sistema de <strong>Defensa Civil</strong> de tu municipio.</p>
-    </div>
+    <details style="margin-top:12px;">
+      <summary style="cursor:pointer;font-family:'Merriweather',serif;font-size:1.05rem;font-weight:700;color:var(--azul-rio);padding:6px 0;">❓ Preguntas frecuentes</summary>
+      <div style="font-size:.92rem;line-height:1.7;color:var(--texto);margin-top:10px;">
+        <p style="margin-bottom:8px;"><strong>¿Cómo consultar el pronóstico hidrológico y de sudestada del Río de La Plata?</strong><br>
+        Reporte Fluvial integra el modelo numérico del INA con proyecciones semanales a 14-21 días y el pronóstico mareológico del SHN para anticipar alertas preventivas de sudestada en la costa rioplatense.</p>
+        <p style="margin-bottom:8px;"><strong>¿Dónde consultar la altura del Río de La Plata hoy en tiempo real?</strong><br>
+        En Reporte Fluvial podés consultar la altura del Río de La Plata hoy en tiempo real, actualizada cada 10 minutos con datos del mareógrafo oficial de AGPSE, pronóstico de mareas del SHN y viento costero.</p>
+        <p style="margin-bottom:8px;"><strong>¿Con qué frecuencia se actualizan los datos?</strong><br>
+        El sistema se actualiza automáticamente cada hora mediante una tarea programada en GitHub Actions. Los datos de La Plata e Iguazú se refrescan cada 10-20 minutos en la fuente original.</p>
+        <p style="margin-bottom:8px;"><strong>¿Los datos son oficiales?</strong><br>
+        Sí. Todas las fuentes son organismos gubernamentales argentinos: AGPSE, INA, CARU, PNA y SHN. Los datos de viento provienen de Open-Meteo, plataforma meteorológica de código abierto.</p>
+        <p style="margin-bottom:0;"><strong>¿Qué hago ante una emergencia hidrológica?</strong><br>
+        Este sitio tiene propósito informativo. Ante una emergencia, comunicate con la <strong>Prefectura Naval Argentina</strong> (línea 106) o con el sistema de <strong>Defensa Civil</strong> de tu municipio.</p>
+      </div>
+    </details>
   </section>
 
   <!-- Tarjeta Destacada Saber Más -->
@@ -2062,6 +2067,15 @@ function tarjetaLP(d, viento, pron, sudestada) {
 // ─────────────────────────────────────────────────────────────
 // TARJETA PRONÓSTICO EXPERIMENTAL: ARROYO BRAZO CHICO (+6 HS)
 // ─────────────────────────────────────────────────────────────
+function formatearReferenciasPNA(lista) {
+  if (!Array.isArray(lista) || lista.length === 0) return '';
+  return lista.map(r => {
+    const ico = r.nivel === 'evacuacion' ? '🚨' : (r.nivel === 'alerta' ? '⚠️' : '•');
+    const est = r.estado ? ` (${escaparHTML(r.estado)})` : '';
+    return `${ico === '•' ? '' : ico + ' '}<strong>${escaparHTML(r.nombre)}</strong> ${escaparHTML(r.altura)} m${est}`;
+  }).join(' &nbsp;•&nbsp; ');
+}
+
 function tarjetaBrazoChico(bc) {
   if (!bc) {
     return `<div id="tarjeta-brazochico" style="display:none;"></div>`;
@@ -2085,6 +2099,10 @@ function tarjetaBrazoChico(bc) {
     : '';
   const valMG = bc.validacionMG?.texto
     ? `<div>🧭 <strong>Validación estuario:</strong> ${escaparHTML(bc.validacionMG.texto)}</div>`
+    : '';
+  const entDeltaTxt = formatearReferenciasPNA(bc.entornoDelta);
+  const entDeltaHTML = entDeltaTxt
+    ? `<div>🛥️ <strong>Entorno cercano del Delta (PNA):</strong> ${entDeltaTxt}</div>`
     : '';
   const facViento = bc.factorViento?.texto
     ? `<div>${bc.factorViento.icono || '🌬️'} <strong>Viento:</strong> ${escaparHTML(bc.factorViento.texto)}</div>`
@@ -2123,6 +2141,7 @@ function tarjetaBrazoChico(bc) {
       <div class="bc-factores">
         ${refLP}
         ${valMG}
+        ${entDeltaHTML}
         ${facViento}
         ${facUru}
       </div>
@@ -2370,6 +2389,7 @@ function renderTarjetaCascada(d) {
           <span class="cascada-diag-pill">${pillTexto}</span>
         </div>
         <div style="font-size:0.92rem;line-height:1.55;">${diagTexto}</div>
+        ${d.referenciasCuenca?.uruguay?.length ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed currentColor;opacity:0.92;font-size:0.85rem;line-height:1.5;">🧭 <strong>Referencias PNA del corredor:</strong> ${formatearReferenciasPNA(d.referenciasCuenca.uruguay)}</div>` : ''}
       </div>
     </div>
   `;
@@ -2430,6 +2450,7 @@ function tarjetaRio(nombre, d, idChart, keyPuerto) {
     } else if (keyPuerto === 'iguazu' && d && parseFloat(d.altura) >= 25.0) {
       const stIG = getEstadoPuerto(d.altura, alerta, evacuacion);
       const clase = stIG === 'evacuacion' ? 'evacuacion' : 'alerta';
+      const refParanaTxt = formatearReferenciasPNA(datosActuales.referenciasCuenca?.parana);
       avisoCascadaHTML = `
         <div class="aviso-cuenca-cascada ${clase}">
           <div class="aviso-cuenca-header">
@@ -2441,6 +2462,7 @@ function tarjetaRio(nombre, d, idChart, keyPuerto) {
           </div>
           <div class="aviso-cuenca-cuerpo">
             La masa de agua de ${stIG === 'evacuacion' ? 'evacuación' : 'alerta'} (${d.altura}m) drenará hacia la confluencia con el Río Paraná, trasladando la onda hacia Corrientes y Chaco en <strong>⏳ ~48 a 72 hs</strong> y hacia Santa Fe y Rosario en <strong>⏳ 5 a 7 días</strong>.
+            ${refParanaTxt ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed currentColor;font-size:0.85rem;">🧭 <strong>Referencias PNA:</strong> ${refParanaTxt}</div>` : ''}
           </div>
         </div>`;
     }
