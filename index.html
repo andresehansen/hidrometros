@@ -596,6 +596,59 @@
   body.modo-letra-grande .bc-pico-box,
   body.modo-letra-grande .bc-factores { font-size: 1.08rem; }
 
+  /* Mini-grilla de datos náuticos (Presión, UV, Temp. agua) */
+  .nautica-rotacion {
+    margin-top: 6px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    background: var(--fondo-sub);
+    border: 1px solid var(--borde-sub);
+    color: var(--texto);
+    display: inline-block;
+  }
+  .nautica-rotacion.rota {
+    background: var(--amarillo-bg);
+    border-color: var(--amarillo-border);
+    color: var(--amarillo-alerta);
+  }
+  .nautica-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .nautica-item {
+    background: var(--fondo-sub);
+    border: 1px solid var(--borde-sub);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .nautica-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--color-sub);
+    margin-bottom: 4px;
+  }
+  .nautica-valor {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--azul-rio);
+    line-height: 1.15;
+  }
+  .nautica-sub {
+    font-size: 0.8rem;
+    color: var(--color-sub);
+    margin-top: 3px;
+  }
+  body.modo-letra-grande .nautica-valor { font-size: 1.5rem; }
+  body.modo-letra-grande .nautica-sub,
+  body.modo-letra-grande .nautica-rotacion { font-size: 1rem; }
+
   /* Módulo de Alerta Temprana en Cascada (Río Uruguay) */
   .tarjeta.tarjeta-cascada {
     border-left: 6px solid #0284c7;
@@ -1898,7 +1951,57 @@ function tarjetaLP(d, viento, pron, sudestada) {
   const estado = d ? getEstadoPuerto(d.altura, alerta, evacuacion) : 'normal';
 
   const vTxt = viento ? `${viento.velocidad} km/h • ${viento.direccion}` : 'No disponible';
-  const tTxt = viento ? `Temperatura: ${viento.temperatura}°C` : '';
+  const partesSubViento = [];
+  if (viento && viento.rafagas !== null && viento.rafagas !== undefined) {
+    partesSubViento.push(`Ráfagas: <strong>${viento.rafagas} km/h</strong>`);
+  }
+  if (viento && viento.temperatura !== null && viento.temperatura !== undefined) {
+    partesSubViento.push(`Temp. aire: <strong>${viento.temperatura}°C</strong>`);
+  }
+  const tTxt = partesSubViento.join(' &nbsp;•&nbsp; ');
+
+  let rotacionHTML = '';
+  if (viento?.rotacion?.texto) {
+    const clsRot = viento.rotacion.rota ? 'nautica-rotacion rota' : 'nautica-rotacion';
+    const icoRot = viento.rotacion.rota ? '🔄' : '➡️';
+    rotacionHTML = `<div><span class="${clsRot}">${icoRot} ${escaparHTML(viento.rotacion.texto)}</span></div>`;
+  }
+
+  // Mini-grilla náutica (Presión atmosférica, Índice UV, Temperatura del agua)
+  const itemsNautica = [];
+  if (viento && viento.presion !== null && viento.presion !== undefined) {
+    const tendP = viento.presionTendencia === 'subiendo'
+      ? '⬆️ En ascenso'
+      : (viento.presionTendencia === 'bajando' ? '⬇️ En descenso' : '➡️ Estable');
+    itemsNautica.push(`
+      <div class="nautica-item">
+        <div class="nautica-label">🧭 Presión</div>
+        <div class="nautica-valor">${viento.presion} hPa</div>
+        <div class="nautica-sub">${tendP}</div>
+      </div>`);
+  }
+  if (viento && viento.uv !== null && viento.uv !== undefined) {
+    itemsNautica.push(`
+      <div class="nautica-item">
+        <div class="nautica-label">☀️ Índice UV</div>
+        <div class="nautica-valor">${viento.uv}</div>
+        <div class="nautica-sub">${escaparHTML(viento.uvNivel || '')}</div>
+      </div>`);
+  }
+  if (viento && viento.temperaturaAgua !== null && viento.temperaturaAgua !== undefined) {
+    itemsNautica.push(`
+      <div class="nautica-item">
+        <div class="nautica-label">🌡️ Temp. Agua</div>
+        <div class="nautica-valor">${viento.temperaturaAgua} °C</div>
+        <div class="nautica-sub">Río de la Plata</div>
+      </div>`);
+  }
+  const nauticaHTML = itemsNautica.length > 0
+    ? `<div class="dato-fila"><div class="dato-icono">🧭</div><div class="dato-contenido">
+         <div class="dato-etiqueta">Condiciones náuticas y pesca</div>
+         <div class="nautica-grid">${itemsNautica.join('')}</div>
+       </div></div>`
+    : '';
   let pronHTML = `<p style="color:var(--color-sub);font-size:.95rem">No disponible</p>`;
   if (pron && (pron.pleamar || pron.bajamar)) {
     pronHTML = `<div class="pronostico-fila">`;
@@ -1945,7 +2048,9 @@ function tarjetaLP(d, viento, pron, sudestada) {
       <div class="dato-etiqueta">Viento en la costa</div>
       <div class="dato-valor">${vTxt}</div>
       ${tTxt ? `<div class="dato-sub">${tTxt}</div>` : ''}
+      ${rotacionHTML}
     </div></div>
+    ${nauticaHTML}
     <div class="dato-fila"><div class="dato-icono">🌊</div><div class="dato-contenido">
       <div class="dato-etiqueta">Pronóstico de mareas (SHN)</div>
       ${pronHTML}
