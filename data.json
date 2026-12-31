@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "31/12/2026 a las 15:19 hs",
-  "generadoEn": "2026-12-31T15:19:24.000Z",
+  "fechaReporte": "31/12/2026 a las 15:25 hs",
+  "generadoEn": "2026-12-31T15:25:38.000Z",
   "laplata": {
     "altura": "1.16",
     "horaStr": "15:10",
@@ -314,7 +314,7 @@
     "puertosDetalle": [],
     "fuente": "SHN - Centro de Prevención de Crecidas",
     "urlOficial": "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp",
-    "actualizadoEn": "2026-12-31T18:19:59.794Z"
+    "actualizadoEn": "2026-12-31T18:26:37.334Z"
   },
   "pronosticoSudestada": {
     "estado": "sin_riesgo",
@@ -333,7 +333,7 @@
       "direccion": "Noroeste (NW)",
       "esSudeste": false
     },
-    "actualizadoEn": "2026-12-31T18:20:10.121Z"
+    "actualizadoEn": "2026-12-31T18:26:46.459Z"
   },
   "pronosticoBrazoChico": {
     "modelo": "Propagación Hidráulica (+6 hs desde Río de la Plata)",
@@ -402,7 +402,7 @@
       "texto": "Viento 5.9 km/h Noroeste (NW): incidencia moderada/baja sobre el escurrimiento."
     },
     "factorUruguay": "Río Uruguay elevado (Concordia en 12.10 m): aporta un nivel base más alto en el Delta inferior.",
-    "actualizadoEn": "2026-12-31T18:20:10.123Z"
+    "actualizadoEn": "2026-12-31T18:26:46.461Z"
   },
   "referenciasCuenca": {
     "uruguay": [
@@ -468,7 +468,7 @@
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2026-12-31T18:20:02.266Z",
+    "actualizadoEn": "2026-12-31T18:26:39.914Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -1034,18 +1034,13 @@
   },
   "sanfernando": {
     "altura": "1.47",
-    "horaStr": "15:15",
+    "horaStr": "15:24",
     "fechaStr": "31/12/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.8,
     "evacuacion": 3.2,
     "historico": [
-      {
-        "altura": "2.79",
-        "fechaStr": "31/12/2026",
-        "horaStr": "03:45"
-      },
       {
         "altura": "2.76",
         "fechaStr": "31/12/2026",
@@ -1280,29 +1275,29 @@
         "altura": "1.47",
         "fechaStr": "31/12/2026",
         "horaStr": "15:15"
+      },
+      {
+        "altura": "1.47",
+        "fechaStr": "31/12/2026",
+        "horaStr": "15:24"
       }
     ],
     "tendencia": {
-      "icono": "⬇️",
-      "estado": "bajando",
-      "texto": "Bajando (-0.02m)",
-      "diferencia": "-0.02"
+      "icono": "➡️",
+      "estado": "estacionado",
+      "texto": "Estacionado",
+      "diferencia": "0.00"
     }
   },
   "martingarcia": {
     "altura": "1.81",
-    "horaStr": "15:14",
+    "horaStr": "15:16",
     "fechaStr": "31/12/2026",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.3,
     "evacuacion": 2.6,
     "historico": [
-      {
-        "altura": "2.50",
-        "fechaStr": "31/12/2026",
-        "horaStr": "06:00"
-      },
       {
         "altura": "2.47",
         "fechaStr": "31/12/2026",
@@ -1537,22 +1532,27 @@
         "altura": "1.81",
         "fechaStr": "31/12/2026",
         "horaStr": "15:14"
+      },
+      {
+        "altura": "1.81",
+        "fechaStr": "31/12/2026",
+        "horaStr": "15:16"
       }
     ],
     "tendencia": {
-      "icono": "⬇️",
-      "estado": "bajando",
-      "texto": "Bajando (-0.01m)",
-      "diferencia": "-0.01"
+      "icono": "➡️",
+      "estado": "estacionado",
+      "texto": "Estacionado",
+      "diferencia": "0.00"
     }
   },
   "concordia": {
     "altura": "12.10",
     "horaStr": "12:00",
     "fechaStr": "31/12/2026",
-    "fuente": "SRH",
+    "fuente": "PNA",
     "antiguo": false,
-    "textoFB": "12.10m (a las 12:00 hs)",
+    "ts": 1798729200000,
     "alerta": 11,
     "evacuacion": 12.5,
     "historico": [
@@ -1671,12 +1671,12 @@
   },
   "saltogrande": {
     "arriba": {
-      "altura": "34.5",
+      "altura": "34.50",
       "horaStr": "12:00",
       "fechaStr": "31/12/2026",
-      "fuente": "CARU",
+      "fuente": "PNA",
       "antiguo": false,
-      "textoFB": "34.5m (a las 12:00 hs)",
+      "ts": 1798729200000,
       "alerta": 35.5,
       "evacuacion": 36,
       "historico": [
@@ -1747,9 +1747,9 @@
       "altura": "14.82",
       "horaStr": "12:00",
       "fechaStr": "31/12/2026",
-      "fuente": "CARU",
+      "fuente": "PNA",
       "antiguo": false,
-      "textoFB": "14.82m (a las 12:00 hs)",
+      "ts": 1798729200000,
       "alerta": 17.3,
       "evacuacion": 17.8,
       "historico": [
