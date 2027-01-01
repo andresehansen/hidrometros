@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "01/01/2027 a las 03:19 hs",
-  "generadoEn": "2027-01-01T03:19:23.000Z",
+  "fechaReporte": "01/01/2027 a las 03:32 hs",
+  "generadoEn": "2027-01-01T03:32:19.000Z",
   "laplata": {
     "altura": "1.47",
     "horaStr": "03:10",
@@ -262,10 +262,10 @@
     }
   },
   "viento": {
-    "velocidad": 11.5,
+    "velocidad": 11.4,
     "rafagas": 22,
     "direccion": "Noroeste (NW)",
-    "grados": 301,
+    "grados": 297,
     "rotacion": {
       "rota": true,
       "hora": "14:00",
@@ -274,7 +274,7 @@
       "rafagasEsperadas": 18,
       "texto": "Rota al Norte (N) hacia las 14:00 hs (~4 km/h)"
     },
-    "temperatura": 19.6,
+    "temperatura": 19.3,
     "presion": 1019,
     "presionTendencia": "estable",
     "uv": 0,
@@ -318,13 +318,13 @@
     "puertosDetalle": [],
     "fuente": "SHN - Centro de Prevención de Crecidas",
     "urlOficial": "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp",
-    "actualizadoEn": "2027-01-01T06:20:31.242Z"
+    "actualizadoEn": "2027-01-01T06:33:30.210Z"
   },
   "pronosticoSudestada": {
     "estado": "sin_riesgo",
     "nivelAlerta": "verde",
     "titulo": "🟢 Sin previsión de sudestada para las próximas 24 hs",
-    "mensaje": "Pleamar máxima prevista: 1.75m (01/01 a las 01:00 hs). Viento: 11.5 km/h Noroeste (NW). Condiciones habituales de marea.",
+    "mensaje": "Pleamar máxima prevista: 1.75m (01/01 a las 01:00 hs). Viento: 11.4 km/h Noroeste (NW). Condiciones habituales de marea.",
     "alturaActual": "1.47",
     "alturaProyectada": "1.75",
     "proximaPleamar": {
@@ -333,11 +333,11 @@
       "fecha": "01/01"
     },
     "viento": {
-      "velocidad": 11.5,
+      "velocidad": 11.4,
       "direccion": "Noroeste (NW)",
       "esSudeste": false
     },
-    "actualizadoEn": "2027-01-01T06:20:39.757Z"
+    "actualizadoEn": "2027-01-01T06:33:38.896Z"
   },
   "pronosticoBrazoChico": {
     "modelo": "Propagación Hidráulica (+6 hs desde Río de la Plata)",
@@ -403,10 +403,10 @@
     "factorViento": {
       "efecto": "neutro",
       "icono": "🌬️",
-      "texto": "Viento 11.5 km/h Noroeste (NW): incidencia moderada/baja sobre el escurrimiento. 🔄 Rota al Norte (N) hacia las 14:00 hs (~4 km/h)."
+      "texto": "Viento 11.4 km/h Noroeste (NW): incidencia moderada/baja sobre el escurrimiento. 🔄 Rota al Norte (N) hacia las 14:00 hs (~4 km/h)."
     },
     "factorUruguay": "Río Uruguay elevado (Concordia en 12.00 m): aporta un nivel base más alto en el Delta inferior.",
-    "actualizadoEn": "2027-01-01T06:20:39.759Z"
+    "actualizadoEn": "2027-01-01T06:33:38.897Z"
   },
   "referenciasCuenca": {
     "uruguay": [
@@ -472,7 +472,7 @@
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2027-01-01T06:20:33.270Z",
+    "actualizadoEn": "2027-01-01T06:33:32.444Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -1065,19 +1065,14 @@
     }
   },
   "sanfernando": {
-    "altura": "1.93",
-    "horaStr": "03:15",
+    "altura": "1.89",
+    "horaStr": "03:29",
     "fechaStr": "01/01/2027",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.8,
     "evacuacion": 3.2,
     "historico": [
-      {
-        "altura": "1.45",
-        "fechaStr": "31/12/2026",
-        "horaStr": "15:45"
-      },
       {
         "altura": "1.43",
         "fechaStr": "31/12/2026",
@@ -1312,6 +1307,11 @@
         "altura": "1.93",
         "fechaStr": "01/01/2027",
         "horaStr": "03:15"
+      },
+      {
+        "altura": "1.89",
+        "fechaStr": "01/01/2027",
+        "horaStr": "03:29"
       }
     ],
     "tendencia": {
@@ -1731,9 +1731,9 @@
       "altura": "34.57",
       "horaStr": "00:00",
       "fechaStr": "01/01/2027",
-      "fuente": "PNA",
+      "fuente": "CARU",
       "antiguo": false,
-      "ts": 1798772400000,
+      "textoFB": "34.57m (a las 00:00 hs)",
       "alerta": 35.5,
       "evacuacion": 36,
       "historico": [
@@ -1809,9 +1809,9 @@
       "altura": "14.74",
       "horaStr": "00:00",
       "fechaStr": "01/01/2027",
-      "fuente": "PNA",
+      "fuente": "CARU",
       "antiguo": false,
-      "ts": 1798772400000,
+      "textoFB": "14.74m (a las 00:00 hs)",
       "alerta": 17.3,
       "evacuacion": 17.8,
       "historico": [
