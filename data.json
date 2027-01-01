@@ -1,23 +1,18 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "01/01/2027 a las 13:19 hs",
-  "generadoEn": "2027-01-01T13:19:26.000Z",
+  "fechaReporte": "01/01/2027 a las 14:19 hs",
+  "generadoEn": "2027-01-01T14:19:23.000Z",
   "laplata": {
-    "altura": "1.35",
-    "horaStr": "13:00",
+    "altura": "1.39",
+    "horaStr": "14:10",
     "fechaStr": "01/01/2027",
     "fuente": "AGPSE",
     "antiguo": false,
-    "ts": 1798819200000,
-    "textoFB": "1.35m (a las 13:00 hs)",
+    "ts": 1798823400000,
+    "textoFB": "1.39m (a las 14:10 hs)",
     "alerta": 2.5,
     "evacuacion": 2.8,
     "historico": [
-      {
-        "altura": "2.75",
-        "fechaStr": "30/12/2026",
-        "horaStr": "18:30"
-      },
       {
         "altura": "2.93",
         "fechaStr": "30/12/2026",
@@ -252,6 +247,11 @@
         "altura": "1.35",
         "fechaStr": "01/01/2027",
         "horaStr": "13:00"
+      },
+      {
+        "altura": "1.39",
+        "fechaStr": "01/01/2027",
+        "horaStr": "14:10"
       }
     ],
     "tendencia": {
@@ -262,24 +262,24 @@
     }
   },
   "viento": {
-    "velocidad": 2,
-    "rafagas": 19,
-    "direccion": "Suroeste (SW)",
-    "grados": 225,
+    "velocidad": 3.3,
+    "rafagas": 17,
+    "direccion": "Norte (N)",
+    "grados": 9,
     "rotacion": {
       "rota": true,
-      "hora": "14:00",
-      "nuevaDireccion": "Norte (N)",
-      "velocidadEsperada": 2,
-      "rafagasEsperadas": 17,
-      "texto": "Rota al Norte (N) hacia las 14:00 hs (~2 km/h)"
+      "hora": "19:00",
+      "nuevaDireccion": "Este (E)",
+      "velocidadEsperada": 19,
+      "rafagasEsperadas": 40,
+      "texto": "Rota al Este (E) hacia las 19:00 hs (~19 km/h)"
     },
-    "temperatura": 28.4,
-    "presion": 1021,
-    "presionTendencia": "estable",
-    "uv": 9.3,
+    "temperatura": 28.8,
+    "presion": 1020,
+    "presionTendencia": "bajando",
+    "uv": 8.4,
     "uvNivel": "Muy alto",
-    "temperaturaAgua": 26.6
+    "temperaturaAgua": 26.7
   },
   "pronostico": {
     "pleamar": {
@@ -318,14 +318,14 @@
     "puertosDetalle": [],
     "fuente": "SHN - Centro de Prevención de Crecidas",
     "urlOficial": "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp",
-    "actualizadoEn": "2027-01-01T16:21:15.981Z"
+    "actualizadoEn": "2027-01-01T17:20:35.639Z"
   },
   "pronosticoSudestada": {
     "estado": "sin_riesgo",
     "nivelAlerta": "verde",
     "titulo": "🟢 Sin previsión de sudestada para las próximas 24 hs",
-    "mensaje": "Pleamar máxima prevista: 1.65m (01/01 a las 15:00 hs). Viento: 2 km/h Suroeste (SW). Condiciones habituales de marea.",
-    "alturaActual": "1.35",
+    "mensaje": "Pleamar máxima prevista: 1.65m (01/01 a las 15:00 hs). Viento: 3.3 km/h Norte (N). Condiciones habituales de marea.",
+    "alturaActual": "1.39",
     "alturaProyectada": "1.65",
     "proximaPleamar": {
       "hora": "15:00",
@@ -333,11 +333,11 @@
       "fecha": "01/01"
     },
     "viento": {
-      "velocidad": 2,
-      "direccion": "Suroeste (SW)",
+      "velocidad": 3.3,
+      "direccion": "Norte (N)",
       "esSudeste": false
     },
-    "actualizadoEn": "2027-01-01T16:21:24.887Z"
+    "actualizadoEn": "2027-01-01T17:20:44.106Z"
   },
   "pronosticoBrazoChico": {
     "modelo": "Propagación Hidráulica (+6 hs desde Río de la Plata)",
@@ -346,20 +346,20 @@
     "etiquetaRiesgo": "🚨 Riesgo Alto de Crecida (+6 hs)",
     "estadoActual": {
       "estado": "bajando",
-      "texto": "En bajante / drenando en respuesta al descenso de La Plata de hace ~6 hs (-0.41 m)."
+      "texto": "En bajante / drenando en respuesta al descenso de La Plata de hace ~6 hs (-0.42 m)."
     },
     "proximaTendencia": {
       "estado": "creciendo",
-      "horaEstimada": "19:00 hs (01/01)",
-      "titulo": "⬆️ Crecida prevista hacia las 19:00 hs",
-      "detalle": "El Río de la Plata en La Plata está en ascenso (1.35 m, +0.57 m en las últimas horas). Por la demora habitual de ~6 hs, se espera que el repunte comience a notarse en Arroyo Brazo Chico alrededor de las 19:00 hs (01/01)."
+      "horaEstimada": "20:10 hs (01/01)",
+      "titulo": "⬆️ Crecida prevista hacia las 20:10 hs",
+      "detalle": "El Río de la Plata en La Plata está en ascenso (1.39 m, +0.49 m en las últimas horas). Por la demora habitual de ~6 hs, se espera que el repunte comience a notarse en Arroyo Brazo Chico alrededor de las 20:10 hs (01/01)."
     },
     "referenciaLaPlata": {
-      "altura": "1.35",
-      "horaStr": "13:00",
+      "altura": "1.39",
+      "horaStr": "14:10",
       "fechaStr": "01/01/2027",
       "tendenciaReciente": "creciendo",
-      "variacionReciente": "+0.57 m"
+      "variacionReciente": "+0.49 m"
     },
     "validacionMG": {
       "estado": "estable",
@@ -403,10 +403,10 @@
     "factorViento": {
       "efecto": "neutro",
       "icono": "🌬️",
-      "texto": "Viento 2 km/h Suroeste (SW): incidencia moderada/baja sobre el escurrimiento. 🔄 Rota al Norte (N) hacia las 14:00 hs (~2 km/h)."
+      "texto": "Viento 3.3 km/h Norte (N): incidencia moderada/baja sobre el escurrimiento. ⚠️ Rota al Este (E) hacia las 19:00 hs (~19 km/h) (podría frenar el drenaje)."
     },
     "factorUruguay": "Río Uruguay elevado (Concordia en 11.96 m): aporta un nivel base más alto en el Delta inferior.",
-    "actualizadoEn": "2027-01-01T16:21:24.888Z"
+    "actualizadoEn": "2027-01-01T17:20:44.107Z"
   },
   "referenciasCuenca": {
     "uruguay": [
@@ -457,7 +457,7 @@
         "altura": "8.36",
         "estado": "EVACUACION ESTAC.",
         "nivel": "evacuacion",
-        "horaStr": "12:00",
+        "horaStr": "14:00",
         "fechaStr": "01/01/2027"
       },
       {
@@ -472,7 +472,7 @@
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2027-01-01T16:21:18.296Z",
+    "actualizadoEn": "2027-01-01T17:20:37.786Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -1075,34 +1075,14 @@
     }
   },
   "sanfernando": {
-    "altura": "0.81",
-    "horaStr": "13:15",
+    "altura": "0.97",
+    "horaStr": "14:15",
     "fechaStr": "01/01/2027",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.8,
     "evacuacion": 3.2,
     "historico": [
-      {
-        "altura": "1.86",
-        "fechaStr": "01/01/2027",
-        "horaStr": "01:45"
-      },
-      {
-        "altura": "1.91",
-        "fechaStr": "01/01/2027",
-        "horaStr": "02:00"
-      },
-      {
-        "altura": "1.94",
-        "fechaStr": "01/01/2027",
-        "horaStr": "02:15"
-      },
-      {
-        "altura": "1.97",
-        "fechaStr": "01/01/2027",
-        "horaStr": "02:30"
-      },
       {
         "altura": "1.98",
         "fechaStr": "01/01/2027",
@@ -1322,13 +1302,33 @@
         "altura": "0.81",
         "fechaStr": "01/01/2027",
         "horaStr": "13:15"
+      },
+      {
+        "altura": "0.84",
+        "fechaStr": "01/01/2027",
+        "horaStr": "13:30"
+      },
+      {
+        "altura": "0.87",
+        "fechaStr": "01/01/2027",
+        "horaStr": "13:45"
+      },
+      {
+        "altura": "0.91",
+        "fechaStr": "01/01/2027",
+        "horaStr": "14:00"
+      },
+      {
+        "altura": "0.97",
+        "fechaStr": "01/01/2027",
+        "horaStr": "14:15"
       }
     ],
     "tendencia": {
       "icono": "⬆️",
       "estado": "subiendo",
-      "texto": "Subiendo (+0.01m)",
-      "diferencia": "+0.01"
+      "texto": "Subiendo (+0.06m)",
+      "diferencia": "+0.06"
     }
   },
   "martingarcia": {
@@ -1592,9 +1592,9 @@
     "altura": "11.96",
     "horaStr": "12:00",
     "fechaStr": "01/01/2027",
-    "fuente": "PNA",
+    "fuente": "SRH",
     "antiguo": false,
-    "ts": 1798815600000,
+    "textoFB": "11.96m (a las 12:00 hs)",
     "alerta": 11,
     "evacuacion": 12.5,
     "historico": [
@@ -1751,9 +1751,9 @@
       "altura": "34.65",
       "horaStr": "12:00",
       "fechaStr": "01/01/2027",
-      "fuente": "PNA",
+      "fuente": "CARU",
       "antiguo": false,
-      "ts": 1798815600000,
+      "textoFB": "34.65m (a las 12:00 hs)",
       "alerta": 35.5,
       "evacuacion": 36,
       "historico": [
@@ -1834,9 +1834,9 @@
       "altura": "14.73",
       "horaStr": "12:00",
       "fechaStr": "01/01/2027",
-      "fuente": "PNA",
+      "fuente": "CARU",
       "antiguo": false,
-      "ts": 1798815600000,
+      "textoFB": "14.73m (a las 12:00 hs)",
       "alerta": 17.3,
       "evacuacion": 17.8,
       "historico": [
