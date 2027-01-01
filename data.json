@@ -1,23 +1,18 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "01/01/2027 a las 18:58 hs",
-  "generadoEn": "2027-01-01T18:58:17.000Z",
+  "fechaReporte": "01/01/2027 a las 19:19 hs",
+  "generadoEn": "2027-01-01T19:19:23.000Z",
   "laplata": {
-    "altura": "1.51",
-    "horaStr": "18:40",
+    "altura": "1.59",
+    "horaStr": "19:00",
     "fechaStr": "01/01/2027",
     "fuente": "AGPSE",
     "antiguo": false,
-    "ts": 1798839600000,
-    "textoFB": "1.51m (a las 18:40 hs)",
+    "ts": 1798840800000,
+    "textoFB": "1.59m (a las 19:00 hs)",
     "alerta": 2.5,
     "evacuacion": 2.8,
     "historico": [
-      {
-        "altura": "3.29",
-        "fechaStr": "30/12/2026",
-        "horaStr": "23:10"
-      },
       {
         "altura": "3.17",
         "fechaStr": "31/12/2026",
@@ -252,29 +247,34 @@
         "altura": "1.51",
         "fechaStr": "01/01/2027",
         "horaStr": "18:40"
+      },
+      {
+        "altura": "1.59",
+        "fechaStr": "01/01/2027",
+        "horaStr": "19:00"
       }
     ],
     "tendencia": {
       "icono": "⬆️",
       "estado": "subiendo",
-      "texto": "Subiendo (+0.09m)",
-      "diferencia": "+0.09"
+      "texto": "Subiendo (+0.08m)",
+      "diferencia": "+0.08"
     }
   },
   "viento": {
-    "velocidad": 14.9,
-    "rafagas": 36,
+    "velocidad": 16.9,
+    "rafagas": 38,
     "direccion": "Este (E)",
-    "grados": 75,
+    "grados": 88,
     "rotacion": {
       "rota": false,
       "texto": "Se mantiene del Este (E) en las próximas 12 hs"
     },
-    "temperatura": 25.8,
+    "temperatura": 24.8,
     "presion": 1019,
     "presionTendencia": "estable",
-    "uv": 1.3,
-    "uvNivel": "Bajo",
+    "uv": 0.7,
+    "uvNivel": "Nulo",
     "temperaturaAgua": 26.7
   },
   "pronostico": {
@@ -345,14 +345,14 @@
     ],
     "fuente": "SHN - Centro de Prevención de Crecidas",
     "urlOficial": "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp",
-    "actualizadoEn": "2027-01-01T21:59:53.058Z"
+    "actualizadoEn": "2027-01-01T22:20:19.865Z"
   },
   "pronosticoSudestada": {
     "estado": "alerta_preventiva",
     "nivelAlerta": "naranja",
     "titulo": "⚠️ AVISO POR CRECIDA Nro. 1 — Río de la Plata",
-    "mensaje": "Boletín oficial vigente del Centro de Prevención de Crecidas (SHN). Pico estimado en La Plata: 2.15m el 02/01/2027 a las 03:00 hs. Viento actual: 14.9 km/h Este (E).",
-    "alturaActual": "1.51",
+    "mensaje": "Boletín oficial vigente del Centro de Prevención de Crecidas (SHN). Pico estimado en La Plata: 2.15m el 02/01/2027 a las 03:00 hs. Viento actual: 16.9 km/h Este (E).",
+    "alturaActual": "1.59",
     "alturaProyectada": "2.15",
     "proximaPleamar": {
       "hora": "03:00",
@@ -360,11 +360,11 @@
       "fecha": "02/01"
     },
     "viento": {
-      "velocidad": 14.9,
+      "velocidad": 16.9,
       "direccion": "Este (E)",
       "esSudeste": false
     },
-    "actualizadoEn": "2027-01-01T22:00:03.925Z"
+    "actualizadoEn": "2027-01-01T22:20:28.742Z"
   },
   "pronosticoBrazoChico": {
     "modelo": "Propagación Hidráulica (+6 hs desde Río de la Plata)",
@@ -377,22 +377,22 @@
     },
     "proximaTendencia": {
       "estado": "creciendo",
-      "horaEstimada": "00:40 hs (02/01)",
-      "titulo": "⬆️ Crecida prevista hacia las 00:40 hs",
-      "detalle": "El Río de la Plata en La Plata está en ascenso (1.51 m, +0.12 m en las últimas horas). Por la demora habitual de ~6 hs, se espera que el repunte comience a notarse en Arroyo Brazo Chico alrededor de las 00:40 hs (02/01)."
+      "horaEstimada": "01:00 hs (02/01)",
+      "titulo": "⬆️ Crecida prevista hacia las 01:00 hs",
+      "detalle": "El Río de la Plata en La Plata está en ascenso (1.59 m, +0.20 m en las últimas horas). Por la demora habitual de ~6 hs, se espera que el repunte comience a notarse en Arroyo Brazo Chico alrededor de las 01:00 hs (02/01)."
     },
     "referenciaLaPlata": {
-      "altura": "1.51",
-      "horaStr": "18:40",
+      "altura": "1.59",
+      "horaStr": "19:00",
       "fechaStr": "01/01/2027",
       "tendenciaReciente": "creciendo",
-      "variacionReciente": "+0.12 m"
+      "variacionReciente": "+0.20 m"
     },
     "validacionMG": {
       "estado": "creciendo",
       "coincide": true,
-      "altura": "1.85",
-      "texto": "Confirmado por Isla Martín García (1.85 m, subiendo)."
+      "altura": "1.94",
+      "texto": "Confirmado por Isla Martín García (1.94 m, subiendo)."
     },
     "entornoDelta": [
       {
@@ -430,10 +430,10 @@
     "factorViento": {
       "efecto": "neutro",
       "icono": "🌬️",
-      "texto": "Viento 14.9 km/h Este (E): incidencia moderada/baja sobre el escurrimiento."
+      "texto": "Viento 16.9 km/h Este (E): incidencia moderada/baja sobre el escurrimiento."
     },
-    "factorUruguay": "Río Uruguay elevado (Concordia en 11.96 m): aporta un nivel base más alto en el Delta inferior.",
-    "actualizadoEn": "2027-01-01T22:00:03.927Z"
+    "factorUruguay": "Río Uruguay elevado (Concordia en 11.86 m): aporta un nivel base más alto en el Delta inferior.",
+    "actualizadoEn": "2027-01-01T22:20:28.742Z"
   },
   "referenciasCuenca": {
     "uruguay": [
@@ -481,10 +481,10 @@
       },
       {
         "nombre": "Corrientes",
-        "altura": "8.36",
+        "altura": "8.35",
         "estado": "EVACUACION ESTAC.",
         "nivel": "evacuacion",
-        "horaStr": "14:00",
+        "horaStr": "18:00",
         "fechaStr": "01/01/2027"
       },
       {
@@ -499,7 +499,7 @@
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2027-01-01T21:59:55.566Z",
+    "actualizadoEn": "2027-01-01T22:20:22.297Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -648,37 +648,17 @@
     }
   },
   "iguazu": {
-    "altura": "22.97",
-    "horaStr": "16:00",
+    "altura": "23.04",
+    "horaStr": "18:00",
     "fechaStr": "01/01/2027",
     "fuente": "INA",
     "antiguo": false,
-    "ts": 1798830000000,
+    "ts": 1798837200000,
     "trabado": false,
-    "textoFB": "22.97m (a las 16:00 hs) (Fuente: INA)",
+    "textoFB": "23.04m (a las 18:00 hs) (Fuente: INA)",
     "alerta": 25,
     "evacuacion": 28,
     "historico": [
-      {
-        "altura": "24.22",
-        "fechaStr": "31/12/2026",
-        "horaStr": "16:30"
-      },
-      {
-        "altura": "24.29",
-        "fechaStr": "31/12/2026",
-        "horaStr": "17:00"
-      },
-      {
-        "altura": "24.39",
-        "fechaStr": "31/12/2026",
-        "horaStr": "17:30"
-      },
-      {
-        "altura": "24.30",
-        "fechaStr": "31/12/2026",
-        "horaStr": "18:00"
-      },
       {
         "altura": "24.50",
         "fechaStr": "31/12/2026",
@@ -898,13 +878,33 @@
         "altura": "22.97",
         "fechaStr": "01/01/2027",
         "horaStr": "16:00"
+      },
+      {
+        "altura": "23.07",
+        "fechaStr": "01/01/2027",
+        "horaStr": "16:30"
+      },
+      {
+        "altura": "23.14",
+        "fechaStr": "01/01/2027",
+        "horaStr": "17:00"
+      },
+      {
+        "altura": "23.07",
+        "fechaStr": "01/01/2027",
+        "horaStr": "17:30"
+      },
+      {
+        "altura": "23.04",
+        "fechaStr": "01/01/2027",
+        "horaStr": "18:00"
       }
     ],
     "tendencia": {
       "icono": "⬇️",
       "estado": "bajando",
-      "texto": "Bajando (-0.01m)",
-      "diferencia": "-0.01"
+      "texto": "Bajando (-0.03m)",
+      "diferencia": "-0.03"
     }
   },
   "sanjavier": {
@@ -1104,24 +1104,14 @@
     }
   },
   "sanfernando": {
-    "altura": "1.44",
-    "horaStr": "18:57",
+    "altura": "1.43",
+    "horaStr": "19:15",
     "fechaStr": "01/01/2027",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.8,
     "evacuacion": 3.2,
     "historico": [
-      {
-        "altura": "1.30",
-        "fechaStr": "01/01/2027",
-        "horaStr": "07:15"
-      },
-      {
-        "altura": "1.26",
-        "fechaStr": "01/01/2027",
-        "horaStr": "07:30"
-      },
       {
         "altura": "1.23",
         "fechaStr": "01/01/2027",
@@ -1351,6 +1341,16 @@
         "altura": "1.44",
         "fechaStr": "01/01/2027",
         "horaStr": "18:57"
+      },
+      {
+        "altura": "1.44",
+        "fechaStr": "01/01/2027",
+        "horaStr": "19:00"
+      },
+      {
+        "altura": "1.43",
+        "fechaStr": "01/01/2027",
+        "horaStr": "19:15"
       }
     ],
     "tendencia": {
@@ -1361,24 +1361,14 @@
     }
   },
   "martingarcia": {
-    "altura": "1.85",
-    "horaStr": "18:54",
+    "altura": "1.94",
+    "horaStr": "19:14",
     "fechaStr": "01/01/2027",
     "fuente": "SHN (Atalaya)",
     "antiguo": false,
     "alerta": 2.3,
     "evacuacion": 2.6,
     "historico": [
-      {
-        "altura": "0.85",
-        "fechaStr": "01/01/2027",
-        "horaStr": "08:16"
-      },
-      {
-        "altura": "0.90",
-        "fechaStr": "01/01/2027",
-        "horaStr": "08:30"
-      },
       {
         "altura": "0.95",
         "fechaStr": "01/01/2027",
@@ -1608,22 +1598,32 @@
         "altura": "1.85",
         "fechaStr": "01/01/2027",
         "horaStr": "18:54"
+      },
+      {
+        "altura": "1.89",
+        "fechaStr": "01/01/2027",
+        "horaStr": "19:00"
+      },
+      {
+        "altura": "1.94",
+        "fechaStr": "01/01/2027",
+        "horaStr": "19:14"
       }
     ],
     "tendencia": {
       "icono": "⬆️",
       "estado": "subiendo",
-      "texto": "Subiendo (+0.02m)",
-      "diferencia": "+0.02"
+      "texto": "Subiendo (+0.05m)",
+      "diferencia": "+0.05"
     }
   },
   "concordia": {
-    "altura": "11.96",
-    "horaStr": "12:00",
+    "altura": "11.86",
+    "horaStr": "18:00",
     "fechaStr": "01/01/2027",
     "fuente": "SRH",
     "antiguo": false,
-    "textoFB": "11.96m (a las 12:00 hs)",
+    "textoFB": "11.86m (a las 18:00 hs)",
     "alerta": 11,
     "evacuacion": 12.5,
     "historico": [
@@ -1766,13 +1766,18 @@
         "altura": "11.96",
         "fechaStr": "01/01/2027",
         "horaStr": "12:00"
+      },
+      {
+        "altura": "11.86",
+        "fechaStr": "01/01/2027",
+        "horaStr": "18:00"
       }
     ],
     "tendencia": {
       "icono": "⬇️",
       "estado": "bajando",
-      "texto": "Bajando (-0.04m)",
-      "diferencia": "-0.04"
+      "texto": "Bajando (-0.10m)",
+      "diferencia": "-0.10"
     }
   },
   "saltogrande": {
