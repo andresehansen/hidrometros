@@ -1,23 +1,18 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "01/01/2027 a las 12:19 hs",
-  "generadoEn": "2027-01-01T12:19:25.000Z",
+  "fechaReporte": "01/01/2027 a las 12:37 hs",
+  "generadoEn": "2027-01-01T12:37:09.000Z",
   "laplata": {
-    "altura": "1.25",
-    "horaStr": "12:10",
+    "altura": "1.31",
+    "horaStr": "12:30",
     "fechaStr": "01/01/2027",
     "fuente": "AGPSE",
     "antiguo": false,
-    "ts": 1798816200000,
-    "textoFB": "1.25m (a las 12:10 hs)",
+    "ts": 1798817400000,
+    "textoFB": "1.31m (a las 12:30 hs)",
     "alerta": 2.5,
     "evacuacion": 2.8,
     "historico": [
-      {
-        "altura": "2.35",
-        "fechaStr": "30/12/2026",
-        "horaStr": "17:10"
-      },
       {
         "altura": "2.61",
         "fechaStr": "30/12/2026",
@@ -252,20 +247,25 @@
         "altura": "1.25",
         "fechaStr": "01/01/2027",
         "horaStr": "12:10"
+      },
+      {
+        "altura": "1.31",
+        "fechaStr": "01/01/2027",
+        "horaStr": "12:30"
       }
     ],
     "tendencia": {
       "icono": "⬆️",
       "estado": "subiendo",
-      "texto": "Subiendo (+0.22m)",
-      "diferencia": "+0.22"
+      "texto": "Subiendo (+0.06m)",
+      "diferencia": "+0.06"
     }
   },
   "viento": {
-    "velocidad": 5.3,
-    "rafagas": 24,
+    "velocidad": 4.8,
+    "rafagas": 23,
     "direccion": "Suroeste (SW)",
-    "grados": 218,
+    "grados": 217,
     "rotacion": {
       "rota": true,
       "hora": "14:00",
@@ -274,10 +274,10 @@
       "rafagasEsperadas": 17,
       "texto": "Rota al Norte (N) hacia las 14:00 hs (~2 km/h)"
     },
-    "temperatura": 27.5,
+    "temperatura": 27.7,
     "presion": 1021,
     "presionTendencia": "estable",
-    "uv": 9.1,
+    "uv": 9.2,
     "uvNivel": "Muy alto",
     "temperaturaAgua": 26.5
   },
@@ -318,14 +318,14 @@
     "puertosDetalle": [],
     "fuente": "SHN - Centro de Prevención de Crecidas",
     "urlOficial": "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp",
-    "actualizadoEn": "2027-01-01T15:21:11.839Z"
+    "actualizadoEn": "2027-01-01T15:38:17.293Z"
   },
   "pronosticoSudestada": {
     "estado": "sin_riesgo",
     "nivelAlerta": "verde",
     "titulo": "🟢 Sin previsión de sudestada para las próximas 24 hs",
-    "mensaje": "Pleamar máxima prevista: 1.65m (01/01 a las 15:00 hs). Viento: 5.3 km/h Suroeste (SW). Condiciones habituales de marea.",
-    "alturaActual": "1.25",
+    "mensaje": "Pleamar máxima prevista: 1.65m (01/01 a las 15:00 hs). Viento: 4.8 km/h Suroeste (SW). Condiciones habituales de marea.",
+    "alturaActual": "1.31",
     "alturaProyectada": "1.65",
     "proximaPleamar": {
       "hora": "15:00",
@@ -333,11 +333,11 @@
       "fecha": "01/01"
     },
     "viento": {
-      "velocidad": 5.3,
+      "velocidad": 4.8,
       "direccion": "Suroeste (SW)",
       "esSudeste": false
     },
-    "actualizadoEn": "2027-01-01T15:21:21.176Z"
+    "actualizadoEn": "2027-01-01T15:38:26.223Z"
   },
   "pronosticoBrazoChico": {
     "modelo": "Propagación Hidráulica (+6 hs desde Río de la Plata)",
@@ -346,20 +346,20 @@
     "etiquetaRiesgo": "🚨 Riesgo Alto de Crecida (+6 hs)",
     "estadoActual": {
       "estado": "bajando",
-      "texto": "En bajante / drenando en respuesta al descenso de La Plata de hace ~6 hs (-0.55 m)."
+      "texto": "En bajante / drenando en respuesta al descenso de La Plata de hace ~6 hs (-0.41 m)."
     },
     "proximaTendencia": {
       "estado": "creciendo",
-      "horaEstimada": "18:10 hs (01/01)",
-      "titulo": "⬆️ Crecida prevista hacia las 18:10 hs",
-      "detalle": "El Río de la Plata en La Plata está en ascenso (1.25 m, +0.45 m en las últimas horas). Por la demora habitual de ~6 hs, se espera que el repunte comience a notarse en Arroyo Brazo Chico alrededor de las 18:10 hs (01/01)."
+      "horaEstimada": "18:30 hs (01/01)",
+      "titulo": "⬆️ Crecida prevista hacia las 18:30 hs",
+      "detalle": "El Río de la Plata en La Plata está en ascenso (1.31 m, +0.53 m en las últimas horas). Por la demora habitual de ~6 hs, se espera que el repunte comience a notarse en Arroyo Brazo Chico alrededor de las 18:30 hs (01/01)."
     },
     "referenciaLaPlata": {
-      "altura": "1.25",
-      "horaStr": "12:10",
+      "altura": "1.31",
+      "horaStr": "12:30",
       "fechaStr": "01/01/2027",
       "tendenciaReciente": "creciendo",
-      "variacionReciente": "+0.45 m"
+      "variacionReciente": "+0.53 m"
     },
     "validacionMG": {
       "estado": "estable",
@@ -403,10 +403,10 @@
     "factorViento": {
       "efecto": "neutro",
       "icono": "🌬️",
-      "texto": "Viento 5.3 km/h Suroeste (SW): incidencia moderada/baja sobre el escurrimiento. 🔄 Rota al Norte (N) hacia las 14:00 hs (~2 km/h)."
+      "texto": "Viento 4.8 km/h Suroeste (SW): incidencia moderada/baja sobre el escurrimiento. 🔄 Rota al Norte (N) hacia las 14:00 hs (~2 km/h)."
     },
     "factorUruguay": "Río Uruguay elevado (Concordia en 11.96 m): aporta un nivel base más alto en el Delta inferior.",
-    "actualizadoEn": "2027-01-01T15:21:21.177Z"
+    "actualizadoEn": "2027-01-01T15:38:26.224Z"
   },
   "referenciasCuenca": {
     "uruguay": [
@@ -472,7 +472,7 @@
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2027-01-01T15:21:14.205Z",
+    "actualizadoEn": "2027-01-01T15:38:19.733Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -1075,19 +1075,14 @@
     }
   },
   "sanfernando": {
-    "altura": "0.82",
-    "horaStr": "12:15",
+    "altura": "0.81",
+    "horaStr": "12:30",
     "fechaStr": "01/01/2027",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.8,
     "evacuacion": 3.2,
     "historico": [
-      {
-        "altura": "1.66",
-        "fechaStr": "01/01/2027",
-        "horaStr": "00:45"
-      },
       {
         "altura": "1.72",
         "fechaStr": "01/01/2027",
@@ -1322,13 +1317,18 @@
         "altura": "0.82",
         "fechaStr": "01/01/2027",
         "horaStr": "12:15"
+      },
+      {
+        "altura": "0.81",
+        "fechaStr": "01/01/2027",
+        "horaStr": "12:30"
       }
     ],
     "tendencia": {
-      "icono": "⬇️",
-      "estado": "bajando",
-      "texto": "Bajando (-0.01m)",
-      "diferencia": "-0.01"
+      "icono": "➡️",
+      "estado": "estacionado",
+      "texto": "Estacionado",
+      "diferencia": "0.00"
     }
   },
   "martingarcia": {
