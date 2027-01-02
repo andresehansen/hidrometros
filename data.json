@@ -1,23 +1,18 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "02/01/2027 a las 06:56 hs",
-  "generadoEn": "2027-01-02T06:56:03.000Z",
+  "fechaReporte": "02/01/2027 a las 07:19 hs",
+  "generadoEn": "2027-01-02T07:19:24.000Z",
   "laplata": {
-    "altura": "1.68",
-    "horaStr": "06:40",
+    "altura": "1.60",
+    "horaStr": "07:10",
     "fechaStr": "02/01/2027",
     "fuente": "AGPSE",
     "antiguo": false,
-    "ts": 1798882800000,
-    "textoFB": "1.68m (a las 06:40 hs)",
+    "ts": 1798884600000,
+    "textoFB": "1.60m (a las 07:10 hs)",
     "alerta": 2.5,
     "evacuacion": 2.8,
     "historico": [
-      {
-        "altura": "1.52",
-        "fechaStr": "31/12/2026",
-        "horaStr": "11:10"
-      },
       {
         "altura": "1.45",
         "fechaStr": "31/12/2026",
@@ -252,6 +247,11 @@
         "altura": "1.68",
         "fechaStr": "02/01/2027",
         "horaStr": "06:40"
+      },
+      {
+        "altura": "1.60",
+        "fechaStr": "02/01/2027",
+        "horaStr": "07:10"
       }
     ],
     "tendencia": {
@@ -262,46 +262,38 @@
     }
   },
   "viento": {
-    "velocidad": 10.5,
-    "rafagas": 23,
+    "velocidad": 10.8,
+    "rafagas": 25,
     "direccion": "Noreste (NE)",
-    "grados": 38,
+    "grados": 33,
     "rotacion": {
       "rota": false,
       "texto": "Se mantiene del Noreste (NE) en las próximas 12 hs"
     },
-    "temperatura": 20.9,
+    "temperatura": 21.5,
     "presion": 1022,
     "presionTendencia": "estable",
-    "uv": 0.6,
-    "uvNivel": "Nulo",
+    "uv": 1.2,
+    "uvNivel": "Bajo",
     "temperaturaAgua": 26.2
   },
   "pronostico": {
-    "pleamar": {
-      "hora": "03:00",
-      "altura": "2.65",
-      "fecha": "02/01"
-    },
+    "pleamar": null,
     "bajamar": {
-      "hora": "11:00",
-      "altura": "1.50",
+      "hora": "20:00",
+      "altura": "0.95",
       "fecha": "02/01"
     },
     "sanfernando": {
-      "pleamar": {
-        "hora": "05:30",
-        "altura": "2.80",
-        "fecha": "02/01"
-      },
+      "pleamar": null,
       "bajamar": {
-        "hora": "14:00",
-        "altura": "1.55",
+        "hora": "23:00",
+        "altura": "0.95",
         "fecha": "02/01"
       }
     },
-    "observacion": null,
-    "correccion": "UN METRO DIEZ CENTIMETROS SOBRE LOS VALORES INDICADOS EN LAS TABLAS DE MAREA, LUEGO DISMINUYENDO HASTA CINCUENTA CENTÍMETROS SOBRE ESTOS.-"
+    "observacion": "EL RÍO DE LA PLATA INTERIOR OBSERVARA UNA TENDENCIA DESCENDENTE HASTA ALCANZAR LA BAJAMAR INDICADA.-",
+    "correccion": "SETENTA CENTIMETROS SOBRE LOS VALORES INDICADOS EN LAS TABLAS DE MAREA, LUEGO DISMINUYENDO HASTA TREINTA CENTÍMETROS SOBRE ESTOS.-"
   },
   "avisoOficialSHN": {
     "activo": true,
@@ -315,26 +307,22 @@
     "puertosDetalle": [],
     "fuente": "SHN - Centro de Prevención de Crecidas",
     "urlOficial": "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp",
-    "actualizadoEn": "2027-01-02T09:57:11.612Z"
+    "actualizadoEn": "2027-01-02T10:20:12.565Z"
   },
   "pronosticoSudestada": {
-    "estado": "alerta_preventiva",
-    "nivelAlerta": "naranja",
-    "titulo": "⚠️ ALERTA NARANJA: PREVISIÓN DE SUDESTADA",
-    "mensaje": "Se prevé pleamar de 2.65m (supera umbral de alerta de 2.50m) hacia las 03:00 hs del 02/01. Viento del Noreste (NE) a 10.5 km/h. Se recomienda precaución en zonas bajas ribereñas.",
-    "alturaActual": "1.68",
-    "alturaProyectada": "2.65",
-    "proximaPleamar": {
-      "hora": "03:00",
-      "altura": "2.65",
-      "fecha": "02/01"
-    },
+    "estado": "sin_riesgo",
+    "nivelAlerta": "verde",
+    "titulo": "🟢 Sin previsión de sudestada para las próximas 24 hs",
+    "mensaje": "Nivel de marea dentro de parámetros habituales.",
+    "alturaActual": "1.60",
+    "alturaProyectada": "1.60",
+    "proximaPleamar": null,
     "viento": {
-      "velocidad": 10.5,
+      "velocidad": 10.8,
       "direccion": "Noreste (NE)",
       "esSudeste": false
     },
-    "actualizadoEn": "2027-01-02T09:57:19.962Z"
+    "actualizadoEn": "2027-01-02T10:20:21.119Z"
   },
   "pronosticoBrazoChico": {
     "modelo": "Propagación Hidráulica (+6 hs desde Río de la Plata)",
@@ -343,26 +331,26 @@
     "etiquetaRiesgo": "🚨 Riesgo Alto de Crecida (+6 hs)",
     "estadoActual": {
       "estado": "creciendo",
-      "texto": "En ascenso / recibiendo el pulso de crecida registrado en La Plata hace ~6 hs (+0.29 m)."
+      "texto": "En ascenso / recibiendo el pulso de crecida registrado en La Plata hace ~6 hs (+0.12 m)."
     },
     "proximaTendencia": {
       "estado": "bajando",
-      "horaEstimada": "12:40 hs (02/01)",
-      "titulo": "⬇️ Bajante prevista hacia las 12:40 hs",
-      "detalle": "El Río de la Plata en La Plata está descendiendo (1.68 m, -0.63 m en las últimas horas). Por la demora habitual de ~6 hs, se espera que el drenaje / bajante se refleje en Arroyo Brazo Chico alrededor de las 12:40 hs (02/01)."
+      "horaEstimada": "13:10 hs (02/01)",
+      "titulo": "⬇️ Bajante prevista hacia las 13:10 hs",
+      "detalle": "El Río de la Plata en La Plata está descendiendo (1.60 m, -0.71 m en las últimas horas). Por la demora habitual de ~6 hs, se espera que el drenaje / bajante se refleje en Arroyo Brazo Chico alrededor de las 13:10 hs (02/01)."
     },
     "referenciaLaPlata": {
-      "altura": "1.68",
-      "horaStr": "06:40",
+      "altura": "1.60",
+      "horaStr": "07:10",
       "fechaStr": "02/01/2027",
       "tendenciaReciente": "bajando",
-      "variacionReciente": "-0.63 m"
+      "variacionReciente": "-0.71 m"
     },
     "validacionMG": {
       "estado": "bajando",
       "coincide": true,
-      "altura": "2.21",
-      "texto": "Confirmado por Isla Martín García (2.21 m, bajando)."
+      "altura": "2.17",
+      "texto": "Confirmado por Isla Martín García (2.17 m, bajando)."
     },
     "entornoDelta": [
       {
@@ -390,20 +378,14 @@
         "fechaStr": "02/01/2027"
       }
     ],
-    "picoProyectado": {
-      "origen": "Pleamar SHN (La Plata)",
-      "horaOrigen": "03:00 hs (02/01)",
-      "alturaReferenciaLP": "2.65 m",
-      "arriboEstimado": "09:00 hs del 02/01",
-      "texto": "La próxima pleamar en La Plata (2.65 m a las 03:00 hs) propagaría su máximo hacia Arroyo Brazo Chico cerca de las 09:00 hs del 02/01 (+6 hs)."
-    },
+    "picoProyectado": null,
     "factorViento": {
       "efecto": "neutro",
       "icono": "🌬️",
-      "texto": "Viento 10.5 km/h Noreste (NE): incidencia moderada/baja sobre el escurrimiento."
+      "texto": "Viento 10.8 km/h Noreste (NE): incidencia moderada/baja sobre el escurrimiento."
     },
     "factorUruguay": "Río Uruguay elevado (Concordia en 11.76 m): aporta un nivel base más alto en el Delta inferior.",
-    "actualizadoEn": "2027-01-02T09:57:19.963Z"
+    "actualizadoEn": "2027-01-02T10:20:21.120Z"
   },
   "referenciasCuenca": {
     "uruguay": [
@@ -469,7 +451,7 @@
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2027-01-02T09:57:13.682Z",
+    "actualizadoEn": "2027-01-02T10:20:14.796Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -1084,24 +1066,14 @@
     }
   },
   "sanfernando": {
-    "altura": "2.11",
-    "horaStr": "06:56",
+    "altura": "2.05",
+    "horaStr": "07:15",
     "fechaStr": "02/01/2027",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.8,
     "evacuacion": 3.2,
     "historico": [
-      {
-        "altura": "1.43",
-        "fechaStr": "01/01/2027",
-        "horaStr": "19:30"
-      },
-      {
-        "altura": "1.42",
-        "fechaStr": "01/01/2027",
-        "horaStr": "19:45"
-      },
       {
         "altura": "1.42",
         "fechaStr": "01/01/2027",
@@ -1331,34 +1303,34 @@
         "altura": "2.11",
         "fechaStr": "02/01/2027",
         "horaStr": "06:56"
+      },
+      {
+        "altura": "2.10",
+        "fechaStr": "02/01/2027",
+        "horaStr": "07:00"
+      },
+      {
+        "altura": "2.05",
+        "fechaStr": "02/01/2027",
+        "horaStr": "07:15"
       }
     ],
     "tendencia": {
       "icono": "⬇️",
       "estado": "bajando",
-      "texto": "Bajando (-0.04m)",
-      "diferencia": "-0.04"
+      "texto": "Bajando (-0.05m)",
+      "diferencia": "-0.05"
     }
   },
   "martingarcia": {
-    "altura": "2.21",
-    "horaStr": "06:54",
+    "altura": "2.17",
+    "horaStr": "07:14",
     "fechaStr": "02/01/2027",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.3,
     "evacuacion": 2.6,
     "historico": [
-      {
-        "altura": "2.19",
-        "fechaStr": "01/01/2027",
-        "horaStr": "20:30"
-      },
-      {
-        "altura": "2.23",
-        "fechaStr": "01/01/2027",
-        "horaStr": "20:46"
-      },
       {
         "altura": "2.27",
         "fechaStr": "01/01/2027",
@@ -1588,13 +1560,23 @@
         "altura": "2.21",
         "fechaStr": "02/01/2027",
         "horaStr": "06:54"
+      },
+      {
+        "altura": "2.19",
+        "fechaStr": "02/01/2027",
+        "horaStr": "07:00"
+      },
+      {
+        "altura": "2.17",
+        "fechaStr": "02/01/2027",
+        "horaStr": "07:14"
       }
     ],
     "tendencia": {
       "icono": "⬇️",
       "estado": "bajando",
-      "texto": "Bajando (-0.01m)",
-      "diferencia": "-0.01"
+      "texto": "Bajando (-0.02m)",
+      "diferencia": "-0.02"
     }
   },
   "concordia": {
