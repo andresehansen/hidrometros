@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "fechaReporte": "01/01/2027 a las 23:19 hs",
-  "generadoEn": "2027-01-01T23:19:23.000Z",
+  "fechaReporte": "01/01/2027 a las 23:34 hs",
+  "generadoEn": "2027-01-01T23:34:13.000Z",
   "laplata": {
     "altura": "2.39",
     "horaStr": "23:00",
@@ -262,10 +262,10 @@
     }
   },
   "viento": {
-    "velocidad": 17.2,
+    "velocidad": 16.8,
     "rafagas": 36,
     "direccion": "Este (E)",
-    "grados": 106,
+    "grados": 105,
     "rotacion": {
       "rota": true,
       "hora": "06:00",
@@ -274,7 +274,7 @@
       "rafagasEsperadas": 22,
       "texto": "Rota al Noreste (NE) hacia las 06:00 hs (~10 km/h)"
     },
-    "temperatura": 21,
+    "temperatura": 20.9,
     "presion": 1022,
     "presionTendencia": "estable",
     "uv": 0,
@@ -357,13 +357,13 @@
     ],
     "fuente": "SHN - Centro de Prevención de Crecidas",
     "urlOficial": "https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp",
-    "actualizadoEn": "2027-01-02T02:20:41.670Z"
+    "actualizadoEn": "2027-01-02T02:35:10.135Z"
   },
   "pronosticoSudestada": {
     "estado": "alerta_preventiva",
     "nivelAlerta": "naranja",
     "titulo": "⚠️ AVISO POR CRECIDA Nro. 2 — Río de la Plata",
-    "mensaje": "Boletín oficial vigente del Centro de Prevención de Crecidas (SHN). Pico estimado en La Plata: 2.65m el 02/01/2027 a las 03:00 hs. Viento actual: 17.2 km/h Este (E).",
+    "mensaje": "Boletín oficial vigente del Centro de Prevención de Crecidas (SHN). Pico estimado en La Plata: 2.65m el 02/01/2027 a las 03:00 hs. Viento actual: 16.8 km/h Este (E).",
     "alturaActual": "2.39",
     "alturaProyectada": "2.65",
     "proximaPleamar": {
@@ -372,11 +372,11 @@
       "fecha": "02/01"
     },
     "viento": {
-      "velocidad": 17.2,
+      "velocidad": 16.8,
       "direccion": "Este (E)",
       "esSudeste": false
     },
-    "actualizadoEn": "2027-01-02T02:20:50.256Z"
+    "actualizadoEn": "2027-01-02T02:35:18.564Z"
   },
   "pronosticoBrazoChico": {
     "modelo": "Propagación Hidráulica (+6 hs desde Río de la Plata)",
@@ -403,8 +403,8 @@
     "validacionMG": {
       "estado": "creciendo",
       "coincide": true,
-      "altura": "2.41",
-      "texto": "Confirmado por Isla Martín García (2.41 m, subiendo)."
+      "altura": "2.40",
+      "texto": "Confirmado por Isla Martín García (2.40 m, subiendo)."
     },
     "entornoDelta": [
       {
@@ -442,10 +442,10 @@
     "factorViento": {
       "efecto": "neutro",
       "icono": "🌬️",
-      "texto": "Viento 17.2 km/h Este (E): incidencia moderada/baja sobre el escurrimiento. 🔄 Rota al Noreste (NE) hacia las 06:00 hs (~10 km/h)."
+      "texto": "Viento 16.8 km/h Este (E): incidencia moderada/baja sobre el escurrimiento. 🔄 Rota al Noreste (NE) hacia las 06:00 hs (~10 km/h)."
     },
     "factorUruguay": "Río Uruguay elevado (Concordia en 11.86 m): aporta un nivel base más alto en el Delta inferior.",
-    "actualizadoEn": "2027-01-02T02:20:50.258Z"
+    "actualizadoEn": "2027-01-02T02:35:18.566Z"
   },
   "referenciasCuenca": {
     "uruguay": [
@@ -511,7 +511,7 @@
   },
   "pronosticosINA": {
     "fuente": "Instituto Nacional del Agua (INA - SIyAH)",
-    "actualizadoEn": "2027-01-02T02:20:43.797Z",
+    "actualizadoEn": "2027-01-02T02:35:12.460Z",
     "estaciones": {
       "iguazu": {
         "nombre": "Puerto Iguazú",
@@ -1114,19 +1114,14 @@
     }
   },
   "sanfernando": {
-    "altura": "2.13",
-    "horaStr": "23:15",
+    "altura": "2.21",
+    "horaStr": "23:30",
     "fechaStr": "01/01/2027",
     "fuente": "SHN",
     "antiguo": false,
     "alerta": 2.8,
     "evacuacion": 3.2,
     "historico": [
-      {
-        "altura": "0.84",
-        "fechaStr": "01/01/2027",
-        "horaStr": "11:45"
-      },
       {
         "altura": "0.83",
         "fechaStr": "01/01/2027",
@@ -1361,6 +1356,11 @@
         "altura": "2.13",
         "fechaStr": "01/01/2027",
         "horaStr": "23:15"
+      },
+      {
+        "altura": "2.21",
+        "fechaStr": "01/01/2027",
+        "horaStr": "23:30"
       }
     ],
     "tendencia": {
@@ -1371,24 +1371,14 @@
     }
   },
   "martingarcia": {
-    "altura": "2.41",
-    "horaStr": "23:14",
+    "altura": "2.40",
+    "horaStr": "23:28",
     "fechaStr": "01/01/2027",
     "fuente": "SHN (Atalaya)",
     "antiguo": false,
     "alerta": 2.3,
     "evacuacion": 2.6,
     "historico": [
-      {
-        "altura": "1.38",
-        "fechaStr": "01/01/2027",
-        "horaStr": "13:30"
-      },
-      {
-        "altura": "1.33",
-        "fechaStr": "01/01/2027",
-        "horaStr": "13:46"
-      },
       {
         "altura": "1.33",
         "fechaStr": "01/01/2027",
@@ -1618,6 +1608,16 @@
         "altura": "2.41",
         "fechaStr": "01/01/2027",
         "horaStr": "23:14"
+      },
+      {
+        "altura": "2.42",
+        "fechaStr": "01/01/2027",
+        "horaStr": "23:16"
+      },
+      {
+        "altura": "2.40",
+        "fechaStr": "01/01/2027",
+        "horaStr": "23:28"
       }
     ],
     "tendencia": {
